@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Card battler demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;1,700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Plan: full-bleed 3D board; overlay in the style guide's language (bone slanted blocks, cut-corner plates, hexagons for numbers); cards follow the approved mockup. Verdigris = you, brass = enemy. */
+:root{--ink:#070B0A;--bone:#F2EBDD;--mut:#93A19F;--verd:#43B3AE;--brass:#B8923C;--plate:#151C1B;--line:#34403E;--cw:80px;--ch:108px;--peek:0px;--back:none}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--bone);font-family:'Barlow Condensed','Avenir Next Condensed','Roboto Condensed','Arial Narrow',sans-serif-condensed,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+#deckPick{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;background:rgba(4,8,7,.82)}
+#menu{position:fixed;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(4,8,7,.86)}
+#menu h1{margin:0 0 8px;padding:2px 28px 6px;background:var(--bone);color:var(--ink);font-style:italic;font-weight:700;font-size:clamp(30px,8vw,64px);letter-spacing:.04em;transform:skewX(-12deg) rotate(-2deg);box-shadow:8px 8px 0 var(--verd)}
+#menu .btn{width:200px;justify-content:center}
+#over .dpRow,#quitAsk .dpRow{display:flex;gap:10px}
+#quitAsk{position:fixed;inset:0;z-index:13;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:rgba(4,8,7,.82)}
+#quitAsk h2{margin:0;padding:2px 28px 6px;background:var(--bone);color:var(--ink);font-style:italic;font-weight:700;font-size:clamp(30px,8vw,64px);letter-spacing:.04em;transform:skewX(-12deg) rotate(-3deg);box-shadow:8px 8px 0 var(--brass)}
+#deckPick .dp{display:flex;flex-direction:column;gap:12px;align-items:center}
+#deckPick .dpRow{display:flex;gap:8px;align-items:center}
+#deckPick .dpRow b{width:72px;font-weight:700;letter-spacing:.14em;font-size:14px;text-align:right;margin-right:4px}
+#deckPick .dpRow .btn.on{background:var(--bone)}#deckPick .dpRow .btn.on::before{background:var(--verd)}#deckPick .dpRow .btn.on span{color:var(--ink)}
+#deckPick .dpRow.foe .btn.on::before{background:var(--brass)}
+#libOver{position:fixed;inset:0;z-index:20;display:none;background:#070B0A}#libOver iframe{width:100%;height:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#top{position:fixed;left:0;right:0;top:0;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:4px 10px;padding:calc(6px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 14px calc(12px + env(safe-area-inset-left,0px));pointer-events:none;background:linear-gradient(180deg,rgba(4,8,7,.88),rgba(4,8,7,0))}
+.post{display:flex;align-items:center;gap:8px;width:190px}
+.post.foe{flex-direction:row-reverse;text-align:right}
+.post .col{flex:1;display:flex;flex-direction:column;gap:4px}
+.post .lab{font-weight:600;font-size:13px;letter-spacing:.16em}
+.post .segs{display:flex;gap:2px;height:9px;transform:skewX(-28deg)}
+.post.foe .segs{transform:skewX(28deg);flex-direction:row-reverse}
+.post .segs i{flex:1;background:rgba(216,222,228,.12)}
+.post.you .segs i.on{background:var(--verd)}
+.post.foe .segs i.on{background:var(--brass)}
+.hexnum{position:relative;width:40px;height:44px;flex-shrink:0}
+.hexnum svg{position:absolute;inset:0}
+.hexnum b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:17px}
+.mid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:6px 10px;min-width:0}
+#turn{padding:3px 18px 5px;background:#13171B;border-bottom:3px solid var(--verd);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,14px 100%);font-weight:600;font-size:16px;letter-spacing:.14em;white-space:nowrap}
+#turn.foe{border-bottom-color:var(--brass)}
+#prompt{margin-top:2px;padding:3px 14px 4px 18px;background:rgba(9,11,13,.9);border-left:7px solid var(--verd);transform:skewX(-14deg);font-weight:600;font-size:13px;letter-spacing:.1em;white-space:nowrap}
+#prompt span{display:inline-block;transform:skewX(14deg)}
+#bottom{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:10px calc(12px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));pointer-events:none;background:linear-gradient(0deg,rgba(4,8,7,.92),rgba(4,8,7,0))}
+#bottom>*{pointer-events:auto}
+.res{display:flex;align-items:flex-end;gap:10px;width:158px}
+.pile{position:relative;width:46px;height:64px;flex-shrink:0}
+.pile i{position:absolute;inset:0;background:var(--back) center/cover no-repeat #14181C;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.6)}
+.pile i:nth-child(1){transform:translate(4px,4px)}.pile i:nth-child(2){transform:translate(2px,2px)}
+.pile b{position:absolute;left:-9px;top:-10px;min-width:22px;height:22px;padding:0 3px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#12161A;border:1.5px solid #7C8792;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.res .col{display:flex;flex-direction:column;gap:4px}
+.res .row{display:flex;align-items:baseline;gap:6px}
+.res .lab{font-weight:600;font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.res .big{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:26px;line-height:1}
+.res .of{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mut)}
+#cells{position:relative;height:34px}
+#cells svg{position:absolute}
+#hand{flex:1;display:flex;justify-content:center;align-items:flex-end;min-width:0;height:var(--ch);transform:translateY(var(--peek))}
+.card{position:relative;flex-shrink:0;width:var(--cw);height:var(--ch);margin:0 2px;padding:0;border:0;background:none;cursor:pointer;-webkit-touch-callout:none;touch-action:manipulation;perspective:500px;transition:translate .12s}
+.card.sel{translate:0 -14px;z-index:2}.card.sel .nm{max-width:none!important}
+.card .in,.fly .in{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;box-sizing:border-box;-webkit-backface-visibility:hidden;backface-visibility:hidden;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.front{border:2px solid var(--line);background:var(--plate);padding:5px 5px 4px;display:flex;flex-direction:column;gap:3px;text-align:left;color:var(--bone)}
+.back{transform:rotateY(180deg);background:var(--back) center/cover no-repeat #14181C}
+.card.sel .front,.card.new .front{border-color:var(--verd);background:#1B2A29}
+.card.no .front{filter:brightness(.6)}
+.card.cut{animation:ccut .5s ease-in forwards}
+@keyframes ccut{to{transform:translateY(-46px) scale(.9);opacity:0;filter:blur(3px) brightness(2)}}
+.front .hd{display:flex;align-items:center;justify-content:space-between}
+.cost{position:relative;width:22px;height:24px;flex-shrink:0}
+.cost svg{position:absolute;inset:0}
+.cost b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:13px}
+.front .kind{display:flex;color:var(--mut)}
+.front .nm{font-weight:600;font-size:14px;line-height:1.02;letter-spacing:.01em;overflow-wrap:normal;word-break:normal;overflow:hidden;min-height:28px}
+.front .art{flex:1;min-height:0;background:#101615 center 20%/cover no-repeat;border:1px solid #2A3433}
+.front .bar{height:4px;flex-shrink:0}
+.unit .bar{background:var(--verd)}.skill .bar{background:var(--bone)}.weapon .bar{background:#8B9899}
+.zc{position:fixed;display:none;z-index:5;box-sizing:border-box;padding:calc(10px*var(--u)) calc(10px*var(--u)) calc(9px*var(--u));border:2px solid var(--verd);background:#171E1D;flex-direction:column;gap:calc(6px*var(--u));cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.7);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);--u:1}
+.zc .zhd{display:flex;align-items:center;gap:calc(8px*var(--u))}
+.zc .cost{width:calc(34px*var(--u));height:calc(38px*var(--u))}
+.zc .cost b{font-size:max(13px,calc(19px*var(--u)))}
+.zc .znm{font-weight:600;font-size:max(15px,calc(23px*var(--u)));line-height:1;letter-spacing:.02em;flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.zc .zart{flex:1;min-height:0;background:#101615 center 18%/cover no-repeat;border:1px solid #2A3433}
+.zc .ztype{display:flex;align-items:center;gap:6px;font-weight:600;font-size:max(11px,calc(13px*var(--u)));letter-spacing:.12em;color:var(--mut);white-space:nowrap;overflow:hidden}
+.zc .zrules{background:#0F1413;border:1px solid #2A3433;padding:calc(7px*var(--u));font-family:system-ui,sans-serif;font-size:max(11px,calc(13.5px*var(--u)));line-height:1.3}
+.zc .zstats{display:flex;gap:calc(5px*var(--u))}
+.zc .zstats div{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;background:#0F1413;border:1px solid #2A3433;padding:calc(4px*var(--u)) 0;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:max(12px,calc(16px*var(--u)));color:var(--bone)}
+.zc .zstats div svg{color:var(--verd)}
+.zc .zfoot{background:#0F1413;border:1px solid #2A3433;padding:calc(5px*var(--u)) 0;text-align:center;font-weight:600;font-size:max(11px,calc(13px*var(--u)));letter-spacing:.12em;color:var(--mut)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.fly{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);perspective:500px}
+.pt{position:absolute;left:0;top:0;width:5px;height:5px;background:#C8D0D8}
+.act{display:flex;flex-direction:column;align-items:flex-end;gap:8px;width:150px}
+.btn{position:relative;height:44px;padding:0 16px;border:0;background:var(--line);cursor:pointer;font-weight:600;font-size:15px;letter-spacing:.16em;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn::before{content:"";position:absolute;inset:1.5px;background:var(--plate);clip-path:inherit}
+.btn span{position:relative;white-space:nowrap}
+#bAgain{width:auto;padding:0 26px}
+.row2{display:flex;gap:6px}
+.btn.sm{padding:0 12px;font-size:14px;letter-spacing:.12em}
+.btn.sm span{display:flex;align-items:center}
+.btn.go{width:150px;height:48px;background:var(--bone);font-style:italic;font-weight:700;font-size:19px;letter-spacing:.1em}
+.btn.go::before{background:var(--verd)}
+.btn.go span{color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.card:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+.pop{position:fixed;left:0;top:0;pointer-events:none;padding:0 9px 1px;background:var(--ink);color:var(--bone);font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:20px;border:2px solid var(--bone);white-space:nowrap}
+.pop.word{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.14em}
+.pop.heal{border-color:var(--verd);color:var(--verd)}
+#impact{position:fixed;inset:0;display:none;pointer-events:none;background:rgba(242,235,221,.25);-webkit-backdrop-filter:invert(1) grayscale(1) contrast(1.6);backdrop-filter:invert(1) grayscale(1) contrast(1.6)}
+#over{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:rgba(4,8,7,.72);z-index:8}
+#over h2{margin:0;padding:2px 34px 6px;background:var(--bone);color:var(--ink);font-style:italic;font-weight:700;font-size:clamp(40px,11vw,96px);letter-spacing:.04em;transform:skewX(-12deg) rotate(-3deg);box-shadow:10px 10px 0 var(--verd)}
+#over.lost h2{box-shadow:10px 10px 0 var(--brass)}
+#msg{display:none;position:fixed;inset:0;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:18px;letter-spacing:.06em;background:var(--ink);z-index:9}
+@media (min-width:900px) and (min-height:600px){:root{--cw:92px;--ch:124px}}
+@media (orientation:portrait){
+  #top{grid-template-columns:1fr 1fr}
+  .post{width:150px}
+  .post.foe{justify-self:end}
+  .mid{grid-column:1/3;grid-row:2}
+  #bottom{flex-wrap:wrap}
+  #hand{order:3;flex-basis:100%}
+}
+@media (max-height:420px){
+  :root{--peek:50px}
+  .post .lab{font-size:12px}
+  .btn.go{height:44px}
+}
+
+.card.hero .bar{background:#8FBFD0}.card.leader .front{border-color:#8B9899}
+.card.leader.waiting .front{filter:brightness(.45) grayscale(.6)}
+.front .kind{position:relative}
+.front .kind .wt{position:absolute;right:-3px;top:-3px;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--bone)}
+.card.leader.waiting .kind svg{opacity:0}
+.zc.foe{border-color:var(--brass);background:#1E1B15;cursor:default;pointer-events:none;z-index:6}
+.fly.foe .front{border-color:var(--brass)}
+.zc .zrules b{font-weight:700}
+.zc .zkw{margin-top:calc(5px*var(--u));padding-top:calc(4px*var(--u));border-top:1px solid #2A3433;font-size:.9em;color:#C3CBC9}
+.kw{display:inline-flex;align-items:baseline;gap:2px;text-decoration:underline;text-underline-offset:2px;font-weight:700;white-space:nowrap}
+.kw svg{align-self:center}
+.kw.burn{color:#F09A4A}.kw.momentum{color:#6FD8C8}.kw.gangup{color:#E07AAE}.kw.enraged{color:#E0C05A}.kw.push{color:#C9D3D3}.kw.pull{color:#C9D3D3}
+.word.burn{color:#F09A4A}
+.kw.poison{color:#9BC53D}.kw.blinded{color:#B8A6E8}.kw.unseen{color:#8FBFD0}.kw.veiled{color:#A9B9D6}.kw.mirage{color:#C7A9E0}.kw.pinned{color:#D9CBA8}.kw.braced{color:#8b9899}
+.zc.foeunit{border-color:var(--brass);background:#1E1B15}
+.unseenTag{position:fixed;z-index:3;pointer-events:none;transform:translate(-50%,-100%);display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#0B0E10;border:1.5px solid #8FBFD0;color:#8FBFD0}
+.zc.insp{overflow:hidden}.zc.insp .zhd{flex-wrap:wrap}.zc.insp .zhd .ztype{flex-basis:100%;margin-top:2px}
+.zc .ibody{display:flex;gap:calc(8px*var(--u));min-height:0}.zc .icol{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(6px*var(--u))}
+.zc .ikw{background:#0F1413;border:1px solid #2A3433;padding:calc(7px*var(--u));font-family:system-ui,sans-serif;line-height:1.3}.zc .ikw .zkw:first-child{margin-top:0;padding-top:0;border-top:0}
+.zc .zst{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:calc(5px*var(--u))}
+.zc .zgear{margin-top:calc(5px*var(--u));padding-top:calc(4px*var(--u));border-top:1px solid rgba(232,226,212,.25)}
+.zc .zret{margin-top:calc(5px*var(--u));padding-top:calc(4px*var(--u));border-top:1px solid rgba(232,226,212,.25)}
+.pop.poison{border-color:#9BC53D;color:#9BC53D}.pop.blinded,.pop.mirage{border-color:#B8A6E8;color:#B8A6E8}
+.post .lab{display:flex;align-items:center;gap:5px;white-space:nowrap}.post.foe .lab{flex-direction:row-reverse}
+.ldr{display:flex;color:#3A444E}.ldr.on{color:var(--bone)}
+.fh{display:flex;align-items:center;gap:3px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mut)}
+.fh i{display:block;width:9px;height:12px;background:var(--back) center/cover #14181C;border:1px solid #3A444E}
+</style>
+<canvas id="stage" aria-label="3D game board. Tap a card or one of your units, then tap a lit hex or an enemy. Drag to pan, pinch to zoom, twist two fingers to rotate."></canvas>
+<div id="top">
+  <div class="post you"><div class="hexnum"><svg viewBox="0 0 36 40" aria-hidden="true"><polygon points="18,1 34.5,10.5 34.5,29.5 18,39 1.5,29.5 1.5,10.5" fill="#12161A" stroke="#43B3AE" stroke-width="2"></polygon></svg><b id="hpYou">12</b></div><div class="col"><div class="lab">YOUR POST<span class="ldr" id="postYouL"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.2 6.4.5-4.9 4.2 1.5 6.4L12 16l-5.6 3.3 1.5-6.4L3 8.7l6.4-.5z"></path></svg></span></div><div class="segs" id="segYou"></div></div></div>
+  <div class="mid"><div id="turn">LOADING</div><div id="prompt"><span id="promptText">PLACEHOLDER RULES AND MODELS</span></div></div>
+  <div class="post foe"><div class="hexnum"><svg viewBox="0 0 36 40" aria-hidden="true"><polygon points="18,1 34.5,10.5 34.5,29.5 18,39 1.5,29.5 1.5,10.5" fill="#12161A" stroke="#B8923C" stroke-width="2"></polygon></svg><b id="hpFoe">12</b></div><div class="col"><div class="lab">ENEMY POST<span class="ldr" id="postFoeL"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.2 6.4.5-4.9 4.2 1.5 6.4L12 16l-5.6 3.3 1.5-6.4L3 8.7l6.4-.5z"></path></svg></span><span class="fh" aria-label="Enemy hand"><i></i><b id="foeHand">0</b></span></div><div class="segs" id="segFoe"></div></div></div>
+</div>
+<div id="bottom">
+  <div class="res">
+    <div class="pile" id="pile" role="img" aria-label="Your deck"><i></i><i></i><i></i><b id="deckN">0</b></div>
+    <div class="col">
+      <div class="row"><span class="lab">ENERGY</span></div>
+      <div class="row"><span class="big" id="en">0</span><span class="of" id="enOf">/0</span></div>
+      <div id="cells"></div>
+    </div>
+  </div>
+  <div id="hand"></div>
+  <div class="act">
+    <div class="row2"><button type="button" class="btn sm" id="bLib" aria-label="Card library"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"></path></svg></span></button><button type="button" class="btn sm" id="bUndo" aria-label="Undo move" style="display:none"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg></span></button><button type="button" class="btn sm" id="bQuit"><span>END GAME</span></button></div>
+    <button type="button" class="btn go" id="bEnd" disabled><span>END TURN</span></button>
+  </div>
+</div>
+<div id="zoom" class="zc" role="button" tabindex="0" aria-label="Selected card. Tap to put it back."></div>
+<div id="foeZoom" class="zc foe" aria-live="polite"></div>
+<div id="fx"></div>
+<div id="impact"></div>
+<div id="over"><h2 id="overText">VICTORY</h2><div class="dpRow"><button type="button" class="btn go" id="bAgain"><span>RETRY</span></button><button type="button" class="btn" id="bMenu"><span>MENU</span></button></div></div>
+<div id="quitAsk"><h2>END GAME?</h2><div class="dpRow"><button type="button" class="btn go" id="bQuitYes"><span>YES</span></button><button type="button" class="btn" id="bQuitNo"><span>NO</span></button></div></div>
+<div id="menu"><h1>CARD BATTLER</h1><button type="button" class="btn go" id="bMenuPlay"><span>PLAY</span></button><button type="button" class="btn" id="bMenuLib"><span>CARD LIBRARY</span></button></div>
+<div id="deckPick"><div class="dp"><div class="dpRow"><b>YOU</b><button type="button" class="btn sm" data-side="you" data-fac="merc"><span>MERCENARY</span></button><button type="button" class="btn sm" data-side="you" data-fac="gang"><span>GANGS</span></button><button type="button" class="btn sm" data-side="you" data-fac="wand"><span>WANDERER</span></button></div><div class="dpRow foe"><b>ENEMY</b><button type="button" class="btn sm" data-side="foe" data-fac="merc"><span>MERCENARY</span></button><button type="button" class="btn sm" data-side="foe" data-fac="gang"><span>GANGS</span></button><button type="button" class="btn sm" data-side="foe" data-fac="wand"><span>WANDERER</span></button></div><div class="dpRow"><button type="button" class="btn" id="bDeckBack"><span>BACK</span></button><button type="button" class="btn go" id="bDeckGo"><span>PLAY</span></button></div></div></div>
+<div id="libOver"></div>
+<div id="msg"></div>
+<script src="vendor.js"></script>
+<script src="models.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -284,22 +284,22 @@
       colours: function (t) { return { Suit: 0x2a2f31, White: 0x8f9b9c, Tie: acc(t), Skin: 0xB98C6E, Black: 0x15191b, Hair: 0x9aa5a6, Eyebrows: 0x9aa5a6, Eye: 0x0d1011 }; } },
     sentinel: { name: 'Sentinel', body: 'Swat', gun: 'AR_1', gunLen: 0.66, height: 1.46, hp: 6, atk: 2, move: 2, range: 2, anims: GUNA, muzzle: 0.88, cost: 5, hero: true,
       colours: function (t) { return { Swat_Black: 0x111517, Swat: 0x1f2527, Visor: acc(t), Skin: 0x1f2527 }; } },
-    predator: { name: 'Predator', body: 'W_Soldier', gun: 'AR_3', gunLen: 0.62, height: 1.36, hp: 5, atk: 2, move: 3, range: 2, hitrun: true, anims: GUNA, muzzle: 0.84, cost: 4, hero: true,
+    predator: { name: 'Predator', body: 'W_Soldier', gun: 'AR_3', gunLen: 0.62, height: 1.36, hp: 5, atk: 2, move: 3, range: 2, hitrun: true, anims: GUNA, muzzle: 0.84, cost: 4, lead: 2, hero: true,
       colours: function (t) { return { Black: 0x15191b, Swat: accD(t), Grey: 0x3f4a4b, Hair_Brown: 0x2a2f31, Brown: 0x3a3430, Skin: 0x1f2527 }; } },
     sharpshooter: { name: 'Sharpshooter', body: 'W_Soldier', gun: 'Sniper_1', gunLen: 0.78, height: 1.38, hp: 3, atk: 2, move: 2, range: 4, steady: true, overwatch: true, anims: GUNA, muzzle: 0.88, cost: 5,
       colours: function (t) { return { Swat: 0x4b5444, Black: 0x22271f, Grey: 0x6b705e, Hair_Brown: 0x1a1f21, Skin: 0x8a6a52 }; } },
-    silence: { name: 'Silence', body: 'W_Suit', blades: true, height: 1.34, hp: 3, atk: 2, move: 4, range: 1, melee: true, unseen: true, anims: SWORD, cost: 2, hero: true, colours: SILENCE_COLS },
+    silence: { name: 'Silence', body: 'W_Suit', blades: true, height: 1.34, hp: 3, atk: 2, move: 4, range: 1, melee: true, unseen: true, anims: SWORD, cost: 2, lead: 1, hero: true, colours: SILENCE_COLS },
     decoy: { name: 'Silence', body: 'W_Suit', blades: true, height: 1.34, hp: 3, atk: 0, move: 4, range: 1, melee: true, unseen: true, anims: SWORD, cost: 2, decoy: true, colours: SILENCE_COLS },
     // ---------- the Skarrian Gangs. Placeholder figures: humans from the kit, Skarrians are big yellow bodies with horns. ----------
     ivan: { name: 'Ivan', body: 'Casual2', blade: { hand: 'R', len: 1.15, col: 0x3FE8D0 }, board: true, hover: 0.2, height: 1.4, hp: 4, atk: 2, move: 4, range: 1, melee: true, glide: true, driveby: true, momentum: true, anims: GLIDE_SWORD, cost: 5, lead: 4, hero: true,
       colours: function (t) { return mix(EYES, { Hair: HAIR_TEAL, Eyebrows: HAIR_TEAL, LightBrown: 0x1c2226, Red_Dark: acc(t), White: 0x2a3034, LightBlue: 0x23292c, Skin: 0xC79A7B, Skin_Darker: 0x9c7a60 }); } },
-    celine: { name: 'Celine', body: 'W_Suit', skates: true, hover: 0.1, height: 1.4, hp: 6, atk: 3, move: 3, range: 1, melee: true, momentum: true, streak: true, anims: KICK, cost: 6, hero: true,
+    celine: { name: 'Celine', body: 'W_Suit', skates: true, hover: 0.1, height: 1.4, hp: 6, atk: 3, move: 3, range: 1, melee: true, momentum: true, streak: true, anims: KICK, cost: 6, lead: 4, hero: true,
       colours: function (t) { return { Black: 0x1a1f21, White: acc(t), Skin: 0xD2A684, Hair_Blond: 0xE8D27A, Hair_Brown: 0xE8D27A, Brown: GANG_PINK }; } },
-    hayato: { name: 'Hayato', body: 'Casual', height: 1.44, hp: 6, atk: 2, move: 2, range: 1, melee: true, gravity: true, gangup: true, anims: FIST, cost: 4, hero: true,
+    hayato: { name: 'Hayato', body: 'Casual', height: 1.44, hp: 6, atk: 2, move: 2, range: 1, melee: true, gravity: true, gangup: true, anims: FIST, cost: 4, lead: 3, hero: true,
       colours: function (t) { return mix(EYES, { Hair: 0xE9ECEC, Eyebrows: 0xE9ECEC, Purple: 0x15191b, White: acc(t), LightBlue: 0x15191b, Skin: 0xC79A7B }); } },
-    spike: { name: 'Spike', body: 'Swat', gun: 'SMG_1', gunLen: 0.42, mohawk: true, height: 1.4, hp: 3, atk: 1, move: 2, range: 2, firestarter: true, anims: GUNA, muzzle: 0.84, cost: 3, hero: true,
+    spike: { name: 'Spike', body: 'Swat', gun: 'SMG_1', gunLen: 0.42, mohawk: true, height: 1.4, hp: 3, atk: 1, move: 2, range: 2, firestarter: true, anims: GUNA, muzzle: 0.84, cost: 3, lead: 2, hero: true,
       colours: function (t) { return { Swat_Black: 0x15191b, Swat: 0x2b2228, Visor: acc(t), Skin: 0x15191b }; } },
-    moxie: { name: 'Moxie', body: 'W_SciFi', tails: true, height: 1.04, hp: 2, atk: 0, move: 3, range: 0, sister: true, anims: PIP, cost: 1, hero: true,
+    moxie: { name: 'Moxie', body: 'W_SciFi', tails: true, height: 1.04, hp: 2, atk: 0, move: 3, range: 0, sister: true, anims: PIP, cost: 1, lead: 1, hero: true,
       colours: function (t) { return { Black: 0x1a1f21, LightBlue: GANG_PINK, Blue: acc(t), Metal: 0x8b9899, Hair_Black: HAIR_TEAL, Brown: 0x3a3430, Skin: 0xD2A684 }; } },
     punk: { name: 'Punk', body: 'Punk', height: 1.38, hp: 2, atk: 1, move: 3, range: 1, melee: true, gangup: true, anims: FIST, cost: 1,
       colours: function (t) { return mix(EYES, { Skin: 0xC79A7B, Black: 0x2b2228, White: 0x8f9b9c, LightBlue: 0x23292c, Red: acc(t), Red_Dark: GANG_PINK, Earrings: 0xE8E0CC }); } },
@@ -930,7 +930,7 @@
   var ST_COL = { poison: 0x9BC53D, blind: 0x9C84D6, pinned: BONE, brace: 0x8b9899, burn: 0xF09A4A, smoke: 0xB8C2C0 };
   function updateStatus(u) {
     if (!u.ring) return;
-    var s = u.burn ? 'burn' : u.poison > 0 ? 'poison' : u.blind ? 'blind' : u.pinned ? 'pinned' : u.smoked ? 'smoke' : u.brace ? 'brace' : null, pin = u.ring.userData.pin;
+    var s = u.burn ? 'burn' : u.poison > 0 ? 'poison' : u.blind || u.deluded ? 'blind' : u.marked ? 'burn' : u.pinned ? 'pinned' : u.smoked ? 'smoke' : u.brace ? 'brace' : null, pin = u.ring.userData.pin;
     pin.visible = !!s; if (s) pin.material.color.setHex(ST_COL[s]);
     var mk2 = u.ring.userData.mark; mk2.visible = !!u.contract; if (u.contract) mk2.material.color.setHex(u.contract === 'you' ? VERD : BRASS);
   }
@@ -1047,6 +1047,11 @@
       ringFx(u.hex, ST_COL.blind, 0.3, 1.2, 0.45); glitch([u], 0.4, 'out');
       await wait(480); scene.remove(u.ring); u.holder.visible = false; scene.remove(u.holder); u.hex.unit = null; return;
     }
+    if (u.scent && u.scent.half === halfTurn && S[u.scent.team]) { var ss = S[u.scent.team]; u.scent = null; log('scent of blood draws 1'); draw(ss, 1); }
+    if (u.marked && u.markCard) {
+      var mc = u.markCard, ms = S[mc.team], mo = unitById(mc.owner); u.markCard = null;
+      if (ms && mo && !mo.dead && ms.hand.length < HAND_MAX) { var rc = mk('markt', mo.id); ms.hand.push(rc); log('mark target returns'); if (ms === P) { syncHand(); flyIn(rc, screenOf(u.hex.x, 1, u.hex.z), true, 0); } else ui(); }
+    }
     if (u.T.sister) {
       cutCards(u); if (u.contract) payContract(u); if (u.isLeader) retreat(u);
       if (S[u.team]) S[u.team].sisterNext = true; log('LITTLE SISTER leaves: +1 damage next turn for ' + u.team);
@@ -1159,6 +1164,7 @@
   function reduce(t, d, commit) {
     if (t.type === 'post' || t.T.decoy || d <= 0) return Math.max(0, d);
     if (S[t.team] && S[t.team].rodTake) d += 1;
+    if (t.marked) d += t.marked;
     if (t.brace) d -= 1;
     if (!t.presenceUsed && presenceNear(t)) { d -= 1; if (commit) { t.presenceUsed = true; pop('PRESENCE', t.hex, hTop(t) + 0.45, 'word'); } }
     return Math.max(0, d);
@@ -1174,6 +1180,7 @@
     if (u.hollow && t.type !== 'post' && t.hp < t.max) d += 1;
     if (t.type !== 'post') d += momentumOf(u, run);
     if (u.T.gangup && ganged(u, t)) d += S[u.team].rumble ? 2 : 1;
+    if (t.type !== 'post' && !t.T.decoy && phase === u.team && S[t.team] && !S[t.team].misUsed && postBonus(t.team, 'silence')) { d -= 1; if (commit) { S[t.team].misUsed = true; pop('MISDIRECTION', t.hex, hTop(t) + 0.45, 'word'); } }
     return reduce(t, d, commit);
   }
   async function strike(u, t, dmg) {
@@ -1198,10 +1205,16 @@
       }
     }
     if (landed && u.T.firestarter && !t.dead && t.type !== 'post') setBurn(t);
+    // Hot Hands (Spike in your post): the first attack by one of your units each turn applies Burn.
+    if (postBonus(u.team, 'spike') && !S[u.team].hotUsed && !u.T.decoy) { S[u.team].hotUsed = true; if (landed && !t.dead && t.type !== 'post') { log('hot hands'); setBurn(t); } }
     await wait(430); if (!u.dead) anim(u, 'idle');
     if (landed && rending && !t.dead && t.type !== 'post') await pushUnit(t, u.hex, 1, false);
     var all = [t].concat(splashed);
-    for (var si = 0; si < all.length; si++) if (all[si].dead) { await die(all[si]); if (all[si].gone) onKill(u, all[si]); }
+    for (var si = 0; si < all.length; si++) if (all[si].dead) {
+      await die(all[si]); if (all[si].gone) onKill(u, all[si]);
+      // Blood for Blood (Celine in their post): the enemy whose attack kills one of their units becomes Marked 2.
+      if (all[si].gone && real(all[si]) && all[si].type !== 'post' && !u.dead && postBonus(all[si].team, 'celine')) { markUnit(u, all[si].team, 2); log('blood for blood marks ' + tag(u)); }
+    }
     // Akimbo: the first attack each turn leaves her a second one; she may spend the rest of her movement between them.
     if (u.T.akimbo && !u.dead && u.attacked && phase !== 'over') {
       if (!u.akimboUsed) { u.akimboUsed = true; u.attacked = false; }
@@ -1219,10 +1232,20 @@
   // Kill Streak: after a kill she becomes Braced and may move again; the first time each turn she may also attack again. Mirages do not count.
   function onKill(u, t) {
     credit(u, t);
+    if (S[u.team] && S[u.team].noBrakes && !u.nbUsed && !u.dead && t.type !== 'post' && !t.T.decoy && u.T.move) {
+      u.nbUsed = true; u.runLeft = Math.max(u.runLeft || 0, mv(u)); log('NO BRAKES ' + tag(u)); later(450, function () { pop('NO BRAKES', u.hex, hTop(u) + 0.3, 'word'); });
+    }
     if (!u.T.streak || u.dead || t.type === 'post' || t.T.decoy) return;
     if (!u.streakUsed) { u.streakUsed = true; u.attacked = false; u.mvUsed = 0; u.runLeft = 0; } else u.runLeft = mv(u);
     u.brace = true; updateStatus(u);
     log('KILL STREAK ' + tag(u)); later(450, function () { pop('KILL STREAK', u.hex, hTop(u) + 0.3, 'word'); });
+  }
+  // Marked N: takes N more damage from every hit until the end of the marking side's next turn.
+  var halfTurn = 0;
+  function markUnit(t, by, n, card) {
+    if (t.dead || t.type === 'post') return;
+    t.marked = Math.max(t.marked || 0, n); t.markBy = by; t.markHalf = halfTurn; t.markCard = card || t.markCard || null; updateStatus(t);
+    later(200, function () { if (!t.dead) pop('MARKED ' + t.marked, t.hex, hTop(t) + 0.45, 'word'); });
   }
   // Burn: at the start of its turn it takes 1, spreads Burn to every adjacent unit, then goes out.
   function setBurn(t) {
@@ -1276,7 +1299,11 @@
   // A hidden enemy does not show up in route planning: the mover only finds it by bumping into it.
   function blocksMove(u, x) { return !!x && x !== u && !(x.team !== u.team && x.T.unseen && !sees(u.team, x)); }
   function pathTo(map, hex, start) { var m = map.par || map, p = [], h = hex; while (h && h !== start) { p.unshift(h); h = m.get(h); } return p; }
-  function spendMove(u, n) { u.lastSpend = n; if (n > 0) u.walked = true; if (u.attacked) u.runLeft = Math.max(0, (u.runLeft || 0) - n); else u.mvUsed = (u.mvUsed || 0) + n; u.moved = true; u.run = (u.run || 0) + n; }
+  function spendMove(u, n) {
+    u.lastSpend = n; if (n > 0) u.walked = true;
+    var norm = Math.min(n, normalSteps(u)), extra = n - norm; u.lastDash = extra; if (extra > 0) u.dashLeft = Math.max(0, (u.dashLeft || 0) - extra);
+    if (u.attacked) u.runLeft = Math.max(0, (u.runLeft || 0) - norm); else u.mvUsed = (u.mvUsed || 0) + norm; u.moved = true; u.run = (u.run || 0) + n;
+  }
   async function moveUnit(u, hex, path, clip, stepTime) {
     // Bumping into a hidden enemy: stop on the hex before it and keep the unused movement.
     var spent = u.lastSpend; u.lastSpend = 0;
@@ -1285,7 +1312,7 @@
       if ((u.T.glide || u.jump) && bi < path.length - 1) continue;
       var keep = bi; while (keep > 0 && path[keep - 1].unit && path[keep - 1].unit !== u) keep--;
       var refund = path.length - keep; log('BUMP ' + tag(u) + ' into hidden ' + tag(bx));
-      if (spent === path.length) { if (u.attacked) u.runLeft = (u.runLeft || 0) + refund; else u.mvUsed = Math.max(0, (u.mvUsed || 0) - refund); u.run = Math.max(0, (u.run || 0) - refund); }
+      if (spent === path.length) { var rd = Math.min(refund, u.lastDash || 0), rn = refund - rd; u.dashLeft = (u.dashLeft || 0) + rd; if (u.attacked) u.runLeft = (u.runLeft || 0) + rn; else u.mvUsed = Math.max(0, (u.mvUsed || 0) - rn); u.run = Math.max(0, (u.run || 0) - refund); }
       path = path.slice(0, keep); hex = keep ? path[keep - 1] : u.hex; break;
     }
     if (!path.length) { pop('!', u.hex, hTop(u) + 0.3, 'word'); ui(); return u.hex; }
@@ -1367,8 +1394,10 @@
     skill: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"></path>',
     weapon: '<circle cx="12" cy="12" r="5"></circle><path d="M12 2v5M12 17v5M2 12h5M17 12h5"></path>',
     wait: '<path d="M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10"></path>',
-    atk: '<path d="M4 20L20 4M13 4h7v7"></path>', hp: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path>',
-    move: '<path d="M4 12h15M13 6l6 6-6 6"></path>', range: '<circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2"></circle>',
+    atk: '<g color="#B8923C"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"></path></g>',
+    hp: '<g color="#C9584E" fill="currentColor"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"></path></g>',
+    move: '<g color="#6FCF8E" fill="currentColor"><path d="M7 4h5v8l6.5 2.6A3 3 0 0 1 20.5 17.4V20H4.5V4.5z"></path></g>',
+    range: '<g color="#8FBFD0"><circle cx="12" cy="12" r="7"></circle><path d="M12 2v6M12 16v6M2 12h6M16 12h6"></path></g>',
     poison: '<path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z"></path>',
     blind: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><path d="M4 20L20 4"></path>',
     unseen: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle>',
@@ -1404,6 +1433,8 @@
     swing: ['Swing', 'Swing N: the unit moves up to N hexes around the thing it hooked, staying the same distance from it. It can Swing even after attacking.', 'momentum', 'momentum'],
     gear: ['Gear', 'Attach to one of your units. It stays until that unit leaves the board. A unit cannot carry two of the same gear.', 'braced', 'braced'],
     smoked: ['Smoked', 'Until your next turn, it cannot be attacked from more than 1 hex away, and enemy units cannot target it with skills from more than 1 hex away.', 'blinded', 'blind'],
+    marked: ['Marked', 'Marked N: takes N more damage from every hit until the end of the next turn of the side that marked it.', 'enraged', 'rage'],
+    deluded: ['Deluded', 'On its next turn it can only attack the nearest unit, friend or foe.', 'blinded', 'blind'],
     overwatch: ['Overwatch', 'While it has not moved this turn or on your last turn, it shoots the first enemy that moves within its range, the moment that enemy steps in. Once per turn.', 'braced', 'blind']
   };
   function kwHtml(text) {
@@ -1418,7 +1449,7 @@
   function kwBox(text) { return kwList(text).map(function (k) { return '<div class="zkw">' + kwHtml('{' + k + '}') + ' ' + kwHtml(KW[k][1]) + '</div>'; }).join(''); }
   function plain(text) { return text.replace(/\{(\w+)\}/g, function (m, k) { return KW[k][0]; }); }
   var CARD = {
-    sentinel: { name: 'Sentinel', cost: 5, kind: 'hero', unit: 'sentinel', type: 'LEADER · MERCENARY', text: 'Ranged. <b>Presence:</b> while Sentinel is next to one of your units, he and each unit next to him take 1 less damage from their first hit each turn. <b>Covering Fire:</b> while he is in your post, your units within 3 hexes of it deal 1 more damage.' },
+    sentinel: { name: 'Sentinel', cost: 5, kind: 'hero', unit: 'sentinel', type: 'HERO · MERCENARY', text: 'Ranged. <b>Presence:</b> while Sentinel is next to one of your units, he and each unit next to him take 1 less damage from their first hit each turn. Brings Aimed Shot and Rally.' },
     recruit: { name: 'Recruit', cost: 1, kind: 'unit', unit: 'recruit', type: 'UNIT · MERCENARY', text: 'Melee. Cheap muscle.' },
     hiredgun: { name: 'Hired Gun', cost: 1, kind: 'unit', unit: 'hiredgun', type: 'UNIT · MERCENARY', text: 'Ranged. Fast, but falls to a single hit.' },
     operator: { name: 'Operator', cost: 2, kind: 'unit', unit: 'operator', type: 'UNIT · MERCENARY', text: 'Ranged. Brings Suppress.' },
@@ -1434,7 +1465,7 @@
     covering: { name: 'Turret Burst', cost: 1, kind: 'skill', art: 'post', type: 'SKILL · BASE', foot: 'FROM YOUR POST', text: 'Your post shoots an enemy within 5 hexes of it for 2 damage.', hint: 'TURRET BURST · TAP AN ENEMY WITHIN 5 OF YOUR POST' },
     barrage: { name: 'Barrage', cost: 3, kind: 'skill', art: 'post', type: 'SKILL · BASE', foot: 'FROM YOUR POST', text: 'Your post deals 1 damage to every enemy within 3 hexes of it.', hint: 'BARRAGE · TAP YOUR POST' },
     reinforce: { name: 'Reinforcements', cost: 4, kind: 'skill', art: 'recruit', type: 'SKILL · BASE', foot: 'FROM YOUR POST', text: 'Deploy 2 Recruits on empty hexes next to your post.', hint: 'REINFORCEMENTS · TAP YOUR POST' },
-    march: { name: 'Forced March', cost: 2, kind: 'skill', art: 'post', type: 'SKILL · BASE', foot: 'FROM YOUR POST', text: 'Your units get +1 {speed} this turn.', hint: 'FORCED MARCH · TAP YOUR POST' },
+    march: { name: 'Forced March', cost: 2, kind: 'skill', art: 'post', type: 'SKILL · BASE', foot: 'FROM YOUR POST', text: 'Each of your units can {dash} 1 at any point this turn.', hint: 'FORCED MARCH · TAP YOUR POST' },
     contract: { name: 'Contract', cost: 2, kind: 'skill', art: 'post', type: 'SKILL · CONTRACT', foot: 'FROM YOUR POST', text: 'Mark an enemy unit. When it dies, gain 1 energy and draw a card.', hint: 'CONTRACT · TAP AN ENEMY UNIT' },
     suppress: { name: 'Suppress', cost: 0, kind: 'skill', art: 'operator', type: 'SKILL · OPERATOR', foot: 'FROM ITS OPERATOR', text: 'Its Operator applies {pinned} to an enemy within 3 hexes.', hint: 'SUPPRESS · TAP AN ENEMY TO PIN IT' },
     brace: { name: 'Take Point', cost: 1, kind: 'skill', art: 'breacher', type: 'SKILL · POINTMAN', foot: 'FROM ITS POINTMAN', hexTarget: true, text: 'Its Pointman can {dash} 1, then becomes {braced}.', hint: 'TAKE POINT · TAP ITS POINTMAN OR A HEX NEXT TO IT' },
@@ -1448,8 +1479,10 @@
     gas: { name: 'Gas Grenade', cost: 2, kind: 'skill', art: 'predator', type: 'SKILL · PREDATOR', foot: 'FROM PREDATOR', text: 'Predator throws gas at a hex within 2 hexes. Every enemy on that hex or next to it takes 1 damage and gets {poison}.', hexTarget: true, hint: 'GAS GRENADE · TAP A HEX WITHIN 2' },
     mirage: { name: 'Mirage', cost: 1, kind: 'skill', art: 'silence', type: 'SKILL · SILENCE', foot: 'FROM SILENCE', hexTarget: true, text: 'Summon a {mirage} on an empty hex within 2 hexes of Silence. She may swap places with it.', hint: 'MIRAGE · TAP AN EMPTY HEX' },
     blind: { name: 'Blind', cost: 1, kind: 'skill', art: 'silence', type: 'SKILL · SILENCE', foot: 'FROM SILENCE', text: 'Apply {blinded} to an enemy within 2 hexes of Silence.', hint: 'BLIND · TAP AN ENEMY WITHIN 2' },
+    markt: { name: 'Mark Target', cost: 1, kind: 'skill', art: 'predator', type: 'SKILL · LEADER', foot: 'FROM PREDATOR', text: 'An enemy unit within 3 hexes of Predator becomes {marked} 1. If it dies while Marked, return Mark Target to your hand.', hint: 'MARK TARGET · TAP AN ENEMY WITHIN 3' },
+    delusion: { name: 'Mass Delusion', cost: 3, kind: 'skill', art: 'silence', type: 'SKILL · LEADER', foot: 'FROM SILENCE', text: 'Every enemy unit within 2 hexes of Silence gets {blinded} and {deluded}.', hint: 'MASS DELUSION · TAP SILENCE' },
     // ---------- Skarrian Gangs ----------
-    ivan: { name: 'Ivan', cost: 5, kind: 'hero', unit: 'ivan', type: 'LEADER · GANGS', faction: 'SKARRIAN GANGS', text: 'Melee. <b>Drive-By:</b> can attack partway through a move and use the rest of his {speed} after it; glides over obstacles and past units. {momentum}. <b>Got Your Back:</b> while he is in your post, the first of your units that would die on an enemy turn survives on 1 health. This works once each time he goes back into your post. Brings Burnout and Cut Through.' },
+    ivan: { name: 'Ivan', cost: 5, kind: 'hero', unit: 'ivan', type: 'HERO · GANGS', faction: 'SKARRIAN GANGS', text: 'Melee. <b>Drive-By:</b> can attack partway through a move and use the rest of his {speed} after it; glides over obstacles and past units. {momentum}. Brings Burnout and Cut Through.' },
     celine: { name: 'Celine', cost: 6, kind: 'hero', unit: 'celine', type: 'HERO · GANGS', faction: 'SKARRIAN GANGS', text: 'Melee. {momentum}. <b>Kill Streak:</b> when she kills a unit she becomes {braced} and can {dash} up to her {speed}; the first time each turn she may also attack again. Brings Boosters and Spin Kick.' },
     hayato: { name: 'Hayato', cost: 4, kind: 'hero', unit: 'hayato', type: 'HERO · GANGS', faction: 'SKARRIAN GANGS', text: 'Melee. {gangup}. <b>Gravity Well:</b> an enemy that starts its turn next to him is {pinned}. Brings Pull and Repulse.' },
     spike: { name: 'Spike', cost: 3, kind: 'hero', unit: 'spike', type: 'HERO · GANGS', faction: 'SKARRIAN GANGS', text: 'Ranged. <b>Firestarter:</b> his attacks apply {burn}. Brings Molotov and Charge.' },
@@ -1472,6 +1505,10 @@
     burnout: { name: 'Burnout', cost: 1, kind: 'skill', art: 'ivan', type: 'SKILL · IVAN', faction: 'SKARRIAN GANGS', foot: 'FROM IVAN', text: 'Ivan gets +2 {speed} this turn.', hint: 'BURNOUT · TAP IVAN' },
     cutthrough: { name: 'Cut Through', cost: 2, kind: 'skill', art: 'ivan', type: 'SKILL · IVAN', faction: 'SKARRIAN GANGS', foot: 'FROM IVAN', hexTarget: true, text: 'Ivan can {dash} 3 in a straight line, over anything in the way, dealing 1 damage to every enemy unit he passes. Counts for {momentum}.', hint: 'CUT THROUGH · TAP A HEX IN A STRAIGHT LINE' },
     rideordie: { name: 'Ride or Die', cost: 4, kind: 'skill', art: 'ivan', type: 'SKILL · LEADER', faction: 'SKARRIAN GANGS', foot: 'FROM IVAN', text: 'This turn your units get +1 {speed} and deal 1 more damage. Until your next turn they take 1 more damage.', hint: 'RIDE OR DIE · TAP IVAN' },
+    nobrakes: { name: 'No Brakes', cost: 4, kind: 'skill', art: 'celine', type: 'SKILL · LEADER', faction: 'SKARRIAN GANGS', foot: 'FROM CELINE', text: 'This turn, the first time each of your units kills a unit, it can {dash} up to its {speed}.', hint: 'NO BRAKES · TAP CELINE' },
+    singularity: { name: 'Singularity', cost: 4, kind: 'skill', art: 'hayato', type: 'SKILL · LEADER', faction: 'SKARRIAN GANGS', foot: 'FROM HAYATO', text: '{pull} every enemy unit within 3 hexes of Hayato up to 2 hexes towards him. Then each of them is {pinned}.', hint: 'SINGULARITY · TAP HAYATO' },
+    burndown: { name: 'Burn It Down', cost: 4, kind: 'skill', art: 'spike', type: 'SKILL · LEADER', faction: 'SKARRIAN GANGS', foot: 'FROM SPIKE', text: 'Every enemy unit with {burn} takes 2 damage and spreads Burn to every unit next to it.', hint: 'BURN IT DOWN · TAP SPIKE' },
+    pitstop: { name: 'Pit Stop', cost: 3, kind: 'skill', art: 'moxie', type: 'SKILL · LEADER', faction: 'SKARRIAN GANGS', foot: 'FROM MOXIE', text: 'Your units within 2 hexes of Moxie restore 2 health and get +1 {speed} this turn.', hint: 'PIT STOP · TAP MOXIE' },
     boosters: { name: 'Boosters', cost: 1, kind: 'skill', art: 'celine', type: 'SKILL · CELINE', faction: 'SKARRIAN GANGS', foot: 'FROM CELINE', hexTarget: true, text: 'Celine can {dash} 3 in a straight line. Counts for {momentum}.', hint: 'BOOSTERS · TAP A HEX IN A STRAIGHT LINE' },
     spinkick: { name: 'Spin Kick', cost: 1, kind: 'skill', art: 'celine', type: 'SKILL · CELINE', faction: 'SKARRIAN GANGS', foot: 'FROM CELINE', text: 'Celine deals 1 damage plus her {momentum} damage to every enemy next to her. This uses up her Momentum.', hint: 'SPIN KICK · TAP CELINE' },
     pull: { name: 'Pull', cost: 1, kind: 'skill', art: 'hayato', type: 'SKILL · HAYATO', faction: 'SKARRIAN GANGS', foot: 'FROM HAYATO', text: '{pull} an enemy within 3 hexes of Hayato up to 2 hexes towards him.', hint: 'PULL · TAP AN ENEMY WITHIN 3' },
@@ -1486,7 +1523,7 @@
     rend: { name: 'Rend', cost: 1, kind: 'skill', art: 'skbrawler', type: 'SKILL · BRAWLER', faction: 'SKARRIAN GANGS', foot: 'FROM ITS BRAWLER', text: 'Its Brawler’s next attack this turn deals 1 more damage and {push}es the target 1 hex.', hint: 'REND · TAP ITS BRAWLER' },
     throw: { name: 'Throw', cost: 2, kind: 'skill', art: 'skwrecker', type: 'SKILL · WRECKER', faction: 'SKARRIAN GANGS', foot: 'FROM ITS WRECKER', text: 'Its Wrecker throws an enemy next to it up to 3 hexes straight away, over anything in the way. It and every unit next to where it lands take 1 damage.', hint: 'THROW · TAP AN ENEMY NEXT TO IT' },
     // ---------- Wanderers ----------
-    chae: { name: 'Chae', cost: 7, kind: 'hero', unit: 'chae', type: 'LEADER · WANDERER', faction: 'WANDERER · GANGS', text: 'Ranged. <b>Akimbo:</b> has 2 attacks each turn. She can move between them. Brings Grapple Swing and Ricochet.' },
+    chae: { name: 'Chae', cost: 7, kind: 'hero', unit: 'chae', type: 'HERO · WANDERER', faction: 'WANDERER · GANGS', text: 'Ranged. <b>Akimbo:</b> has 2 attacks each turn. She can move between them. Brings Grapple Swing and Ricochet.' },
     raptor: { name: 'Raptor', cost: 1, kind: 'unit', unit: 'raptor', type: 'UNIT · WANDERER', faction: 'WANDERER', text: 'Melee. Fast.' },
     drifter: { name: 'Drifter', cost: 3, kind: 'unit', unit: 'drifter', type: 'UNIT · WANDERER', faction: 'WANDERER', text: 'Ranged. Deals 1 more damage while none of your other units is next to it.' },
     drone: { name: 'Scout Drone', cost: 1, kind: 'unit', unit: 'drone', type: 'UNIT · WANDERER', faction: 'WANDERER', text: 'Flies. Does not attack. Your units can see {unseen} enemies within 2 hexes of it. Grapple Swing can hook it.' },
@@ -1505,7 +1542,25 @@
   };
   var SKILLS = { operator: ['suppress'], breacher: ['brace'], medic: ['dressing'], demo: ['frag'], veteran: ['oldtricks'], sentinel: ['aimed', 'rally'], predator: ['doubletap', 'gas'], silence: ['mirage', 'blind'],
     ivan: ['burnout', 'cutthrough'], celine: ['boosters', 'spinkick'], hayato: ['pull', 'repulse'], spike: ['molotov', 'bomb'], moxie: ['luckyfind', 'tuneup'], bruiser: ['shove'], slinger: ['potshot'], rider: ['nitro'], skbrawler: ['rend'], skwrecker: ['throw'], chae: ['swing', 'ricochet'] };
-  var LEADER_SKILL = { sentinel: 'charge', ivan: 'rideordie', chae: ['bulletstorm', 'reload'] };
+  var LEADER_SKILL = { sentinel: 'charge', ivan: 'rideordie', chae: ['bulletstorm', 'reload'], predator: 'markt', silence: 'delusion', celine: 'nobrakes', hayato: 'singularity', spike: 'burndown', moxie: 'pitstop' };
+  // What a hero gets only as your leader: its in-post bonus (while it is inside your post). Any hero can lead.
+  var POST_BONUS = {
+    sentinel: ['Covering Fire', 'your units within 3 hexes of your post deal 1 more damage.'],
+    ivan: ['Got Your Back', 'the first of your units that would die on an enemy turn survives on 1 health. This works once each time he goes back into your post.'],
+    chae: null,
+    predator: ['Scent of Blood', 'at the start of your turn the enemy unit you can see with the lowest health (nearest your post on a tie, never a Mirage) becomes {marked} 1. If it dies that turn, draw 1 card.'],
+    silence: ['Misdirection', 'the first attack on one of your units each enemy turn deals 1 less damage.'],
+    celine: ['Blood for Blood', 'an enemy unit whose attack kills one of your units becomes {marked} 2.'],
+    hayato: ['Lift', 'your units get +1 {speed} on the turn they are deployed.'],
+    spike: ['Hot Hands', 'the first attack by one of your units each turn applies {burn}.'],
+    moxie: ['Scrap Pile', 'the first skill card you play each turn costs 1 less.']
+  };
+  // The leader text a hero card shows when it is your leader (and in the library).
+  function leaderText(k) {
+    var T = TYPES[k], pb = POST_BONUS[k], ls = leaderSkills(k).map(function (x) { return CARD[x].name; });
+    return '<b>As leader:</b> ready on turn ' + (T.lead || LEADER_TURN) + '. ' + (pb ? '<b>' + pb[0] + ':</b> while ' + (/^(predator|silence|celine|moxie|chae)$/.test(k) ? 'she' : 'he') + ' is in your post, ' + pb[1] + ' ' : 'No in-post bonus. ') + (ls.length ? 'Also brings ' + ls.join(' and ') + '.' : '');
+  }
+  function postBonus(team, k) { var sd = S[team]; return !!sd && !sd.leader.unit && sd.leader.key === k; }
   function leaderSkills(type) { var l = LEADER_SKILL[type]; return !l ? [] : Array.isArray(l) ? l : [l]; }
   var HAND_MAX = 10;
   var DECK = ['recruit', 'recruit', 'recruit', 'hiredgun', 'hiredgun', 'silence', 'operator', 'operator', 'operator', 'breacher', 'breacher', 'medic', 'medic', 'predator', 'demo', 'demo', 'sharpshooter', 'sharpshooter', 'veteran', 'resupply', 'resupply', 'patch', 'patch', 'contract', 'contract', 'covering', 'covering', 'barrage', 'reinforce', 'march'];
@@ -1516,8 +1571,52 @@
     'punk', 'punk', 'rider', 'rider', 'skbrawler', 'tripwire', 'tripwire', 'shakedown', 'breacher', 'medic', 'sharpshooter'];
   // Each side picks a faction deck; the leader comes with it. The choice is kept on this device.
   var FACTIONS = { merc: { name: 'MERCENARY', leader: 'sentinel', deck: DECK }, gang: { name: 'SKARRIAN GANGS', leader: 'ivan', deck: DECK_GANG }, wand: { name: 'WANDERER', leader: 'chae', deck: DECK_WAND } };
+  // ---------- decks: the three starters plus your own, saved on this device ----------
+  var STARTER_NAME = { merc: 'SENTINEL MERCS', gang: 'IVAN GANG', wand: 'CHAE SOLO' };
+  var STARTERS = Object.keys(FACTIONS).map(function (k) { return { id: k, name: STARTER_NAME[k] || FACTIONS[k].name, leader: FACTIONS[k].leader, cards: FACTIONS[k].deck.slice(), starter: true }; });
+  var MY_DECKS = [];
+  try { MY_DECKS = JSON.parse(window.localStorage.getItem('mercDemoMyDecks') || '[]').filter(function (d) { return d && d.id && CARD[d.leader] && Array.isArray(d.cards); }); } catch (e) { MY_DECKS = []; }
+  function saveMyDecks() { try { window.localStorage.setItem('mercDemoMyDecks', JSON.stringify(MY_DECKS)); } catch (e) {} }
+  function allDecks() { return STARTERS.concat(MY_DECKS); }
+  function deckById(id) { return allDecks().filter(function (d) { return d.id === id; })[0] || null; }
   var PICK = { you: 'merc', foe: 'merc' };
-  try { var savedPick = JSON.parse(window.localStorage.getItem('mercDemoDecks') || 'null'); if (savedPick && FACTIONS[savedPick.you] && FACTIONS[savedPick.foe]) PICK = savedPick; } catch (e) {}
+  try { var savedPick = JSON.parse(window.localStorage.getItem('mercDemoDecks') || 'null'); if (savedPick && deckById(savedPick.you) && deckById(savedPick.foe)) PICK = savedPick; } catch (e) {}
+  // Factions of a card: merc (no faction named), gang, wand. Chae is Wanderer and Gangs.
+  function facsOf(k) { var f = CARD[k].faction || 'MERCENARY'; return f.split(' · ').map(function (x) { return /GANG/.test(x) ? 'gang' : /WANDER/.test(x) ? 'wand' : 'merc'; }); }
+  var FAC_NAME = { merc: 'MERCENARY', gang: 'GANGS', wand: 'WANDERER' };
+  var DECK_SIZE = 30, MAX_COPIES = 3, MAIN_MIN = 20, UNLOCK = 5, MERC_UNITS = 3;
+  var NOT_DECKABLE = ['detonate', 'stitchup'];
+  // Cards you can put in a deck: units, heroes, and skills not brought by a unit or a leader.
+  function deckable(k) {
+    var d = CARD[k]; if (!d || NOT_DECKABLE.indexOf(k) >= 0) return false;
+    if (d.kind === 'unit' || d.kind === 'hero') return true;
+    var owned = false; Object.keys(SKILLS).forEach(function (u) { if (SKILLS[u].indexOf(k) >= 0) owned = true; }); Object.keys(LEADER_SKILL).forEach(function (u) { if (leaderSkills(u).indexOf(k) >= 0) owned = true; });
+    return !owned;
+  }
+  function heroOk(k) { return CARD[k] && CARD[k].kind === 'hero'; }
+  // Deckbuilding rules. Returns the first broken rule in words, or null.
+  function deckProblem(dk) {
+    if (!heroOk(dk.leader)) return 'PICK A LEADER';
+    var main = facsOf(dk.leader), counts = {}, n = dk.cards.length;
+    for (var i = 0; i < n; i++) { var k = dk.cards[i]; if (!deckable(k)) return (CARD[k] ? CARD[k].name.toUpperCase() : k) + ' CANNOT GO IN A DECK'; counts[k] = (counts[k] || 0) + 1; }
+    if (counts[dk.leader]) return 'YOUR LEADER CANNOT ALSO BE IN THE DECK';
+    var keys = Object.keys(counts);
+    for (var j = 0; j < keys.length; j++) { var lim = CARD[keys[j]].kind === 'hero' ? 1 : MAX_COPIES; if (counts[keys[j]] > lim) return 'AT MOST ' + lim + ' ' + (lim === 1 ? 'COPY' : 'COPIES') + ' OF ' + CARD[keys[j]].name.toUpperCase(); }
+    var heroes = dk.cards.filter(function (k) { return CARD[k].kind === 'hero'; });
+    if (main.indexOf('wand') >= 0 && heroes.length) return 'A WANDERER LEADER TAKES NO OTHER HEROES';
+    var inMain = function (k) { return facsOf(k).some(function (f) { return main.indexOf(f) >= 0; }); };
+    var mainN = dk.cards.filter(inMain).length;
+    var off = {}; dk.cards.forEach(function (k) { if (inMain(k) || CARD[k].kind === 'hero') return; var f = facsOf(k)[0]; (off[f] = off[f] || []).push(k); });
+    var facs = Object.keys(off);
+    for (var fi = 0; fi < facs.length; fi++) {
+      var f = facs[fi], list = off[f], unlock = heroes.filter(function (h) { return facsOf(h).indexOf(f) >= 0; }).length * UNLOCK;
+      var trait = f === 'merc' ? Math.min(MERC_UNITS, list.filter(function (k) { return CARD[k].kind === 'unit'; }).length) : 0;
+      if (list.length - trait > unlock) return (f === 'merc' ? 'TOO MANY ' + FAC_NAME[f] + ' CARDS: ' + MERC_UNITS + ' UNITS FREE, ' : 'TOO MANY ' + FAC_NAME[f] + ' CARDS: ') + UNLOCK + ' PER ' + FAC_NAME[f] + ' HERO';
+    }
+    if (n !== DECK_SIZE) return n + '/' + DECK_SIZE + ' CARDS';
+    if (mainN < MAIN_MIN) return 'AT LEAST ' + MAIN_MIN + ' CARDS FROM ' + main.map(function (f) { return FAC_NAME[f]; }).join(' OR ');
+    return null;
+  }
   Object.keys(CARD).forEach(function (k) { var d = CARD[k]; if (d.unit && !d.hint) d.hint = d.name.toUpperCase() + ' · TAP A LIT HEX NEAR YOUR POST'; });
   var PORTRAIT = {};
   var CARD_BACK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420"><rect x="0" y="0" width="300" height="420" fill="#14181C"></rect><ellipse cx="90" cy="120" rx="150" ry="110" fill="#1C2228" opacity="0.7"></ellipse><ellipse cx="230" cy="330" rx="130" ry="100" fill="#0D1013" opacity="0.6"></ellipse><g><path d="M30 60 L30 150 L52 172 L52 210" fill="none" stroke="#2E3740" stroke-width="3"></path><path d="M60 30 L128 30 L150 52" fill="none" stroke="#2E3740" stroke-width="3"></path><path d="M44 44 L78 78 L78 150 L88 162" fill="none" stroke="#3A444E" stroke-width="2"></path><path d="M96 66 L132 66 L150 84" fill="none" stroke="#252C33" stroke-width="2"></path><circle cx="30" cy="60" r="3" fill="#56626E"></circle><circle cx="60" cy="30" r="3" fill="#56626E"></circle><circle cx="44" cy="44" r="3.5" fill="#6A747E"></circle><circle cx="78" cy="150" r="2.5" fill="#56626E"></circle><rect x="24" y="96" width="12" height="3" fill="#56626E"></rect><rect x="24" y="104" width="12" height="3" fill="#56626E"></rect><polygon points="20,20 46,20 20,46" fill="#3A444E"></polygon></g><g transform="translate(300,0) scale(-1,1)"><path d="M30 60 L30 150 L52 172 L52 210" fill="none" stroke="#2E3740" stroke-width="3"></path><path d="M60 30 L128 30 L150 52" fill="none" stroke="#2E3740" stroke-width="3"></path><path d="M44 44 L78 78 L78 150 L88 162" fill="none" stroke="#3A444E" stroke-width="2"></path><path d="M96 66 L132 66 L150 84" fill="none" stroke="#252C33" stroke-width="2"></path><circle cx="30" cy="60" r="3" fill="#56626E"></circle><circle cx="60" cy="30" r="3" fill="#56626E"></circle><circle cx="44" cy="44" r="3.5" fill="#6A747E"></circle><circle cx="78" cy="150" r="2.5" fill="#56626E"></circle><rect x="24" y="96" width="12" height="3" fill="#56626E"></rect><rect x="24" y="104" width="12" height="3" fill="#56626E"></rect><polygon points="20,20 46,20 20,46" fill="#3A444E"></polygon></g><g transform="rotate(180 150 210)"><path d="M30 60 L30 150 L52 172 L52 210" fill="none" stroke="#2E3740" stroke-width="3"></path><path d="M60 30 L128 30 L150 52" fill="none" stroke="#2E3740" stroke-width="3"></path><path d="M44 44 L78 78 L78 150 L88 162" fill="none" stroke="#3A444E" stroke-width="2"></path><path d="M96 66 L132 66 L150 84" fill="none" stroke="#252C33" stroke-width="2"></path><circle cx="30" cy="60" r="3" fill="#56626E"></circle><circle cx="60" cy="30" r="3" fill="#56626E"></circle><circle cx="44" cy="44" r="3.5" fill="#6A747E"></circle><circle cx="78" cy="150" r="2.5" fill="#56626E"></circle><rect x="24" y="96" width="12" height="3" fill="#56626E"></rect><rect x="24" y="104" width="12" height="3" fill="#56626E"></rect><polygon points="20,20 46,20 20,46" fill="#3A444E"></polygon></g><g transform="translate(0,420) scale(1,-1)"><path d="M30 60 L30 150 L52 172 L52 210" fill="none" stroke="#2E3740" stroke-width="3"></path><path d="M60 30 L128 30 L150 52" fill="none" stroke="#2E3740" stroke-width="3"></path><path d="M44 44 L78 78 L78 150 L88 162" fill="none" stroke="#3A444E" stroke-width="2"></path><path d="M96 66 L132 66 L150 84" fill="none" stroke="#252C33" stroke-width="2"></path><circle cx="30" cy="60" r="3" fill="#56626E"></circle><circle cx="60" cy="30" r="3" fill="#56626E"></circle><circle cx="44" cy="44" r="3.5" fill="#6A747E"></circle><circle cx="78" cy="150" r="2.5" fill="#56626E"></circle><rect x="24" y="96" width="12" height="3" fill="#56626E"></rect><rect x="24" y="104" width="12" height="3" fill="#56626E"></rect><polygon points="20,20 46,20 20,46" fill="#3A444E"></polygon></g><rect x="5" y="5" width="290" height="410" rx="16" fill="none" stroke="#4A5662" stroke-width="6"></rect><rect x="14" y="14" width="272" height="392" rx="9" fill="none" stroke="#0B0D0F" stroke-width="2"></rect><g><polygon points="150,96 172,108 150,120 128,108" fill="#1E242A" stroke="#56626E" stroke-width="2"></polygon><rect x="138" y="72" width="5" height="5" fill="#8FBFD0" opacity="0.7"></rect><rect x="147.5" y="72" width="5" height="5" fill="#8FBFD0" opacity="0.7"></rect><rect x="157" y="72" width="5" height="5" fill="#8FBFD0" opacity="0.35"></rect></g><g transform="rotate(180 150 210)"><polygon points="150,96 172,108 150,120 128,108" fill="#1E242A" stroke="#56626E" stroke-width="2"></polygon><rect x="138" y="72" width="5" height="5" fill="#8FBFD0" opacity="0.7"></rect><rect x="147.5" y="72" width="5" height="5" fill="#8FBFD0" opacity="0.7"></rect><rect x="157" y="72" width="5" height="5" fill="#8FBFD0" opacity="0.35"></rect></g><polygon points="226,166 226,254 150,298 74,254 74,166 150,122" fill="none" stroke="#2E3740" stroke-width="2"></polygon><polygon points="217.5,171 217.5,249 150,288 82.5,249 82.5,171 150,132" fill="#090B0E" stroke="#7C8792" stroke-width="3.5"></polygon><polygon points="208,176.5 208,243.5 150,277 92,243.5 92,176.5 150,143" fill="none" stroke="#252C33" stroke-width="1.5"></polygon><g><path d="M146 270 C112 256 100 222 122 200 C134 188 136 176 130 162 C152 176 158 200 146 220 C138 234 140 254 146 270 Z" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" opacity="0.06"></path><path d="M146 270 C112 256 100 222 122 200 C134 188 136 176 130 162 C152 176 158 200 146 220 C138 234 140 254 146 270 Z" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" opacity="0.1"></path><path d="M146 270 C112 256 100 222 122 200 C134 188 136 176 130 162 C152 176 158 200 146 220 C138 234 140 254 146 270 Z" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" opacity="0.16"></path><path d="M146 270 C112 256 100 222 122 200 C134 188 136 176 130 162 C152 176 158 200 146 220 C138 234 140 254 146 270 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" opacity="0.3"></path><path d="M146 270 C112 256 100 222 122 200 C134 188 136 176 130 162 C152 176 158 200 146 220 C138 234 140 254 146 270 Z" fill="#FFFFFF"></path><path d="M136 252 C124 240 120 222 130 208" fill="none" stroke="#14181C" stroke-width="2" opacity="0.35"></path></g><g transform="rotate(180 150 210)"><path d="M146 270 C112 256 100 222 122 200 C134 188 136 176 130 162 C152 176 158 200 146 220 C138 234 140 254 146 270 Z" fill="none" stroke="#D2222D" stroke-width="22" stroke-linejoin="round" opacity="0.06"></path><path d="M146 270 C112 256 100 222 122 200 C134 188 136 176 130 162 C152 176 158 200 146 220 C138 234 140 254 146 270 Z" fill="none" stroke="#D2222D" stroke-width="14" stroke-linejoin="round" opacity="0.1"></path><path d="M146 270 C112 256 100 222 122 200 C134 188 136 176 130 162 C152 176 158 200 146 220 C138 234 140 254 146 270 Z" fill="none" stroke="#D2222D" stroke-width="8" stroke-linejoin="round" opacity="0.16"></path><path d="M146 270 C112 256 100 222 122 200 C134 188 136 176 130 162 C152 176 158 200 146 220 C138 234 140 254 146 270 Z" fill="none" stroke="#D2222D" stroke-width="4" stroke-linejoin="round" opacity="0.3"></path><path d="M146 270 C112 256 100 222 122 200 C134 188 136 176 130 162 C152 176 158 200 146 220 C138 234 140 254 146 270 Z" fill="#D2222D"></path><path d="M136 252 C124 240 120 222 130 208" fill="none" stroke="#14181C" stroke-width="2" opacity="0.35"></path></g><line x1="77.7" y1="227.5" x2="108.6" y2="226.1" stroke="#C9D2DA" stroke-width="1.2" opacity="0.11"></line><line x1="179.1" y1="371.9" x2="207.9" y2="374.9" stroke="#C9D2DA" stroke-width="0.6" opacity="0.16"></line><line x1="141.8" y1="343.2" x2="173.9" y2="346.9" stroke="#C9D2DA" stroke-width="0.6" opacity="0.08"></line><line x1="53.8" y1="378.6" x2="62.4" y2="378.5" stroke="#C9D2DA" stroke-width="0.6" opacity="0.07"></line><line x1="276.3" y1="28.9" x2="309.3" y2="50.2" stroke="#C9D2DA" stroke-width="0.8" opacity="0.10"></line><line x1="210.4" y1="360.0" x2="248.7" y2="379.5" stroke="#C9D2DA" stroke-width="0.8" opacity="0.13"></line><line x1="171.2" y1="393.8" x2="191.4" y2="385.3" stroke="#C9D2DA" stroke-width="0.6" opacity="0.06"></line><line x1="71.9" y1="394.3" x2="103.7" y2="396.1" stroke="#C9D2DA" stroke-width="0.8" opacity="0.10"></line><line x1="242.0" y1="239.3" x2="265.1" y2="244.0" stroke="#C9D2DA" stroke-width="0.6" opacity="0.15"></line><line x1="200.2" y1="379.9" x2="235.6" y2="408.7" stroke="#C9D2DA" stroke-width="1.2" opacity="0.13"></line><line x1="204.8" y1="141.3" x2="233.9" y2="147.5" stroke="#C9D2DA" stroke-width="0.6" opacity="0.13"></line><line x1="70.3" y1="341.3" x2="88.5" y2="346.2" stroke="#C9D2DA" stroke-width="0.6" opacity="0.10"></line><line x1="188.3" y1="203.5" x2="198.8" y2="202.6" stroke="#C9D2DA" stroke-width="0.6" opacity="0.05"></line><line x1="129.9" y1="176.4" x2="158.2" y2="163.7" stroke="#C9D2DA" stroke-width="0.6" opacity="0.09"></line><line x1="173.8" y1="230.1" x2="187.0" y2="243.3" stroke="#C9D2DA" stroke-width="0.6" opacity="0.16"></line><line x1="97.5" y1="42.5" x2="106.3" y2="45.2" stroke="#C9D2DA" stroke-width="0.6" opacity="0.16"></line><line x1="92.5" y1="116.3" x2="133.5" y2="135.3" stroke="#C9D2DA" stroke-width="0.8" opacity="0.08"></line><line x1="276.6" y1="367.1" x2="302.1" y2="366.2" stroke="#C9D2DA" stroke-width="1.2" opacity="0.09"></line><line x1="251.2" y1="281.7" x2="291.8" y2="262.3" stroke="#C9D2DA" stroke-width="1.2" opacity="0.08"></line><line x1="187.1" y1="295.4" x2="204.1" y2="313.1" stroke="#C9D2DA" stroke-width="0.8" opacity="0.11"></line><line x1="163.4" y1="16.5" x2="193.4" y2="17.2" stroke="#C9D2DA" stroke-width="0.6" opacity="0.09"></line><line x1="174.6" y1="64.8" x2="194.0" y2="71.9" stroke="#C9D2DA" stroke-width="0.8" opacity="0.12"></line><line x1="109.3" y1="292.0" x2="117.0" y2="296.2" stroke="#C9D2DA" stroke-width="0.6" opacity="0.16"></line><line x1="17.9" y1="158.2" x2="36.1" y2="164.7" stroke="#C9D2DA" stroke-width="1.2" opacity="0.09"></line><line x1="112.5" y1="135.8" x2="143.1" y2="134.4" stroke="#C9D2DA" stroke-width="0.8" opacity="0.14"></line><line x1="40.9" y1="334.0" x2="63.2" y2="359.7" stroke="#C9D2DA" stroke-width="0.6" opacity="0.08"></line><polygon points="-1.0,67.0 8.0,65.0 10.0,72.0 2.0,75.0" fill="#0B0D0F" ></polygon><polygon points="2.0,69.0 7.0,68.0 7.0,71.0" fill="#8A939B" opacity="0.5"></polygon><polygon points="291.0,147.0 300.0,145.0 302.0,152.0 294.0,155.0" fill="#0B0D0F" ></polygon><polygon points="294.0,149.0 299.0,148.0 299.0,151.0" fill="#8A939B" opacity="0.5"></polygon><polygon points="115.0,0.0 124.0,-2.0 126.0,5.0 118.0,8.0" fill="#0B0D0F" ></polygon><polygon points="118.0,2.0 123.0,1.0 123.0,4.0" fill="#8A939B" opacity="0.5"></polygon><polygon points="205.0,414.0 214.0,412.0 216.0,419.0 208.0,422.0" fill="#0B0D0F" ></polygon><polygon points="208.0,416.0 213.0,415.0 213.0,418.0" fill="#8A939B" opacity="0.5"></polygon><polygon points="-2.0,327.0 7.0,325.0 9.0,332.0 1.0,335.0" fill="#0B0D0F" ></polygon><polygon points="1.0,329.0 6.0,328.0 6.0,331.0" fill="#8A939B" opacity="0.5"></polygon><polygon points="292.0,297.0 301.0,295.0 303.0,302.0 295.0,305.0" fill="#0B0D0F" ></polygon><polygon points="295.0,299.0 300.0,298.0 300.0,301.0" fill="#8A939B" opacity="0.5"></polygon><polygon points="55.0,413.0 64.0,411.0 66.0,418.0 58.0,421.0" fill="#0B0D0F" ></polygon><polygon points="58.0,415.0 63.0,414.0 63.0,417.0" fill="#8A939B" opacity="0.5"></polygon><polygon points="245.0,1.0 254.0,-1.0 256.0,6.0 248.0,9.0" fill="#0B0D0F" ></polygon><polygon points="248.0,3.0 253.0,2.0 253.0,5.0" fill="#8A939B" opacity="0.5"></polygon></svg>';
@@ -1525,7 +1624,7 @@
 
   // ---------- the two sides: identical rules, one played by you and one by the AI ----------
   var S = {}, P = null, F = null;
-  function newSide(team, postHex) { var fac = PICK[team]; return { team: team, fac: fac, postHex: postHex, post: null, hand: [], deck: [], energy: 0, max: 0, bonus: 0, malus: 0, drawn: false, leader: { key: FACTIONS[fac].leader, avail: TYPES[FACTIONS[fac].leader].lead || LEADER_TURN, unit: null, deaths: 0 } }; }
+  function newSide(team, postHex) { var dk = deckById(PICK[team]) || STARTERS[0]; return { team: team, fac: dk.id, deckDef: dk, postHex: postHex, post: null, hand: [], deck: [], energy: 0, max: 0, bonus: 0, malus: 0, drawn: false, leader: { key: dk.leader, avail: TYPES[dk.leader].lead || LEADER_TURN, unit: null, deaths: 0 } }; }
   var LC = { id: 'L', key: 'sentinel', leader: true };
   var undo = null;
   function doUndo() {
@@ -1539,9 +1638,12 @@
   function mk(key, owner) { return { id: ++cid, key: key, owner: owner || null }; }
   // Bullet Storm costs 1 less for each different thing Chae has done this turn.
   function costOf(c) {
-    if (c.leader) return 0; var d = CARD[c.key];
-    if (c.key === 'bulletstorm') { var o = ownerOf(c); if (o) return Math.max(0, d.cost - [o.walked, o.didAttack, o.didSwing, o.didRico].filter(Boolean).length); }
-    return d.cost;
+    if (c.leader) return 0; var d = CARD[c.key], cost = d.cost;
+    if (c.key === 'bulletstorm') { var o = ownerOf(c); if (o) cost = Math.max(0, d.cost - [o.walked, o.didAttack, o.didSwing, o.didRico].filter(Boolean).length); }
+    // Scrap Pile (Moxie in your post): the first skill card you play each turn costs 1 less.
+    var sd = P && P.hand.indexOf(c) >= 0 ? P : F && F.hand.indexOf(c) >= 0 ? F : null;
+    if (sd && d.kind === 'skill' && !sd.scrapUsed && postBonus(sd.team, 'moxie')) cost = Math.max(0, cost - 1);
+    return cost;
   }
   function leaderState(sd) { return sd.leader.unit ? 'out' : turn >= sd.leader.avail ? 'ready' : 'wait'; }
   function costHex(n) { return '<div class="cost"><svg viewBox="0 0 36 40" aria-hidden="true"><polygon points="' + HEXP + '" fill="#0F1317" stroke="#8FBFD0" stroke-width="2.5"></polygon></svg><b>' + n + '</b></div>'; }
@@ -1621,11 +1723,11 @@
   function pilePulse() { wa(pileEl, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 220 }); }
   var zoomId = null;
   function zoomHtml(c, foe) {
-    var d = CARD[c.key], T = d.unit ? TYPES[d.unit] : null;
-    var foot = T ? '<div class="zstats">' + [['atk', T.atk], ['hp', T.hp], ['move', T.move], ['range', T.range]].map(function (s) { return '<div>' + ico(ICON[s[0]], 13) + s[1] + '</div>'; }).join('') + '</div>'
+    var d = CARD[c.key], T = d.unit ? TYPES[d.unit] : null, ztext = d.text + (c.leader && d.kind === 'hero' ? ' ' + leaderText(c.key) : '');
+    var foot = T ? '<div class="zstats">' + [['atk', T.atk], ['hp', T.hp], ['move', T.move], ['range', T.range]].map(function (s) { return '<div>' + ico(ICON[s[0]], 13) + '<span>' + s[1] + '</span></div>'; }).join('') + '</div>'
       : '<div class="zfoot">' + (foe ? d.foot.replace('YOUR', 'ITS') : d.foot) + '</div>';
     return '<div class="zhd">' + costHex(c.leader ? 0 : d.cost) + '<div class="znm">' + d.name + '</div></div><div class="zart"' + artOf(d) + '></div><div class="ztype">' + ico(ICON[d.kind], 14) + d.type +
-      '</div><div class="zrules">' + kwHtml(d.text) + (c.leader && d.unit ? retText(d.unit) : '') + kwBox(d.text) + '</div>' + foot;
+      '</div><div class="zrules">' + kwHtml(ztext) + (c.leader && d.unit ? retText(d.unit) : '') + kwBox(ztext) + '</div>' + foot;
   }
   function fitZoomText(el) {
     ['.znm', '.ztype'].forEach(function (s) {
@@ -1666,20 +1768,20 @@
   var inspecting = null;
   function statusKeys(u) {
     var src = u.T.decoy ? silOf(u.team) : u, k = [];
-    if (u.pinned) k.push('pinned'); if (u.poison > 0) k.push('poison'); if (u.burn) k.push('burn'); if (u.blind) k.push('blinded'); if (u.smoked) k.push('smoked'); if (u.brace) k.push('braced');
+    if (u.pinned) k.push('pinned'); if (u.poison > 0) k.push('poison'); if (u.burn) k.push('burn'); if (u.blind) k.push('blinded'); if (u.deluded) k.push('deluded'); if (u.marked) k.push('marked'); if (u.smoked) k.push('smoked'); if (u.brace) k.push('braced');
     return k;
   }
   function inspectHtml(u) {
     var own = u.team === 'you', mine = u.T.decoy && own, key = u.T.decoy ? 'silence' : u.type, d = CARD[key], sl = u.T.decoy ? silOf(u.team) : null;
     var name = mine ? 'Mirage' : d.name, type = mine ? 'SUMMONED · SILENCE' : d.type, cost = mine || u.isLeader ? 0 : d.cost;
-    var text = mine ? KW.mirage[1] : d.text, st = statusKeys(u), extra = [];
+    var text = mine ? KW.mirage[1] : d.text + (u.isLeader && d.kind === 'hero' ? ' ' + leaderText(key) : ''), st = statusKeys(u), extra = [];
     if (u.aimed) extra.push('Next attack deals 1 more.'); if (u.rally) extra.push('+' + u.rally + ' damage this turn.'); if (u.kills) extra.push(u.kills + (u.kills === 1 ? ' kill.' : ' kills.'));
     if (u.contract) extra.push('Under ' + (u.contract === 'you' ? 'your' : 'enemy') + ' contract.');
     if (momentumOf(u) > 0) extra.push('Momentum +' + momentumOf(u) + '.'); if (u.enragedOn) extra.push('Enraged: +1 damage.'); if (u.rend) extra.push('Rend ready.');
     var hp = u.T.decoy && !mine ? (sl ? sl.hp : 2) : (mine ? 1 : u.hp), max = u.T.decoy ? 2 : u.max;
     if (mine) max = 1;
     var atk = u.T.decoy ? (mine ? 0 : TYPES.silence.atk + overwatch(u, u.hex)) : attackPower(u), rng = u.T.decoy && !mine ? 1 : effRange(u);
-    var foot = '<div class="zstats">' + [['atk', atk], ['hp', hp + '/' + max], ['move', mv(u)], ['range', rng]].map(function (s) { return '<div>' + ico(ICON[s[0]], 13) + s[1] + '</div>'; }).join('') + '</div>';
+    var foot = '<div class="zstats">' + [['atk', atk], ['hp', hp + '/' + max], ['move', mv(u)], ['range', rng]].map(function (s) { return '<div>' + ico(ICON[s[0]], 13) + '<span>' + s[1] + '</span></div>'; }).join('') + '</div>';
     var stLine = st.length ? '<div class="zst">' + st.map(function (k) { return kwHtml('{' + k + '}'); }).join(' ') + '</div>' : '';
     var gear = (u.gear || []).map(function (g) { return '<div class="zgear"><b>' + CARD[g].name + ':</b> ' + kwHtml(CARD[g].text.replace('{gear}. ', '')) + '</div>'; }).join('');
     var all = text + ' ' + st.map(function (k) { return '{' + k + '}'; }).join(' ') + (gear ? ' {gear} ' + (u.gear || []).map(function (g) { return CARD[g].text; }).join(' ') : '');
@@ -1737,7 +1839,7 @@
   function segs(id, hp, max) { var s = ''; for (var i = 0; i < max; i++) s += '<i' + (i < hp ? ' class="on"' : '') + '></i>'; $(id).innerHTML = s; }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function lock() { busy++; ui(); }
-  function unlock() { busy = Math.max(0, busy - 1); ui(); if (!busy && phase === 'you') { if (sel && sel.unit && (sel.unit.dead || (sel.unit.attacked && !sel.unit.runLeft))) sel = null; refresh(); } }
+  function unlock() { busy = Math.max(0, busy - 1); ui(); if (!busy && phase === 'you') { if (sel && sel.unit && (sel.unit.dead || (sel.unit.attacked && !stepsFor(sel.unit)))) sel = null; refresh(); } }
   function ui() {
     var t = $('turn'); t.textContent = phase === 'load' ? 'LOADING' : 'TURN ' + pad(Math.max(turn, 1)); t.className = phase === 'foe' ? 'foe' : '';
     if (!P) return;
@@ -1746,7 +1848,7 @@
     if (F && F.post) { $('hpFoe').textContent = F.post.hp; segs('segFoe', F.post.hp, F.post.max); $('foeHand').textContent = F.hand.length; }
     $('bEnd').disabled = phase !== 'you' || busy > 0;
     var bu = $('bUndo'); if (bu) { var was = bu.style.display; bu.style.display = undo && phase === 'you' && !busy && !undo.u.dead && !undo.u.attacked && !undo.from.unit ? '' : 'none'; if (was !== bu.style.display) layoutHand(); }
-    P.hand.forEach(function (c) { var b = els[c.id]; if (!b) return; b.classList.toggle('sel', !!(sel && sel.card === c)); b.classList.toggle('no', !!(costOf(c) > P.energy || phase !== 'you' || (c.wait && turn < c.wait))); if (c.key === 'bulletstorm') { var cb = b.querySelector('.cost b'); if (cb) cb.textContent = costOf(c); } });
+    P.hand.forEach(function (c) { var b = els[c.id]; if (!b) return; b.classList.toggle('sel', !!(sel && sel.card === c)); b.classList.toggle('no', !!(costOf(c) > P.energy || phase !== 'you' || (c.wait && turn < c.wait))); var cb = b.querySelector('.cost b'); if (cb && !c.leader) cb.textContent = costOf(c); });
     var lb = els.L;
     if (lb) {
       var ls = leaderState(P); lb.classList.toggle('sel', !!(sel && sel.card === LC)); lb.classList.toggle('no', ls !== 'ready' || phase !== 'you'); lb.classList.toggle('waiting', ls === 'wait');
@@ -1797,7 +1899,7 @@
       case 'resupply': return sd.deck.length && sd.post ? [sd.post] : [];
       case 'patch': return alive(team, true).filter(function (u) { return !u.T.decoy && u.hp < u.max && (u.type === 'post' || hdist(u.hex, sd.postHex) <= 6); });
       case 'reinforce': return sd.post && postFree(sd).length ? [sd.post] : [];
-      case 'march': return sd.post && !sd.march && alive(team).some(function (a) { return a.T.move && !a.pinned && !a.attacked; }) ? [sd.post] : [];
+      case 'march': return sd.post && !sd.march && alive(team).some(function (a) { return a.T.move && !a.pinned; }) ? [sd.post] : [];
       case 'covering': return sd.post ? foesOf(team, true).filter(function (u) { return canHit(sd.postHex, u, 5, sd.post); }) : [];
       case 'barrage': return sd.post && foesOf(team, true).some(function (u) { return hdist(u.hex, sd.postHex) <= 3; }) ? [sd.post] : [];
       case 'contract': return foesOf(team).filter(function (u) { return u.contract !== team && sees(team, u); });
@@ -1824,6 +1926,12 @@
       case 'burnout': case 'nitro': return o && canGo(o) ? [o] : [];
       case 'cutthrough': return o && !o.pinned ? lineHexes(o, 3, true) : [];
       case 'rideordie': return o && !sd.rod ? [o] : [];
+      case 'markt': return o ? foesOf(team).filter(function (u) { return canHit(o.hex, u, 3, o) && !(u.marked && u.markCard); }) : [];
+      case 'delusion': return o && foesOf(team).some(function (e) { return hdist(e.hex, o.hex) <= 2 && !e.deluded; }) ? [o] : [];
+      case 'nobrakes': return o && !sd.noBrakes ? [o] : [];
+      case 'singularity': return o && foesOf(team).some(function (e) { return hdist(e.hex, o.hex) <= 3; }) ? [o] : [];
+      case 'burndown': return o && foesOf(team).some(function (e) { return e.burn; }) ? [o] : [];
+      case 'pitstop': return o ? [o] : [];
       case 'boosters': return o && !o.pinned ? lineHexes(o, 3, false) : [];
       case 'spinkick': return o && foesOf(team).some(function (e) { return hdist(e.hex, o.hex) === 1; }) ? [o] : [];
       case 'pull': return o ? foesOf(team).filter(function (u) { return canHit(o.hex, u, 3, o) && hdist(u.hex, o.hex) > 1; }) : [];
@@ -1944,21 +2052,29 @@
   function boost(t, n) { t.bonusMove = (t.bonusMove || 0) + n; if (t.attacked && t.T.driveby) t.runLeft += n; }
   // Hayato's gravity: black rings with a pale bone rim.
   function gravFx(h, out) { ringFx(h, INK, out ? 0.4 : 1.6, out ? 2.6 : -0.7, 0.5); ringFx(h, BONE, out ? 0.5 : 1.7, out ? 2.6 : -0.7, 0.5); }
-  var NO_TARGET = { resupply: 'YOUR DECK IS EMPTY', patch: 'NOTHING NEAR YOUR POST IS DAMAGED', contract: 'NO ENEMY UNIT TO MARK', covering: 'NO ENEMY WITHIN 5 OF YOUR POST', reinforce: 'NO FREE HEX NEXT TO YOUR POST', march: 'ALREADY MARCHING', barrage: 'NO ENEMY WITHIN 3 OF YOUR POST', suppress: 'NO ENEMY WITHIN 3 OF ITS OPERATOR', brace: 'ITS POINTMAN IS ALREADY BRACED',
+  var NO_TARGET = { resupply: 'YOUR DECK IS EMPTY', patch: 'NOTHING NEAR YOUR POST IS DAMAGED', contract: 'NO ENEMY UNIT TO MARK', covering: 'NO ENEMY WITHIN 5 OF YOUR POST', reinforce: 'NO FREE HEX NEXT TO YOUR POST', march: 'ALREADY PLAYED THIS TURN', barrage: 'NO ENEMY WITHIN 3 OF YOUR POST', suppress: 'NO ENEMY WITHIN 3 OF ITS OPERATOR', brace: 'ITS POINTMAN IS ALREADY BRACED',
     dressing: 'NO WOUNDED ALLY NEXT TO ITS MEDIC', frag: 'NO ENEMY WITHIN 3 OF ITS DEMOLITIONIST', oldtricks: 'NO ENEMY IN ITS VETERAN’S RANGE', aimed: 'SENTINEL HAS ALREADY ATTACKED', rally: 'NO ALLY NEXT TO SENTINEL',
     charge: 'NO UNIT HAS ATTACKED YET', doubletap: 'PREDATOR HAS NOT ATTACKED YET', gas: 'NO ENEMY WITHIN 2 OF PREDATOR', mirage: 'NO FREE HEX NEAR SILENCE', blind: 'NO ENEMY WITHIN 2 OF SILENCE',
     rumble: 'ALREADY RUMBLING', payday: 'YOUR DECK IS EMPTY', bloodties: 'YOUR DECK IS EMPTY', tripwire: 'NO EMPTY HEX NEXT TO YOUR UNITS', stitchup: 'NOTHING NEAR YOUR POST IS DAMAGED', ambush: 'NO ENEMY WITHIN 4 OF YOUR POST', burnout: 'IVAN CANNOT USE SPEED NOW', nitro: 'ITS RIDER CANNOT USE SPEED NOW', detonate: 'THE CHARGE HAS GONE OFF',
-    cutthrough: 'NO CLEAR LINE FOR IVAN', rideordie: 'ALREADY RIDING', boosters: 'NO CLEAR LINE FOR CELINE', spinkick: 'NO ENEMY NEXT TO CELINE', pull: 'NO ENEMY WITHIN 3 OF HAYATO', repulse: 'NO ENEMY NEXT TO HAYATO',
+    cutthrough: 'NO CLEAR LINE FOR IVAN', rideordie: 'ALREADY RIDING', markt: 'NO ENEMY WITHIN 3 OF PREDATOR', delusion: 'NO ENEMY WITHIN 2 OF SILENCE', nobrakes: 'ALREADY PLAYED THIS TURN', singularity: 'NO ENEMY WITHIN 3 OF HAYATO', burndown: 'NO ENEMY IS BURNING', pitstop: 'MOXIE IS NOT ON THE BOARD', boosters: 'NO CLEAR LINE FOR CELINE', spinkick: 'NO ENEMY NEXT TO CELINE', pull: 'NO ENEMY WITHIN 3 OF HAYATO', repulse: 'NO ENEMY NEXT TO HAYATO',
     molotov: 'NO ENEMY WITHIN 3 OF SPIKE', bomb: 'NO EMPTY HEX NEAR SPIKE', luckyfind: 'YOUR DECK IS EMPTY', tuneup: 'NO ALLY WITHIN 2 OF MOXIE', shove: 'NO ENEMY NEXT TO ITS BRUISER', potshot: 'NO ENEMY WITHIN 3 OF ITS SLINGER', rend: 'ITS BRAWLER HAS ALREADY ATTACKED',
     throw: 'NO ENEMY NEXT TO ITS WRECKER', swing: 'NOTHING FOR CHAE TO HOOK', ricochet: 'NO ENEMY UNIT IN CHAE’S RANGE', bulletstorm: 'NO ENEMY UNIT IN CHAE’S RANGE',
     hollow: 'ALL YOUR UNITS HAVE HOLLOW POINTS', armour: 'ALL YOUR UNITS HAVE LIGHT ARMOUR', jumppack: 'ALL YOUR UNITS HAVE A JUMP PACK', travellight: 'YOUR DECK IS EMPTY', smoke: 'NO UNIT TO SMOKE', onmyown: 'NO UNIT OF YOURS IS ALONE', laylow: 'NO UNIT TO LAY LOW', secondwind: 'YOUR LEADER IS NOT WAITING' };
-  function friendlyCard(key) { return ['resupply', 'barrage', 'reinforce', 'march', 'patch', 'brace', 'dressing', 'aimed', 'rally', 'charge', 'doubletap', 'mirage', 'shakedown', 'rumble', 'payday', 'bloodties', 'tripwire', 'detonate', 'stitchup', 'burnout', 'nitro', 'cutthrough', 'rideordie', 'boosters', 'spinkick', 'repulse', 'bomb', 'luckyfind', 'tuneup', 'rend', 'swing', 'bulletstorm', 'reload', 'hollow', 'armour', 'jumppack', 'travellight', 'smoke', 'onmyown', 'laylow', 'secondwind'].indexOf(key) >= 0; }
-  function unitTargets(u) { return u.attacked || !u.T.atk || (u.T.steady && (u.moved || u.fresh)) ? [] : foesOf(u.team, true).filter(function (t) { return canHit(u.hex, t, effRange(u), u); }); }
+  function friendlyCard(key) { return ['resupply', 'barrage', 'reinforce', 'march', 'patch', 'brace', 'dressing', 'aimed', 'rally', 'charge', 'doubletap', 'mirage', 'shakedown', 'rumble', 'payday', 'bloodties', 'tripwire', 'detonate', 'stitchup', 'burnout', 'nitro', 'cutthrough', 'rideordie', 'boosters', 'spinkick', 'repulse', 'bomb', 'luckyfind', 'tuneup', 'rend', 'swing', 'bulletstorm', 'reload', 'hollow', 'armour', 'jumppack', 'travellight', 'smoke', 'onmyown', 'laylow', 'secondwind', 'delusion', 'nobrakes', 'singularity', 'burndown', 'pitstop'].indexOf(key) >= 0; }
+  function unitTargets(u) { return u.attacked || !u.T.atk || (u.T.steady && (u.moved || u.fresh)) ? [] : (u.deluded ? deludedTargets(u, u.hex) : foesOf(u.team, true)).filter(function (t) { return canHit(u.hex, t, effRange(u), u); }); }
+  // Deluded: it can only attack the nearest unit (friend or foe) that it can see. Posts are not units.
+  function deludedTargets(u, h) {
+    var all = units.filter(function (x) { return !x.dead && x !== u && x.type !== 'post' && sees(u.team, x); }), near = 1e9;
+    all.forEach(function (x) { near = Math.min(near, hdist(x.hex, h)); });
+    return all.filter(function (x) { return hdist(x.hex, h) === near; });
+  }
   // Movement is a budget for the turn: a unit may split it into several moves before it attacks.
-  function mv(u) { if (!u.T.move) return 0; var sd = S[u.team]; return u.T.move + (sd && sd.march ? 1 : 0) + (sd && sd.rod ? 1 : 0) + (u.bonusMove || 0) + (u.jump ? 1 : 0); }
+  function mv(u) { if (!u.T.move) return 0; var sd = S[u.team]; return u.T.move + (sd && sd.rod ? 1 : 0) + (u.bonusMove || 0) + (u.jump ? 1 : 0); }
   function left(u) { return Math.max(0, mv(u) - (u.mvUsed || 0)); }
-  function canMove(u) { return !!u.T.move && !u.pinned && (u.attacked ? u.runLeft > 0 : left(u) > 0); }
-  function stepsFor(u) { return u.attacked ? u.runLeft : left(u); }
+  // Forced March gives each unit a Dash 1 it can use at any point this turn, on top of its Speed (spent after its Speed or post-attack move).
+  function normalSteps(u) { return u.attacked ? (u.runLeft || 0) : left(u); }
+  function stepsFor(u) { return normalSteps(u) + (u.dashLeft || 0); }
+  function canMove(u) { return !!u.T.move && !u.pinned && stepsFor(u) > 0; }
   function refresh() {
     clearHL(); units.forEach(function (u) { u.ring.userData.sel.visible = false; });
     if (asking) { asking.opts.forEach(function (h) { setHL(h, 'move'); }); asking.keep.forEach(function (h) { setHL(h, 'own'); }); }
@@ -1986,7 +2102,7 @@
         var tg = unitTargets(u); tg.forEach(function (t) { setHL(t.hex, 'target'); });
       }
     }
-    units.forEach(function (u) { if (u.team === 'you' && u.type !== 'post') u.ring.userData.band.material.opacity = (u.attacked && !u.runLeft) || u.T.decoy ? 0.35 : 1; });
+    units.forEach(function (u) { if (u.team === 'you' && u.type !== 'post') u.ring.userData.band.material.opacity = (u.attacked && !stepsFor(u)) || u.T.decoy ? 0.35 : 1; });
     if (sel && sel.card && phase === 'you') { if (zoomId !== sel.card.id) showZoom(sel.card); } else if (!inspecting) hideZoom();
     setPrompt(defaultPrompt()); ui();
   }
@@ -2008,7 +2124,7 @@
     }
     if (c.wait && turn < c.wait) { select(null); return flashPrompt(d.name.toUpperCase() + ' · BACK NEXT TURN', 2200); }
     if (costOf(c) > P.energy) { select(null); return flashPrompt('NOT ENOUGH ENERGY · ' + d.name.toUpperCase() + ' COSTS ' + costOf(c)); }
-    if (d.unit ? !deployHexes(P).length : !targetsFor(P, c).length) { select(null); return flashPrompt(d.unit ? 'NO FREE HEX NEAR YOUR POST' : c.key === 'march' && !P.march ? 'NO UNIT CAN STILL MOVE' : c.key === 'onmyown' ? omoWhy() : NO_TARGET[c.key], 2200); }
+    if (d.unit ? !deployHexes(P).length : !targetsFor(P, c).length) { select(null); return flashPrompt(d.unit ? 'NO FREE HEX NEAR YOUR POST' : c.key === 'march' && !P.march ? 'NO UNIT CAN DASH' : c.key === 'onmyown' ? omoWhy() : NO_TARGET[c.key], 2200); }
     select({ card: c });
   }
   async function spend(c, to) {
@@ -2022,7 +2138,7 @@
     var ow = c.owner && ownerOf(c);
     if (ow && ow.T.anims && ow.T.anims.cast && ow.holder.userData.key === 'idle') { anim(ow, 'cast', true); later(950, function () { if (!ow.dead && ow.holder.userData.key === 'cast') anim(ow, 'idle'); }); }
     if (sd.team === 'you') undo = null;
-    var cost = costOf(c); sd.energy -= cost;
+    var cost = costOf(c); sd.energy -= cost; if (CARD[c.key].kind === 'skill' && postBonus(sd.team, 'moxie')) sd.scrapUsed = true;
     log((sd.team === 'you' ? 'PLAY ' : 'AI PLAYS ') + c.key + ' (' + cost + ') energy left ' + sd.energy);
     if (sd.team === 'you') await spend(c, to);
     else { var i = sd.hand.indexOf(c); if (i >= 0) sd.hand.splice(i, 1); ui(); await foeReveal(c, to); }
@@ -2091,6 +2207,7 @@
     u.cardKey = c.leader ? null : c.key;
     if (c.hp) { u.hp = Math.min(u.max, c.hp); setPips(u); }
     if (c.leader && sd.leader.hp) { u.hp = Math.min(u.max, sd.leader.hp); sd.leader.hp = 0; setPips(u); }
+    if (postBonus(sd.team, 'hayato') && !c.leader && u.T.move) { u.bonusMove = (u.bonusMove || 0) + 1; log('lift +1 speed ' + tag(u)); later(600, function () { pop('LIFT +1', u.hex, hTop(u) + 0.3, 'word'); }); }
     if (c.leader) { sd.leader.unit = u; u.isLeader = true; log('LEADER DEPLOYS ' + tag(u)); }
     else log('deploys ' + tag(u));
     await wait(520); faceDefault(u); if (dc) dc.holder.rotation.y = u.holder.rotation.y; grant(sd, u);
@@ -2111,7 +2228,7 @@
     march: async function (sd, c) {
       lock(); await pay(sd, c, from(null, sd)); sd.march = true; log('forced march');
       ringFx(sd.postHex, sd.team === 'you' ? VERD : BRASS, 0.6, 3.6, 0.6);
-      alive(sd.team).forEach(function (a) { if (a.T.move) pop('+1', a.hex, hTop(a), 'word'); });
+      alive(sd.team).forEach(function (a) { if (a.T.move) { a.dashLeft = (a.dashLeft || 0) + 1; pop('DASH 1', a.hex, hTop(a), 'word'); } });
       await wait(450); ui(); unlock();
     },
     covering: async function (sd, c, t) {
@@ -2227,6 +2344,36 @@
       ringFx(t.hex, teamCol(sd.team), 0.6, 3.6, 0.7); wordAt(t, 'RIDE OR DIE'); if (!calm) shake = 0.2;
       alive(sd.team).forEach(function (a) { if (a !== t) pop('+1', a.hex, hTop(a), 'word'); if (a.attacked && a.T.driveby) a.runLeft += 1; });
       await wait(550); ui(); unlock();
+    },
+    markt: async function (sd, c, t) {
+      var o = ownerOf(c); lock(); await pay(sd, c, from(o, sd)); faceTo(o, t); markUnit(t, sd.team, 1, { team: sd.team, owner: o.id }); ringFx(t.hex, ST_COL.burn, 0.3, 0.9, 0.5); log('mark target ' + tag(t)); await wait(450); unlock();
+    },
+    delusion: async function (sd, c, t) {
+      lock(); await pay(sd, c, from(t, sd)); ringFx(t.hex, ST_COL.blind, 0.6, 3.0, 0.7); wordAt(t, 'MASS DELUSION');
+      var hit = foesOf(sd.team).filter(function (e) { return hdist(e.hex, t.hex) <= 2; });
+      hit.forEach(function (e) { e.blind = true; e.deluded = true; updateStatus(e); if (!hiddenFromYou(e)) pop('DELUDED', e.hex, hTop(e), 'word blinded'); log('deludes ' + tag(e)); });
+      await wait(550); unlock();
+    },
+    nobrakes: async function (sd, c, t) { lock(); await pay(sd, c, from(t, sd)); sd.noBrakes = true; log('no brakes'); ringFx(t.hex, teamCol(sd.team), 0.6, 3.0, 0.6); wordAt(t, 'NO BRAKES'); await wait(450); ui(); unlock(); },
+    singularity: async function (sd, c, t) {
+      lock(); await pay(sd, c, from(t, sd)); gravFx(t.hex); wordAt(t, 'SINGULARITY'); if (!calm) shake = 0.22;
+      var hit = foesOf(sd.team).filter(function (e) { return hdist(e.hex, t.hex) <= 3; }).sort(function (a, b) { return hdist(a.hex, t.hex) - hdist(b.hex, t.hex); });
+      for (var i = 0; i < hit.length; i++) { var e = hit[i]; if (e.dead) continue; var pp = pullPath(e, t.hex, 2); if (pp.length) { log('pull ' + tag(e) + ' ' + pp.length); await moveUnit(e, pp[pp.length - 1], pp, 'hit', 0.08); } }
+      hit.forEach(function (e) { if (!e.dead) { e.pinned = true; updateStatus(e); pop('PINNED', e.hex, hTop(e), 'word'); log('singularity pins ' + tag(e)); } });
+      await wait(400); unlock();
+    },
+    burndown: async function (sd, c, t) {
+      lock(); await pay(sd, c, from(t, sd)); wordAt(t, 'BURN IT DOWN');
+      var hot = foesOf(sd.team).filter(function (e) { return e.burn; });
+      hot.forEach(function (e) { ringFx(e.hex, ST_COL.burn, 0.4, 1.6, 0.5); damage(e, reduce(e, 2, true), t); });
+      hot.forEach(function (e) { units.filter(function (x) { return !x.dead && x !== e && x.type !== 'post' && hdist(x.hex, e.hex) === 1; }).forEach(setBurn); });
+      await wait(550); for (var j = 0; j < hot.length; j++) if (hot[j].dead) await die(hot[j]);
+      unlock();
+    },
+    pitstop: async function (sd, c, t) {
+      lock(); await pay(sd, c, from(t, sd)); ringFx(t.hex, VERD, 0.6, 3.0, 0.6); wordAt(t, 'PIT STOP');
+      alive(sd.team).filter(function (a) { return hdist(a.hex, t.hex) <= 2; }).forEach(function (a) { if (real(a) && a.hp < a.max) heal(a, 2); if (a.T.move) { a.bonusMove = (a.bonusMove || 0) + 1; if (a.attacked && a.T.driveby) a.runLeft += 1; } });
+      await wait(500); ui(); unlock();
     },
     boosters: async function (sd, c, h) {
       var o = ownerOf(c); lock(); await pay(sd, c, from(o, sd)); var path = lineTo(o.hex, h);
@@ -2435,17 +2582,17 @@
     }
     if (sel && sel.unit) {
       var u = sel.unit;
-      if (unit && unit.team === 'foe' && hex.hl === 'target') {
+      if (unit && (unit.team === 'foe' || (u.deluded && unit !== u)) && hex.hl === 'target') {
         undo = null; u.attacked = true; u.moved = true; log('ATTACK ' + tag(u) + ' -> ' + tag(unit));
         if (u.T.hitrun) u.runLeft = 1; if (u.T.driveby) u.runLeft = left(u);
         return strike(u, unit).then(function () { if (u.T.akimbo && !u.attacked && !u.dead && phase === 'you') select({ unit: u }); });
       }
       if (hex && hex.hl === 'move' && sel.reach && sel.reach.has(hex)) { var path = pathTo(sel.reach, hex, u.hex); undo = u.attacked || u.moved ? null : { u: u, from: u.hex, run: u.run || 0 }; spendMove(u, path.length); return moveUnit(u, hex, path).then(function () { if (sel && sel.unit === u) refresh(); ui(); }); }
-      if (unit && unit.team === 'you' && unit !== u && unit.type !== 'post' && (!unit.attacked || unit.runLeft)) return select({ unit: unit });
+      if (unit && unit.team === 'you' && unit !== u && unit.type !== 'post' && (!unit.attacked || stepsFor(unit))) return select({ unit: unit });
       select(null); if (unit && unit !== u) flashPrompt(statLine(unit), 2600); return;
     }
     if (unit && unit.team === 'you' && unit.type !== 'post') {
-      if (unit.attacked && !unit.runLeft) return flashPrompt(statLine(unit) + ' · DONE THIS TURN', 2600);
+      if (unit.attacked && !stepsFor(unit)) return flashPrompt(statLine(unit) + ' · DONE THIS TURN', 2600);
       return select({ unit: unit });
     }
     if (unit) flashPrompt(statLine(unit), 2600);
@@ -2479,8 +2626,9 @@
     phase = sd.team; if (sd.team === 'you') turn++;
     sd.max = Math.min(turn, 8); sd.energy = Math.max(0, sd.max + sd.bonus - (sd.malus || 0)); sd.bonus = 0; sd.malus = 0;
     units.forEach(function (u) { u.presenceUsed = false; u.owUsed = false; }); sd.march = false; sd.rod = false; sd.rodTake = false; sd.rumble = false; undo = null;
-    sd.sister = !!sd.sisterNext; sd.sisterNext = false;
-    alive(sd.team).forEach(function (u) { u.moved = false; u.attacked = false; u.runLeft = 0; u.mvUsed = 0; u.bonusMove = 0; u.run = 0; u.streakUsed = false; u.brace = false; u.fresh = false; u.smoked = false; u.revealed = false; u.akimboUsed = false; u.walked = false; u.didAttack = false; u.didSwing = false; u.didRico = false; u.extraAtk = 0; updateStatus(u); });
+    sd.sister = !!sd.sisterNext; sd.sisterNext = false; halfTurn++;
+    sd.scrapUsed = false; sd.hotUsed = false; sd.noBrakes = false; S[other(sd.team)].misUsed = false;
+    alive(sd.team).forEach(function (u) { u.moved = false; u.attacked = false; u.runLeft = 0; u.mvUsed = 0; u.bonusMove = 0; u.run = 0; u.streakUsed = false; u.nbUsed = false; u.dashLeft = 0; u.lastDash = 0; u.brace = false; u.fresh = false; u.smoked = false; u.revealed = false; u.akimboUsed = false; u.walked = false; u.didAttack = false; u.didSwing = false; u.didRico = false; u.extraAtk = 0; updateStatus(u); });
     ui();
     if (sd.sister) { pop('LITTLE SISTER +1', sd.postHex, 2.4, 'word'); log('little sister: +1 damage this turn'); }
     var sick = alive(sd.team).filter(function (u) { return u.poison > 0; });
@@ -2511,12 +2659,18 @@
     }
     var before = sd.hand.length, n = sd.drawn ? 1 : (sd.team === 'you' ? 4 : 5); sd.drawn = true;
     await draw(sd, n);
+    // Scent of Blood (Predator in your post): the lowest-health enemy unit you can see becomes Marked 1; ties go to the one nearest your post.
+    if (postBonus(sd.team, 'predator') && phase !== 'over') {
+      var prey = foesOf(sd.team).filter(function (e) { return sees(sd.team, e) && !e.T.decoy; }).sort(function (a, b) { return a.hp - b.hp || hdist(a.hex, sd.postHex) - hdist(b.hex, sd.postHex); })[0];
+      if (prey) { markUnit(prey, sd.team, 1); prey.scent = { team: sd.team, half: halfTurn }; log('scent of blood marks ' + tag(prey)); await wait(400); }
+    }
     if (sd.drawn && sd.hand.length === before) log((sd.team === 'you' ? '' : 'AI ') + 'no draw (' + (sd.deck.length ? 'hand full' : 'deck empty') + ')');
     log((sd.team === 'you' ? 'START' : 'AI START') + ' energy ' + sd.energy + '/' + sd.max + ' leader ' + leaderState(sd) + ' hand [' + sd.hand.map(function (c) { return c.key; }).join(', ') + '] deck ' + sd.deck.length + ' posts you ' + P.post.hp + ' enemy ' + F.post.hp);
     if (sd.team === 'you') log('board ' + units.filter(function (u) { return !u.dead && u.type !== 'post'; }).map(function (u) { return tag(u) + ' hp' + u.hp; }).join(', '));
   }
   function endTurn(sd) {
-    alive(sd.team).forEach(function (u) { u.pinned = !!u.pinHold; u.pinHold = false; u.blind = false; u.aimed = false; u.rend = false; u.rally = 0; u.runLeft = 0; updateStatus(u); });
+    units.forEach(function (u) { if (u.marked && u.markBy === sd.team && u.markHalf < halfTurn) { u.marked = 0; u.markCard = null; updateStatus(u); } });
+    alive(sd.team).forEach(function (u) { u.pinned = !!u.pinHold; u.pinHold = false; u.blind = false; u.deluded = false; u.aimed = false; u.rend = false; u.rally = 0; u.runLeft = 0; updateStatus(u); });
   }
   async function startPlayerTurn() {
     lock(); select(null); await beginTurn(P); syncHand(); unlock(); saveRec();
@@ -2558,13 +2712,14 @@
   }
   function bestHit(u, fromHex, run) {
     var tv = 0, tg = null;
-    foesOf(u.team, true).forEach(function (t) { if (!canHit(fromHex, t, effRange(u), u)) return; var v = attackValue(u, t, fromHex, run); if (u.T.unseen && calcAttack(u, t, fromHex, false) < t.hp) v *= 0.5; if (v > tv) { tv = v; tg = t; } });
+    var dl = u.deluded ? deludedTargets(u, fromHex) : null;
+    foesOf(u.team, true).forEach(function (t) { if (!canHit(fromHex, t, effRange(u), u) || (dl && dl.indexOf(t) < 0)) return; var v = attackValue(u, t, fromHex, run); if (u.T.unseen && calcAttack(u, t, fromHex, false) < t.hp) v *= 0.5; if (v > tv) { tv = v; tg = t; } });
     return { v: tv, t: tg };
   }
   // A Mirage drifts like Silence would, toward the fight but away from threats, with a little noise so the two cannot be told apart.
   async function aiMirage(u) {
     if (u.dead || u.gone || !canMove(u) || phase === 'over') return;
-    var m = reach(u, left(u)), f = goal(u), best = u.hex, bs = -1e9, opts = [u.hex]; m.forEach(function (par, h) { opts.push(h); });
+    var m = reach(u, stepsFor(u)), f = goal(u), best = u.hex, bs = -1e9, opts = [u.hex]; m.forEach(function (par, h) { opts.push(h); });
     opts.forEach(function (h) { var dist = f.get(h); if (dist === undefined || dist > 1e5) dist = 30; var sc = -Math.abs(dist - 1) * 0.3 - threatAt(h, u) * 0.12 + Math.random() * 0.8; if (sc > bs) { bs = sc; best = h; } });
     if (best !== u.hex) { var mp = pathTo(m, best, u.hex); spendMove(u, mp.length); await moveUnit(u, best, mp); }
   }
@@ -2574,7 +2729,7 @@
     if (u.T.spotter) return aiDrone(u);
     if (u.dead || u.gone || u.attacked || !real(u) || !u.T.atk || phase === 'over') return;
     if (u.T.steady && (u.moved || u.fresh)) return;
-    var m = canMove(u) ? reach(u, left(u)) : null, opts = [u.hex], f = goal(u), best = null, bs = -1e9;
+    var m = canMove(u) ? reach(u, stepsFor(u)) : null, opts = [u.hex], f = goal(u), best = null, bs = -1e9;
     if (m) m.forEach(function (par, h) { opts.push(h); });
     var fragile = (!u.T.melee || u.hp <= 2) && !u.T.driveby && !u.T.hitrun;
     opts.forEach(function (h) {
@@ -2592,12 +2747,12 @@
       u.attacked = true; u.moved = true; log('AI ATTACK ' + tag(u) + ' -> ' + tag(best.t)); await strike(u, best.t);
       if (u.dead || phase === 'over') return;
       if (!u.attacked && (depth || 0) < 3) return aiUnit(u, (depth || 0) + 1);
-      if (u.runLeft > 0 && !u.pinned) await aiStep(u);
+      if (stepsFor(u) > 0 && !u.pinned) await aiStep(u);
     }
   }
   // After attacking, a unit that may still move (Hit and Run, Drive-By, Kill Streak) steps to the hex the fewest enemies can reach.
   async function aiStep(u) {
-    var m = reach(u, u.runLeft), best = u.hex, bs = threatAt(u.hex, u) - 0.5;
+    var m = reach(u, stepsFor(u)), best = u.hex, bs = threatAt(u.hex, u) - 0.5;
     m.forEach(function (par, h) { var s = threatAt(h, u) + hdist(h, S[u.team].postHex) * 0.01; if (s < bs) { bs = s; best = h; } });
     if (best !== u.hex) { var p = pathTo(m, best, u.hex); spendMove(u, p.length); await moveUnit(u, best, p); }
     u.runLeft = 0;
@@ -2605,7 +2760,7 @@
   // Moxie stays close to her crew and out of reach.
   async function aiMoxie(u) {
     if (u.dead || u.gone || !canMove(u) || phase === 'over') return;
-    var m = reach(u, left(u)), best = u.hex, bs = -1e9, opts = [u.hex]; m.forEach(function (par, h) { opts.push(h); });
+    var m = reach(u, stepsFor(u)), best = u.hex, bs = -1e9, opts = [u.hex]; m.forEach(function (par, h) { opts.push(h); });
     opts.forEach(function (h) {
       var pals = alive(u.team).filter(function (a) { return a !== u && real(a) && hdist(a.hex, h) <= 2; }).length;
       var sc = -threatAt(h, u) * 0.6 + Math.min(pals, 3) * 0.5 - hdist(h, S[u.team].postHex) * 0.03 + (h === u.hex ? 0.05 : 0);
@@ -2616,7 +2771,7 @@
   // A Scout Drone flies next to an enemy Unseen unit if it can, else keeps near its own units, just behind the front.
   async function aiDrone(u) {
     if (u.dead || u.gone || !canMove(u) || phase === 'over') return;
-    var m = reach(u, left(u)), best = u.hex, bs = -1e9, opts = [u.hex]; m.forEach(function (par, h) { opts.push(h); });
+    var m = reach(u, stepsFor(u)), best = u.hex, bs = -1e9, opts = [u.hex]; m.forEach(function (par, h) { opts.push(h); });
     var hidden = foesOf(u.team).filter(function (t) { return t.T.unseen && sees(u.team, t); });
     opts.forEach(function (h) {
       var sc = hidden.some(function (t) { return hdist(t.hex, h) === 1; }) ? 3 : 0;
@@ -2640,7 +2795,7 @@
   var aiLethal = false;
   function postDamage(u, post) {
     if (u.dead || u.gone || u.attacked || !real(u) || !u.T.atk || u.pinned && !canHit(u.hex, post, effRange(u), u)) return 0;
-    var m = canMove(u) && !(u.T.steady) ? reach(u, left(u)) : null, best = 0, opts = [u.hex];
+    var m = canMove(u) && !(u.T.steady) ? reach(u, stepsFor(u)) : null, best = 0, opts = [u.hex];
     if (u.T.steady && (u.moved || u.fresh)) return 0;
     if (m) m.forEach(function (par, h) { opts.push(h); });
     opts.forEach(function (h) { if (!canHit(h, post, effRange(u), u)) return; var steps = h === u.hex ? 0 : pathTo(m, h, u.hex).length; best = Math.max(best, calcAttack(u, post, h, false, (u.run || 0) + steps)); });
@@ -2684,7 +2839,7 @@
           case 'patch': add(t, t.type === 'post' ? (t.hp <= 8 ? 0.9 : 0.4) : Math.min(2, t.max - t.hp) * (0.4 + unitValue(t) / 10)); break;
           case 'contract': add(t, t.hp <= 2 ? 1.5 : 0.35); break;
           case 'reinforce': add(t, 2.6 + (foesOf(sd.team).some(function (e) { return hdist(e.hex, sd.postHex) <= 3; }) ? 1 : 0)); break;
-          case 'march': add(t, alive(sd.team).filter(function (a) { return real(a) && canMove(a) && !a.attacked && !reachableFoe(a); }).length * 0.45 - 0.3); break;
+          case 'march': add(t, alive(sd.team).filter(function (a) { return real(a) && a.T.move && !a.pinned && !reachableFoe(a) && reachableFoe(a, 1); }).length * 0.9 + alive(sd.team).filter(function (a) { return real(a) && a.T.move && !a.pinned; }).length * 0.1 - 0.4); break;
           case 'covering': var cd = reduce(t, 2, false); add(t, Math.min(cd, t.hp) * 0.8 + (cd >= t.hp ? unitValue(t) : 0) + (hdist(t.hex, sd.postHex) <= 3 ? 0.4 : 0)); break;
           case 'barrage': var bs2 = 0; foesOf(sd.team, true).forEach(function (e) { if (hdist(e.hex, sd.postHex) > 3) return; var bd = reduce(e, 1, false); bs2 += Math.min(bd, e.hp) * 0.8 + (bd >= e.hp ? unitValue(e) : 0); }); add(t, bs2 - 0.6); break;
           case 'suppress': add(t, (t.T.move ? 0.5 : 0) + (t.T.melee ? 0.4 : 0) + (hdist(t.hex, sd.postHex) <= 4 ? 0.4 : 0) + unitValue(t) * 0.05); break;
@@ -2715,6 +2870,12 @@
             if (traps.filter(function (x) { return x.team === sd.team; }).length >= 2) break;
             var nt = 99; foesOf(sd.team).forEach(function (e) { nt = Math.min(nt, hdist(e.hex, t)); }); add(t, nt < 99 ? 0.95 - nt * 0.06 : 0); break;
           case 'burnout': case 'nitro': add(t, !o.attacked && !reachableFoe(o) && reachableFoe(o, 2) ? 1.1 : 0); break;
+          case 'markt': add(t, alive(sd.team).filter(function (a) { return real(a) && a.T.atk && !a.attacked && hdist(a.hex, t.hex) <= stepsFor(a) + effRange(a); }).length * 0.7 + (t.hp <= 3 ? 0.4 : 0)); break;
+          case 'delusion': add(t, foesOf(sd.team).filter(function (e) { return hdist(e.hex, t.hex) <= 2; }).reduce(function (a, e) { return a + 0.6 + (e.T.atk || 0) * 0.3; }, 0)); break;
+          case 'nobrakes': add(t, alive(sd.team).filter(function (a) { return real(a) && !a.attacked && bestHit(a, a.hex).t; }).length * 0.6 - 0.4); break;
+          case 'singularity': add(t, foesOf(sd.team).filter(function (e) { return hdist(e.hex, t.hex) <= 3; }).length * 0.9 - 0.3); break;
+          case 'burndown': add(t, foesOf(sd.team).filter(function (e) { return e.burn; }).reduce(function (a, e) { return a + kills(e, reduce(e, 2, false)); }, 0)); break;
+          case 'pitstop': add(t, alive(sd.team).filter(function (a) { return hdist(a.hex, t.hex) <= 2 && real(a); }).reduce(function (a, x) { return a + Math.min(2, x.max - x.hp) * 0.5 + 0.15; }, 0)); break;
           case 'rideordie': add(t, alive(sd.team).filter(function (a) { return real(a) && a.T.atk && !a.attacked && reachableFoe(a, 1); }).length * 0.7 - 0.8); break;
           case 'cutthrough':
             var cs = 0; lineTo(o.hex, t).forEach(function (p) { var x = p.unit; if (x && x.team !== sd.team && x.type !== 'post') cs += kills(x, reduce(x, 1, false)); });
@@ -2778,8 +2939,10 @@
     S = { you: newSide('you', postYouHex), foe: newSide('foe', postFoeHex) }; P = S.you; F = S.foe;
     LC = { id: 'L', key: P.leader.key, leader: true }; LCF = { id: 'LF', key: F.leader.key, leader: true };
     P.post = spawn('post', 'you', postYouHex); F.post = spawn('post', 'foe', postFoeHex);
-    [P, F].forEach(function (sd) { sd.deck = shuffle(FACTIONS[sd.fac].deck.map(function (k) { return mk(k); })); });
-    turn = 0; busy = 0; newRec(); log('DECKS you ' + P.fac + ' vs enemy ' + F.fac); syncHand(); startPlayerTurn();
+    [P, F].forEach(function (sd) { sd.deck = shuffle(sd.deckDef.cards.map(function (k) { return mk(k); })); });
+    turn = 0; busy = 0; newRec(); log('DECKS you ' + P.fac + ' vs enemy ' + F.fac);
+    [P, F].forEach(function (sd) { if (!sd.deckDef.starter) log('DECKLIST ' + sd.team + ' "' + sd.deckDef.name + '" leader ' + sd.deckDef.leader + ': ' + sd.deckDef.cards.join(', ')); });
+    syncHand(); startPlayerTurn();
   }
   function reset() {
     gen++; timers.length = 0; tweens.length = 0; shake = 0; busy = 0; impact.style.display = 'none'; $('over').style.display = 'none'; foeZoom.style.display = 'none';
@@ -2915,21 +3078,148 @@
   if ($('bLib')) $('bLib').addEventListener('click', openLib);
   window.__closeLib = function () { var ov = $('libOver'); if (ov) { ov.style.display = 'none'; try { ov.firstChild.contentWindow.__pause = true; } catch (e) {} } window.__pause = false; clock.getDelta(); };
   if ($('bUndo')) $('bUndo').addEventListener('click', doUndo);
-  // Deck choice: each side plays Mercenary or Skarrian Gangs; PLAY starts a new battle with them.
+  // Deck choice: each side picks a deck (the starters or your own). PLAY starts a new battle with them.
   var pickDraft = null;
-  function showPick() { $('deckPick').querySelectorAll('[data-side]').forEach(function (b) { b.classList.toggle('on', pickDraft[b.dataset.side] === b.dataset.fac); }); }
+  function dpMsg(t) { var m = $('dpMsg'); if (m) { m.textContent = t || ''; clearTimeout(dpMsg.t); if (t) dpMsg.t = setTimeout(function () { m.textContent = ''; }, 3500); } }
+  function deckTile(dk, side) {
+    var b = document.createElement('button'), bad = deckProblem(dk); b.type = 'button'; b.className = 'dtile' + (pickDraft[side] === dk.id ? ' on' : '') + (bad ? ' bad' : '');
+    b.innerHTML = '<div class="ds"' + (PORTRAIT[dk.leader] ? ' style="background-image:url(' + PORTRAIT[dk.leader] + ')"' : '') + '></div><span class="dic">' + ico(ICON[dk.starter ? 'hero' : 'unit'], 16) + '</span><div class="dn"></div>';
+    b.querySelector('.dn').textContent = dk.name;
+    b.setAttribute('aria-label', dk.name + ', led by ' + CARD[dk.leader].name + (bad ? ', not playable: ' + bad : ''));
+    b.addEventListener('click', function () { if (bad) return dpMsg(dk.name + ': ' + bad); pickDraft[side] = dk.id; showPick(); });
+    return b;
+  }
+  function showPick() {
+    [['you', 'dtYou'], ['foe', 'dtFoe']].forEach(function (r) {
+      var row = $(r[1]); row.innerHTML = '';
+      allDecks().forEach(function (dk) { row.appendChild(deckTile(dk, r[0])); });
+      var add = document.createElement('button'); add.type = 'button'; add.className = 'dtile add'; add.setAttribute('aria-label', 'Import a deck file for ' + (r[0] === 'you' ? 'you' : 'the enemy'));
+      add.innerHTML = '<div class="ds">+</div><div class="dn">IMPORT</div>'; add.addEventListener('click', function () { importSide = r[0]; $('deckFile').value = ''; $('deckFile').click(); }); row.appendChild(add);
+    });
+  }
+  // Import: a deck file exported from the builder (JSON: name, leader, cards).
+  var importSide = 'you';
+  function importDeck(txt) {
+    var o; try { o = JSON.parse(txt); } catch (e) { return dpMsg('NOT A DECK FILE'); }
+    if (!o || !CARD[o.leader] || !Array.isArray(o.cards)) return dpMsg('NOT A DECK FILE');
+    var cards = o.cards.filter(function (k) { return !!CARD[k]; }), dk = { id: 'c' + Date.now().toString(36), name: String(o.name || 'IMPORTED').toUpperCase().slice(0, 24), leader: o.leader, cards: cards };
+    MY_DECKS.push(dk); saveMyDecks(); if (!deckProblem(dk)) pickDraft[importSide] = dk.id; showPick();
+    var bad = deckProblem(dk); dpMsg(bad ? dk.name + ' IMPORTED, NOT PLAYABLE: ' + bad : dk.name + ' IMPORTED');
+  }
   // Menu: PLAY opens the deck choice (you and the AI), CARD LIBRARY opens the library. After a battle: RETRY keeps the same decks, MENU goes back here.
   function showMenu() { $('over').style.display = 'none'; $('deckPick').style.display = 'none'; $('menu').style.display = 'flex'; }
   if ($('menu')) {
-    $('bMenuPlay').addEventListener('click', function () { if (phase === 'load') return; pickDraft = { you: PICK.you, foe: PICK.foe }; showPick(); $('deckPick').style.display = 'flex'; });
+    $('bMenuPlay').addEventListener('click', function () { if (phase === 'load') return; pickDraft = { you: PICK.you, foe: PICK.foe }; if (!deckById(pickDraft.you) || deckProblem(deckById(pickDraft.you))) pickDraft.you = 'merc'; if (!deckById(pickDraft.foe) || deckProblem(deckById(pickDraft.foe))) pickDraft.foe = 'merc'; showPick(); $('deckPick').style.display = 'flex'; });
     $('bMenuLib').addEventListener('click', openLib);
-    $('deckPick').querySelectorAll('[data-side]').forEach(function (b) { b.addEventListener('click', function () { pickDraft[b.dataset.side] = b.dataset.fac; showPick(); }); });
     $('bDeckBack').addEventListener('click', function () { $('deckPick').style.display = 'none'; });
     $('bDeckGo').addEventListener('click', function () {
       PICK = pickDraft; try { window.localStorage.setItem('mercDemoDecks', JSON.stringify(PICK)); } catch (e) {}
       $('deckPick').style.display = 'none'; $('menu').style.display = 'none'; reset();
     });
+    $('bDeckEdit').addEventListener('click', function () { openBuilder(deckById(pickDraft.you)); });
+    $('bDeckNew').addEventListener('click', function () { openBuilder(null); });
+    $('deckFile').addEventListener('change', function () { var f = this.files && this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { importDeck(String(r.result)); }; r.readAsText(f); });
     $('bMenu').addEventListener('click', showMenu);
+  }
+
+  // ---------- deck builder: pick a leader, add and remove cards, save on this device, export to a file ----------
+  var bd = null;   // { id (own deck being edited, or null for a new one), name, leader, cards, sel, tab }
+  function openBuilder(dk) {
+    bd = dk && !dk.starter ? { id: dk.id, name: dk.name, leader: dk.leader, cards: dk.cards.slice() } : dk ? { id: null, name: (dk.name + ' COPY').slice(0, 24), leader: dk.leader, cards: dk.cards.slice() } : { id: null, name: 'NEW DECK', leader: 'sentinel', cards: [] };
+    bd.sel = bd.leader; bd.tab = 'all'; $('bbName').value = bd.name; $('builder').style.display = 'flex'; drawBuilder();
+  }
+  function bCount(k) { return bd.cards.filter(function (x) { return x === k; }).length; }
+  // Why this card cannot be added right now, or null.
+  function addProblem(k) {
+    if (!deckable(k)) return CARD[k].name.toUpperCase() + ' CANNOT GO IN A DECK';
+    if (k === bd.leader) return 'THIS IS YOUR LEADER';
+    var lim = CARD[k].kind === 'hero' ? 1 : MAX_COPIES; if (bCount(k) >= lim) return 'AT MOST ' + lim + ' ' + (lim === 1 ? 'COPY' : 'COPIES');
+    if (bd.cards.length >= DECK_SIZE) return 'THE DECK IS FULL';
+    var p = deckProblem({ leader: bd.leader, cards: bd.cards.concat([k]) });
+    return p && !/CARDS$|^AT LEAST/.test(p) ? p : null;
+  }
+  // Full card text for the builder; heroes also list every skill card they bring (leader-only ones marked).
+  function bDetailHtml(sk) {
+    var sd2 = CARD[sk], T = sd2.unit ? TYPES[sd2.unit] : null, txt = sd2.text + (sd2.kind === 'hero' ? ' ' + leaderText(sk) : '');
+    var brings = sd2.kind === 'hero' ? (SKILLS[sd2.unit] || []).map(function (x) { return [x, false]; }).concat(leaderSkills(sk).map(function (x) { return [x, true]; })) : [];
+    brings.forEach(function (b2) { txt += ' ' + CARD[b2[0]].text; });
+    return '<div class="zhd">' + costHex(sd2.cost) + '<div class="znm">' + sd2.name + '</div><div class="ztype">' + ico(ICON[sd2.kind], 14) + sd2.type + '</div></div>' +
+      '<div class="zrules">' + kwHtml(sd2.text) + (sd2.kind === 'hero' ? '<div class="zret">' + kwHtml(leaderText(sk)) + '</div>' : '') + '</div>' +
+      (T ? '<div class="zstats">' + [['atk', T.atk], ['hp', T.hp], ['move', T.move], ['range', T.range]].map(function (s2) { return '<div>' + ico(ICON[s2[0]], 13) + '<span>' + s2[1] + '</span></div>'; }).join('') + '</div>' : '') +
+      (brings.length ? '<div class="zrules bsk">' + brings.map(function (b2) { var c2 = CARD[b2[0]]; return '<div class="zkw"><b>' + c2.name + '</b> (' + c2.cost + (b2[1] ? ', leader only' : '') + '): ' + kwHtml(c2.text) + '</div>'; }).join('') + '</div>' : '') +
+      '<div class="ikw">' + kwBox(txt) + '</div>';
+  }
+  function drawBuilder() {
+    if (!bd) return;
+    var prob = deckProblem({ leader: bd.leader, cards: bd.cards }), lc = CARD[bd.leader];
+    $('bbLead').innerHTML = '<i' + (PORTRAIT[bd.leader] ? ' style="background-image:url(' + PORTRAIT[bd.leader] + ')"' : '') + '></i>LEADER · ' + lc.name.toUpperCase();
+    $('bbCount').textContent = bd.cards.length + '/' + DECK_SIZE;
+    var why = $('bbWhy'); why.textContent = prob || 'READY TO PLAY'; why.className = 'bWhy' + (prob ? '' : ' ok');
+    $('bbDel').style.display = bd.id ? '' : 'none';
+    var tabs = $('bbTabs'); tabs.innerHTML = '';
+    [['all', 'ALL'], ['merc', 'MERC'], ['gang', 'GANGS'], ['wand', 'WANDERER']].forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t[1]; b.className = bd.tab === t[0] ? 'on' : ''; b.addEventListener('click', function () { bd.tab = t[0]; drawBuilder(); }); tabs.appendChild(b); });
+    var pool = $('bbPool'), keep = pool.scrollTop; pool.innerHTML = '';
+    Object.keys(CARD).filter(function (k) { return deckable(k) && (bd.tab === 'all' || facsOf(k).indexOf(bd.tab) >= 0); }).sort(function (a, b) { return CARD[a].cost - CARD[b].cost || (CARD[a].kind === 'hero') - (CARD[b].kind === 'hero'); }).forEach(function (k) {
+      var d = CARD[k], b = document.createElement('button'), n = bCount(k); b.type = 'button'; b.className = 'card ' + d.kind + (bd.sel === k ? ' sel' : '') + (k !== bd.leader && addProblem(k) && !n ? ' off' : ''); b.dataset.key = k;
+      b.setAttribute('aria-label', d.name + (n ? ', ' + n + ' in deck' : '')); b.innerHTML = facesHtml({ key: k }) + (n ? '<i class="cnt">' + n + '</i>' : '');
+      b.addEventListener('click', function () { bd.sel = k; drawBuilder(); }); pool.appendChild(b);
+    });
+    pool.scrollTop = keep;
+    var list = $('bbList'), lk = list.scrollTop; list.innerHTML = '';
+    var uniq = []; bd.cards.forEach(function (k) { if (uniq.indexOf(k) < 0) uniq.push(k); });
+    uniq.sort(function (a, b) { return CARD[a].cost - CARD[b].cost || CARD[a].name.localeCompare(CARD[b].name); });
+    var row = function (k, n, extra) { var r = document.createElement('button'); r.type = 'button'; r.className = 'bl' + (CARD[k].kind === 'hero' ? ' hero' : '') + (bd.sel === k ? ' sel' : ''); r.innerHTML = '<b>' + (extra ? '★' : CARD[k].cost) + '</b><span></span><em>' + n + '</em>'; r.querySelector('span').textContent = CARD[k].name; r.addEventListener('click', function () { bd.sel = k; drawBuilder(); }); list.appendChild(r); };
+    var hd = document.createElement('div'); hd.className = 'bh'; hd.textContent = 'LEADER'; list.appendChild(hd); row(bd.leader, '', true);
+    var hd2 = document.createElement('div'); hd2.className = 'bh'; hd2.textContent = 'DECK'; list.appendChild(hd2);
+    uniq.forEach(function (k) { row(k, '×' + bCount(k)); });
+    list.scrollTop = lk;
+    var det = $('bbCard'), sk = bd.sel; det.className = 'zc insp lcard ' + CARD[sk].kind; det.innerHTML = bDetailHtml(sk);
+    var ap = sk === bd.leader ? 'THIS IS YOUR LEADER' : addProblem(sk);
+    $('bbAdd').disabled = !!ap; $('bbRem').disabled = !bCount(sk);
+    $('bbAdd').title = ap || '';
+  }
+  function bdFlash(t) { var w = $('bbWhy'); w.textContent = t; w.className = 'bWhy'; clearTimeout(bdFlash.t); bdFlash.t = setTimeout(drawBuilder, 2200); }
+  function exportDeck() {
+    var txt = JSON.stringify({ game: 'card-battler', v: 1, name: bd.name, leader: bd.leader, cards: bd.cards }, null, 1), fn = bd.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.deck.json';
+    var done = false;
+    try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); done = true; } catch (e) {}
+    try { if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {}); } catch (e) {}
+    bdFlash(done ? 'EXPORTED ' + fn.toUpperCase() : 'COPIED THE DECK');
+  }
+  if ($('builder')) {
+    $('bbBack').addEventListener('click', function () { $('builder').style.display = 'none'; bd = null; if ($('deckPick').style.display === 'flex') showPick(); });
+    $('bbName').addEventListener('input', function () { bd.name = this.value.toUpperCase().slice(0, 24) || 'NEW DECK'; });
+    $('bbAdd').addEventListener('click', function () { var k = bd.sel, p = k === bd.leader ? 'THIS IS YOUR LEADER' : addProblem(k); if (p) return bdFlash(p); bd.cards.push(k); drawBuilder(); });
+    $('bbRem').addEventListener('click', function () { var i = bd.cards.lastIndexOf(bd.sel); if (i >= 0) { bd.cards.splice(i, 1); drawBuilder(); } });
+    var leadPick = null;
+    function drawLeaders() {
+      var g = $('bbLeadGrid'); g.innerHTML = '';
+      Object.keys(CARD).filter(heroOk).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'card hero' + (k === leadPick ? ' sel' : ''); b.innerHTML = facesHtml({ key: k }); b.setAttribute('aria-label', CARD[k].name);
+        b.addEventListener('click', function () { leadPick = k; drawLeaders(); }); g.appendChild(b); });
+      var det = $('bbLeadCard'); det.className = 'zc insp lcard hero'; det.innerHTML = bDetailHtml(leadPick);
+      $('bbLeadGo').querySelector('span').textContent = leadPick === bd.leader ? 'KEEP ' + CARD[leadPick].name.toUpperCase() : 'LEAD WITH ' + CARD[leadPick].name.toUpperCase();
+    }
+    $('bbLead').addEventListener('click', function () { leadPick = bd.leader; drawLeaders(); $('bbLeaders').style.display = 'flex'; });
+    $('bbLeadGo').addEventListener('click', function () { var k = leadPick; bd.leader = k; bd.sel = k; bd.cards = bd.cards.filter(function (x) { return x !== k; }); $('bbLeaders').style.display = 'none'; drawBuilder(); });
+    $('bbLeadNo').addEventListener('click', function () { $('bbLeaders').style.display = 'none'; });
+    $('bbLeaders').addEventListener('click', function (e) { if (e.target === this) this.style.display = 'none'; });
+    $('bbExport').addEventListener('click', exportDeck);
+    $('bbSave').addEventListener('click', function () {
+      bd.name = ($('bbName').value || 'NEW DECK').toUpperCase().slice(0, 24);
+      var dk = bd.id ? deckById(bd.id) : null;
+      if (!dk) { dk = { id: 'c' + Date.now().toString(36) }; MY_DECKS.push(dk); bd.id = dk.id; }
+      dk.name = bd.name; dk.leader = bd.leader; dk.cards = bd.cards.slice(); saveMyDecks();
+      if (pickDraft && !deckProblem(dk)) pickDraft.you = dk.id;
+      bdFlash(deckProblem(dk) ? 'SAVED · NOT PLAYABLE YET' : 'SAVED');
+    });
+    $('bbDel').addEventListener('click', function () {
+      if (!bd.id) return; var del = $('bbDel');
+      if (!del.dataset.sure) { del.dataset.sure = '1'; del.querySelector('span').textContent = 'SURE?'; setTimeout(function () { del.dataset.sure = ''; del.querySelector('span').textContent = 'DELETE'; }, 2500); return; }
+      del.dataset.sure = ''; del.querySelector('span').textContent = 'DELETE';
+      MY_DECKS = MY_DECKS.filter(function (d) { return d.id !== bd.id; }); saveMyDecks();
+      if (pickDraft) { if (pickDraft.you === bd.id) pickDraft.you = 'merc'; if (pickDraft.foe === bd.id) pickDraft.foe = 'merc'; }
+      $('builder').style.display = 'none'; bd = null; showPick();
+    });
   }
   window.addEventListener('resize', function () { fit(); syncHand(); if (sel && sel.card) showZoom(sel.card); });
 
@@ -2974,7 +3264,7 @@
     lib = { scene: ls, cam: lc, tile: tile, edge: edge, key: null, team: 'you', fig: null, u: null, rot: 0.5, cache: {}, back: 0 };
     var grid = $('libGrid'), det = $('libCard'), clips = $('libClips');
     Object.keys(CARD).forEach(function (k) {
-      var d = CARD[k], b = document.createElement('button'); b.type = 'button'; b.className = 'card ' + d.kind + (/^LEADER/.test(d.type) ? ' leader' : ''); b.dataset.key = k;
+      var d = CARD[k], b = document.createElement('button'); b.type = 'button'; b.className = 'card ' + d.kind; b.dataset.key = k;
       b.setAttribute('aria-label', d.name); b.innerHTML = facesHtml({ key: k });
       b.addEventListener('click', function () { libPick(k); }); grid.appendChild(b);
       var nm = b.querySelector('.nm'), fs = 14; nm.style.maxWidth = '64px'; while (nm.scrollWidth > nm.clientWidth + 1 && fs > 8) { fs -= 0.5; nm.style.fontSize = fs + 'px'; }
@@ -2994,15 +3284,15 @@
     lib.key = k;
     Array.prototype.forEach.call($('libGrid').children, function (b) { b.classList.toggle('sel', b.dataset.key === k); });
     var d = CARD[k], T = d.unit ? TYPES[d.unit] : null, det = $('libCard');
-    var foot = T ? '<div class="zstats">' + [['atk', T.atk], ['hp', T.hp], ['move', T.move], ['range', T.range]].map(function (s) { return '<div>' + ico(ICON[s[0]], 13) + s[1] + '</div>'; }).join('') + '</div>'
+    var foot = T ? '<div class="zstats">' + [['atk', T.atk], ['hp', T.hp], ['move', T.move], ['range', T.range]].map(function (s) { return '<div>' + ico(ICON[s[0]], 13) + '<span>' + s[1] + '</span></div>'; }).join('') + '</div>'
       : '<div class="zfoot">' + d.foot + '</div>';
-    var brings = (SKILLS[d.unit] || []).concat(/^LEADER/.test(d.type) ? leaderSkills(k) : []);
+    var brings = (SKILLS[d.unit] || []).concat(d.kind === 'hero' ? leaderSkills(k) : []);
     var bl = brings.length ? '<div class="lbring">' + brings.map(function (s) { return '<button type="button" class="lchip" data-k="' + s + '">' + ico(ICON.skill, 12) + CARD[s].name + '</button>'; }).join('') + '</div>' : '';
     var from = !T && d.art && d.art !== 'post' ? '<div class="lbring"><button type="button" class="lchip" data-k="' + d.art + '">' + ico(ICON[CARD[d.art].kind], 12) + CARD[d.art].name + '</button></div>' : '';
-    var kb = kwBox(d.text);
+    var kb = kwBox(d.text + (d.kind === 'hero' ? ' ' + leaderText(k) : ''));
     det.className = 'zc insp lcard ' + d.kind;
     det.innerHTML = '<div class="zhd">' + costHex(d.cost) + '<div class="znm">' + d.name + '</div><div class="ztype">' + ico(ICON[d.kind], 14) + d.type + '</div></div>' +
-      '<div class="lfac">' + ico(ICON.hero, 12) + 'FACTION · ' + (d.faction || 'MERCENARY') + '</div><div class="lscroll"><div class="zrules">' + kwHtml(d.text) + '</div>' + foot + bl + from + (kb ? '<div class="ikw">' + kb + '</div>' : '') + '</div>';
+      '<div class="lfac">' + ico(ICON.hero, 12) + 'FACTION · ' + (d.faction || 'MERCENARY') + '</div><div class="lscroll"><div class="zrules">' + kwHtml(d.text) + (d.kind === 'hero' ? '<div class="zret">' + kwHtml(leaderText(k)) + '</div>' + retText(k) : '') + '</div>' + foot + bl + from + (kb ? '<div class="ikw">' + kb + '</div>' : '') + '</div>';
     det.querySelectorAll('.lchip').forEach(function (b) { b.addEventListener('click', function () { libPick(b.dataset.k); var g = $('libGrid').querySelector('[data-key="' + b.dataset.k + '"]'); if (g) g.scrollIntoView({ block: 'nearest' }); }); });
     var nm = det.querySelector('.znm'), fs = 22; while (nm.scrollWidth > nm.clientWidth + 1 && fs > 12) { fs -= 0.5; nm.style.fontSize = fs + 'px'; }
     libShow(k === 'mirage' ? 'decoy' : libFigKey(k));
@@ -3080,6 +3370,7 @@
     playHand: async function (key, r, dx) { var c = P.hand.filter(function (x) { return x.key === key; })[0]; if (!c) return 'NOT IN HAND'; var h = hexAt(r, dx), t = CARD[key].hexTarget ? h : h.unit; if (targetsFor(P, c).indexOf(t) < 0) return 'NOT A TARGET'; P.energy += CARD[key].cost; await playCard(P, c, t); return 'ok'; },
     bombsVisible: function () { return bombs.map(function (b) { return b.team + ':' + b.mesh.visible; }).concat(traps.map(function (t) { return 'trap ' + t.team + ':' + t.mesh.visible; })); },
     pick: function (y, f) { PICK = { you: y, foe: f }; reset(); return true; },
+    decks: { problem: function (dk) { return deckProblem(dk); }, all: function () { return allDecks(); }, add: function (dk) { MY_DECKS.push(dk); saveMyDecks(); return dk.id; }, clear: function () { MY_DECKS = []; saveMyDecks(); }, deckable: function () { return Object.keys(CARD).filter(deckable); } },
     play: async function (key, ownerId, r, dx) {
       var c = mk(key, ownerId || null), h = r === null || r === undefined ? null : hexAt(r, dx), t = CARD[key].hexTarget ? h : h ? h.unit : P.post;
       if (targetsFor(P, c).indexOf(t) < 0) return 'NOT A TARGET';
@@ -3089,6 +3380,7 @@
     begin: async function (team) { lock(); await beginTurn(S[team]); unlock(); return true; },
     phase: function (p) { phase = p; },
     lib: function (k) { libPick(k); return lib.figKey; }, libClips: function () { return Array.prototype.map.call($('libClips').children, function (e) { return e.textContent; }); },
+    flag: function (id, k, v) { var u = unitById(id); u[k] = v; updateStatus(u); refresh(); return true; },
     put: function (type, team, r, dx) { var u = spawn(type, team, hexAt(r, dx)); refresh(); return u.id; },
     hurt: async function (id, n) { var u = unitById(id); damage(u, n, null); if (u.dead) await die(u); return u.hex.r + ',' + u.hex.dx + ' hp' + u.hp; },
     strikeU: async function (a, b) { var u = unitById(a), t = unitById(b); u.attacked = true; await strike(u, t); return true; },

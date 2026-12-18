@@ -9,7 +9,7 @@
   if (window.claude && window.claude.use) window.claude.use('db').then(function (d) { recDb = d; if (d && rec) saveRec(); }).catch(function () {});
   function hexTag(h) { return h ? h.r + ',' + h.dx : '?'; }
   function tag(u) { return u ? (u.type === 'post' ? (u.team === 'you' ? 'yourPost' : 'enemyPost') : (u.team === 'you' ? 'Y.' : 'E.') + u.type + '#' + u.id) + '@' + hexTag(u.hex) : '?'; }
-  function log(text) { if (!rec) return; rec.events.push('T' + turn + (phase === 'foe' ? 'e ' : ' ') + text); }
+  function log(text) { if (typeof TUT !== 'undefined' && TUT) tutLog.push(text); if (!rec) return; rec.events.push('T' + turn + (phase === 'foe' ? 'e ' : ' ') + text); }
   function newRec() { rec = { id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), page: 'merc-demo', board: BIG ? 'big' : 'small', decks: PICK.you + '-' + PICK.foe, started: new Date().toISOString(), result: 'playing', turns: 0, events: [] }; }
   function saveRec() {
     if (!rec || !recDb) return;
@@ -311,10 +311,21 @@
       colours: function (t) { return mix(EYES, { Red_Dark: GANG_PINK, White: acc(t), LightBrown: 0x2b2228, LightBlue: 0x23292c, Skin: 0xC79A7B, Skin_Darker: 0x9c7a60, Hair: 0xD8C27A }); } },
     rider: { name: 'Rider', body: 'Casual', blade: { hand: 'R', len: 0.8 }, board: true, hover: 0.2, height: 1.36, hp: 3, atk: 1, move: 4, range: 1, melee: true, momentum: true, anims: GLIDE_SWORD, cost: 3,
       colours: function (t) { return mix(EYES, { Purple: GANG_PINK, LightBlue: 0x23292c, White: acc(t), Skin: 0xC79A7B, Hair: 0x1a1f21 }); } },
-    skbrawler: { name: 'Skarrian Brawler', body: 'Punk', skarrian: true, height: 1.78, wide: 1.3, hp: 7, atk: 2, move: 2, range: 1, melee: true, enraged: true, anims: FIST, cost: 4,
+    skbrawler: { name: 'Skarrian Brawler', body: 'Punk', skarrian: true, height: 1.78, wide: 1.3, hp: 7, atk: 2, move: 2, range: 1, melee: true, claws: true, anims: FIST, cost: 4,
       colours: function (t) { return { Skin: SKAR, Black: 0x2b2228, White: 0x8f9b9c, LightBlue: 0x23292c, Red: acc(t), Red_Dark: GANG_PINK, Earrings: 0xE8E0CC, Eyebrows: SKAR, Eye: 0x0d1011 }; } },
-    skwrecker: { name: 'Skarrian Wrecker', body: 'Worker', skarrian: true, height: 1.95, wide: 1.4, hp: 8, atk: 3, move: 2, range: 1, melee: true, enraged: true, anims: FIST, cost: 5,
+    skwrecker: { name: 'Skarrian Wrecker', body: 'Worker', skarrian: true, height: 1.95, wide: 1.4, hp: 8, atk: 3, move: 2, range: 1, melee: true, enraged: true, claws: true, anims: FIST, cost: 5,
       colours: function (t) { return { Worker_Yellow: acc(t), Worker_Vest: 0x2b2228, LightBrown: 0x3a2a36, Skin: SKAR, Black: 0x1a1f21, Grey: 0x3f4a4b, Moustache: SKAR, Brown2: 0x2a2f31, Brown: GANG_PINK, Eyebrows: SKAR, Eye: 0x0d1011 }; } },
+    // ---------- the Koshkul Syndicate: Vargokk, his brother Zogokk, the clinician Silas, and the newer Skarrians ----------
+    skprowler: { name: 'Skarrian Prowler', body: 'Punk', skarrian: true, height: 1.62, wide: 1.05, hp: 2, atk: 1, move: 3, range: 1, melee: true, claws: true, anims: FIST, cost: 2,
+      colours: function (t) { return { Skin: 0xC9A43A, Black: 0x2b2228, White: 0x5a4a3a, LightBlue: 0x23292c, Red: acc(t), Red_Dark: 0x6b3a1e, Earrings: 0xE8E0CC, Eyebrows: 0xC9A43A, Eye: 0x0d1011 }; } },
+    skmauler: { name: 'Skarrian Mauler', body: 'Worker', skarrian: true, height: 1.86, wide: 1.32, hp: 4, atk: 1, hits: 2, move: 2, range: 1, melee: true, claws: true, anims: FIST, cost: 3,
+      colours: function (t) { return { Worker_Yellow: acc(t), Worker_Vest: 0x3a2a20, LightBrown: 0x4a3a2a, Skin: 0xC49A34, Black: 0x1a1f21, Grey: 0x3f4a4b, Moustache: 0xC49A34, Brown2: 0x2a2f31, Brown: 0x6b3a1e, Eyebrows: 0xC49A34, Eye: 0x0d1011 }; } },
+    vargokk: { name: 'Vargokk Koshkul', body: 'Worker', skarrian: true, chain: true, knives: true, height: 2.12, wide: 1.55, hp: 9, atk: 1, hits: 2, move: 2, range: 1, melee: true, gutter: true, anims: FIST, cost: 6, lead: 4, ret: [3], hero: true,
+      colours: function (t) { return { Worker_Yellow: acc(t), Worker_Vest: 0x2b2228, LightBrown: 0x3a2a20, Skin: 0xB8902E, Black: 0x15191b, Grey: 0x3f4a4b, Moustache: 0xB8902E, Brown2: 0x2a2f31, Brown: 0x4a2a1a, Eyebrows: 0xB8902E, Eye: 0x0d1011 }; } },
+    zogokk: { name: 'Zogokk Koshkul', body: 'Punk', skarrian: true, shackles: true, height: 1.74, wide: 1.12, hp: 4, atk: 2, move: 3, range: 1, melee: true, claws: true, pinBleed: true, anims: FIST, cost: 3, lead: 2, ret: [2], hero: true,
+      colours: function (t) { return { Skin: 0xA88830, Black: 0x15191b, White: 0x3a2a20, LightBlue: 0x2b2228, Red: acc(t), Red_Dark: 0x4a2a1a, Earrings: 0x8b9899, Eyebrows: 0xA88830, Eye: 0x0d1011 }; } },
+    silas: { name: 'Silas Reiss', body: 'Suit', gun: 'Pistol_1', gunLen: 0.3, pistol: 'one', specs: true, height: 1.44, hp: 3, atk: 1, move: 2, range: 2, noheal: true, losses: true, anims: GUNA, muzzle: 0.84, cost: 2, lead: 2, ret: [2], hero: true,
+      colours: function (t) { return { Suit: 0xD9DCD4, White: 0xBFC7C4, Tie: acc(t), Skin: 0xC7A488, Black: 0x15191b, Hair: 0x2a2f31, Eyebrows: 0x2a2f31, Eye: 0x0d1011 }; } },
     // ---------- Wanderers. Chae (Wanderer and Gangs), a raptor, a lone gunman and a scout drone. ----------
     chae: { name: 'Chae', body: 'W_Casual', gun: 'Pistol_1', gunLen: 0.3, pistol: 'one', akimbo: true, height: 1.34, hp: 6, atk: 2, move: 3, range: 2, anims: GUNA, muzzle: 0.84, cost: 7, lead: 5, ret: [4], hero: true,
       outfit: { from: 'W_Punk', host: 'Casual_Legs', take: ['Punk_Body', { name: 'Suit_Body', from: 'W_Suit', keep: ['Black'], as: 'Denim', crop: 0.5, puff: 0.012 }], drop: ['Casual_Body'], shorts: { mesh: 'Casual_Legs', at: 0.66 } },
@@ -770,7 +781,7 @@
   }
   // Placeholder add-ons: hoverboards, skates, Skarrian horns and claws, Spike's mask spikes, Moxie's twin tails. Each rides on a bone of the body.
   function extras(h, T, team, flash) {
-    if (!(T.board || T.skates || T.skarrian || T.mohawk || T.tails)) return;
+    if (!(T.board || T.skates || T.skarrian || T.mohawk || T.tails || T.specs)) return;
     var root = h.userData.root; h.updateMatrixWorld(true);
     var bone = function (n) { var b = null; root.traverse(function (o) { if (!b && o.isBone && o.name === n) b = o; }); return b; };
     var wp = function (o) { return new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); };
@@ -797,6 +808,34 @@
         var hd = bone(n); if (!hd) return; var p = wp(hd), sx = p.x < 0 ? -1 : 1;
         [-0.04, 0, 0.04].forEach(function (dz) { part(hd, new THREE.ConeGeometry(0.022, 0.12, 5), 0xE8DFC8, p.x + sx * 0.1, p.y, p.z + dz, 0, -sx * Math.PI / 2); });
       });
+    }
+    // Vargokk: a chain wound round his body with a gut knife in each hand. Zogokk: wrist shackles with a short chain. Silas: glasses.
+    var torso = bone('Chest') || bone('UpperChest') || bone('Spine') || bone('Spine1') || bone('Torso') || bone('Body') || root;
+    if (T.chain) {
+      [[0.66, 0.5], [0.5, -0.45], [0.38, 0.15]].forEach(function (lp) {
+        var cyy = H * lp[0], tilt = lp[1], rx = 0.2 * w, rz = 0.15 * w, n = 16;
+        for (var i = 0; i < n; i++) {
+          var a = i / n * Math.PI * 2, x = Math.cos(a) * rx, z = Math.sin(a) * rz, y = cyy + Math.cos(a) * rx * Math.tan(tilt) * 0.6;
+          var lk = part(torso, new THREE.TorusGeometry(0.03, 0.011, 4, 8), 0x8b9899, x, y, z, i % 2 ? 0 : Math.PI / 2, a);
+          lk.rotation.y = -a;
+        }
+      });
+    }
+    if (T.knives) ['HandL', 'HandR'].forEach(function (n) {
+      var hd = bone(n); if (!hd) return; var p = wp(hd), sx = p.x < 0 ? -1 : 1;
+      part(hd, new THREE.BoxGeometry(0.12, 0.05, 0.05), 0x2b2228, p.x + sx * 0.1, p.y, p.z);
+      part(hd, new THREE.BoxGeometry(0.3, 0.075, 0.018), 0xCDD5D5, p.x + sx * 0.3, p.y + 0.02, p.z, 0, -sx * 0.25);
+      part(hd, new THREE.ConeGeometry(0.04, 0.1, 4), 0xCDD5D5, p.x + sx * 0.49, p.y + 0.06, p.z, 0, -sx * 1.2);
+    });
+    if (T.shackles) ['HandL', 'HandR'].forEach(function (n) {
+      var hd = bone(n); if (!hd) return; var p = wp(hd), sx = p.x < 0 ? -1 : 1;
+      part(hd, new THREE.TorusGeometry(0.055, 0.02, 6, 12), 0x8b9899, p.x - sx * 0.07, p.y, p.z, 0, Math.PI / 2);
+      [1, 2, 3].forEach(function (k) { part(hd, new THREE.TorusGeometry(0.028, 0.009, 4, 8), 0x8b9899, p.x - sx * 0.07, p.y - 0.05 - k * 0.045, p.z, k % 2 ? Math.PI / 2 : 0, 0); });
+    });
+    if (T.specs && head) {
+      var gy = hp.y + (H - hp.y) * 0.42, gz = 0.105 * w;
+      [-1, 1].forEach(function (sx) { part(head, new THREE.TorusGeometry(0.03, 0.007, 4, 12), 0x15191b, sx * 0.042, gy, gz); });
+      part(head, new THREE.BoxGeometry(0.03, 0.008, 0.008), 0x15191b, 0, gy, gz);
     }
     if (T.mohawk && head) [0.09, 0.04, -0.01, -0.06, -0.11].forEach(function (z, i) { part(head, new THREE.ConeGeometry(0.03, i === 1 || i === 2 ? 0.16 : 0.12, 5), 0x8b9899, 0, H - 0.02, z); });
     if (T.tails && head) [-1, 1].forEach(function (sx) { part(head, new THREE.SphereGeometry(0.035, 8, 6).scale(1, 2.4, 1), HAIR_TEAL, sx * 0.1, H - 0.17, -0.06); });
@@ -927,10 +966,10 @@
   function silOf(team) { return units.filter(function (u) { return u.team === team && u.type === 'silence' && !u.dead; })[0] || null; }
   function miragesOf(team) { return units.filter(function (u) { return u.team === team && u.T.decoy && !u.dead; }); }
   // Status colours: Poison is acid green, Blinded is violet; pinned and braced show in bone and steel.
-  var ST_COL = { poison: 0x9BC53D, blind: 0x9C84D6, pinned: BONE, brace: 0x8b9899, burn: 0xF09A4A, smoke: 0xB8C2C0 };
+  var ST_COL = { bleed: 0xD9534F, poison: 0x9BC53D, blind: 0x9C84D6, pinned: BONE, brace: 0x8b9899, burn: 0xF09A4A, smoke: 0xB8C2C0 };
   function updateStatus(u) {
     if (!u.ring) return;
-    var s = u.burn ? 'burn' : u.poison > 0 ? 'poison' : u.blind || u.deluded ? 'blind' : u.marked ? 'burn' : u.pinned ? 'pinned' : u.smoked ? 'smoke' : u.brace ? 'brace' : null, pin = u.ring.userData.pin;
+    var s = u.burn ? 'burn' : u.bleed > 0 ? 'bleed' : u.poison > 0 ? 'poison' : u.blind || u.deluded ? 'blind' : u.marked ? 'burn' : u.pinned ? 'pinned' : u.smoked ? 'smoke' : u.brace ? 'brace' : null, pin = u.ring.userData.pin;
     pin.visible = !!s; if (s) pin.material.color.setHex(ST_COL[s]);
     var mk2 = u.ring.userData.mark; mk2.visible = !!u.contract; if (u.contract) mk2.material.color.setHex(u.contract === 'you' ? VERD : BRASS);
   }
@@ -1015,6 +1054,11 @@
   function hTop(u) { return (u.T.height || 1.4) + 0.35 + (u.T.hover || 0); }
   function damage(t, dmg, from, why) {
     if (t.dead) return false;
+    // Acceptable Losses (Silas): the first time each turn he would take damage, one of his units next to him takes it instead.
+    if (t.T.losses && dmg > 0 && !t.lossUsed) {
+      var cover = alive(t.team).filter(function (a) { return a !== t && a.type !== 'post' && hdist(a.hex, t.hex) === 1; }).sort(function (a, b) { return b.hp - a.hp; })[0];
+      if (cover) { t.lossUsed = true; log('acceptable losses: ' + tag(cover) + ' takes it for ' + tag(t)); later(150, function () { pop('ACCEPTABLE LOSSES', t.hex, hTop(t) + 0.5, 'word'); }); var res = damage(cover, dmg, from, why); if (cover.dead) die(cover); return res && false; }
+    }
     if (t.T.decoy && dmg > 0) dmg = t.hp;
     var saved = dmg > 0 && dmg >= t.hp && real(t) && gotYourBack(t); if (saved) dmg = t.hp - 1;
     t.hp = Math.max(0, t.hp - dmg); setPips(t); log((from ? tag(from) : why || (t.type === 'post' ? 'empty deck' : 'poison')) + ' hits ' + tag(t) + ' for ' + dmg + ' -> hp ' + t.hp);
@@ -1032,6 +1076,8 @@
     ui(); return true;
   }
   function heal(t, amt) {
+    if (healBlocked(t)) { pop('NO HEALING', t.hex, hTop(t), 'word'); log('no healing for ' + tag(t) + ' (Silas)'); return; }
+    if (t.bleed) { clearBleed(t); log('healing stops bleed on ' + tag(t)); }
     var got = Math.min(amt, t.max - t.hp); t.hp += got; setPips(t); ringFx(t.hex, VERD, 0.5, 0.6, 0.5); pop('+' + got, t.hex, hTop(t), 'heal');
     log('heals ' + tag(t) + ' +' + got + ' -> hp ' + t.hp); ui();
   }
@@ -1105,7 +1151,7 @@
     var figs = [sl, m], a = sl.hex, b = m.hex, rot = sl.holder.rotation.y;
     figs.forEach(function (f) { if (!hiddenFromYou(f)) ringFx(f.hex, ST_COL.blind, 0.4, 1.4, 0.5); });
     await glitch(figs, 0.26, 'out');
-    a.unit = null; b.unit = null; placeFig(sl, b); placeFig(m, a); m.holder.rotation.y = rot;
+    a.unit = null; b.unit = null; placeFig(sl, b); placeFig(m, a); if (sl.bleed && sl.bleedFrom === a) sl.bleedFrom = b; m.holder.rotation.y = rot;
     await glitch(figs, 0.3, 'in'); log('swap ' + tag(sl) + ' with mirage'); ui();
   }
   // Summon a Mirage on an empty hex within 2 of Silence (you choose), then she may swap places with it (you choose).
@@ -1147,7 +1193,7 @@
     return units.some(function (x) { return !x.dead && !x.gone && x.team === team && x.type !== 'post' && x.hex && (hdist(x.hex, h) === 1 || (x.T.spotter && hdist(x.hex, h) <= 2)); });
   }
   function hiddenFromYou(u) { return u.team !== 'you' && !u.dead && !sees('you', u); }
-  function leaderHome(team) { var sd = S[team]; return sd && !sd.leader.unit; }
+  function leaderHome(team) { var sd = S[team]; return !!sd && !sd.noLeader && !sd.leader.unit; }
   // Covering Fire (Sentinel's in-post bonus): while Sentinel is inside your post, your units within 3 hexes of it deal 1 more damage.
   function overwatch(u, fromHex) { return u.type !== 'post' && leaderHome(u.team) && S[u.team].leader.key === 'sentinel' && hdist(fromHex, S[u.team].postHex) <= 3 ? 1 : 0; }
   // Got Your Back: while Ivan is in your post, the first of your units that would die on an enemy turn survives on 1 health.
@@ -1177,15 +1223,19 @@
     var d = attackPower(u, fromHex);
     if (u.aimed) { d += 1; if (commit) u.aimed = false; }
     if (u.rend) d += 1;
+    if (u.maul && t.bleed > 0) d += 1;
     if (u.hollow && t.type !== 'post' && t.hp < t.max) d += 1;
     if (t.type !== 'post') d += momentumOf(u, run);
     if (u.T.gangup && ganged(u, t)) d += S[u.team].rumble ? 2 : 1;
     if (t.type !== 'post' && !t.T.decoy && phase === u.team && S[t.team] && !S[t.team].misUsed && postBonus(t.team, 'silence')) { d -= 1; if (commit) { S[t.team].misUsed = true; pop('MISDIRECTION', t.hex, hTop(t) + 0.45, 'word'); } }
+    // Two-hit attackers (Vargokk, Mauler): bonuses go on the first hit; each hit is reduced on its own.
+    if (u.T.hits > 1) { var hl = [reduce(t, d, commit)]; for (var hi = 1; hi < u.T.hits; hi++) hl.push(reduce(t, 1, commit)); if (commit) u.hitList = hl; return hl.reduce(function (a, b) { return a + b; }, 0); }
+    if (commit) u.hitList = null;
     return reduce(t, d, commit);
   }
   async function strike(u, t, dmg) {
-    lock(); faceTo(u, t); var splashed = [];
-    if (dmg === undefined || dmg === null) dmg = calcAttack(u, t, u.hex, true);
+    lock(); faceTo(u, t); var splashed = [], hits = null, wasBleeding = t.bleed > 0;
+    if (dmg === undefined || dmg === null) { dmg = calcAttack(u, t, u.hex, true); hits = u.hitList; u.hitList = null; }
     var rending = u.rend, landed = false; u.rend = false; u.run = 0; u.didAttack = true;
     // Sentinel's Covering Fire shows as a shot from your post at the same target.
     var owPost = !u.T.decoy && overwatch(u, u.hex) ? S[u.team].post : null;
@@ -1194,10 +1244,12 @@
       anim(u, 'attack', true);
       var dx = t.hex.x - u.hex.x, dz = t.hex.z - u.hex.z, l = Math.hypot(dx, dz) || 1;
       tween(0.36, function (k) { var s = 0.45 * Math.sin(k * Math.PI); u.holder.position.x = u.hex.x + dx / l * s; u.holder.position.z = u.hex.z + dz / l * s; });
-      await wait(210); slashFx(u, t); landed = damage(t, dmg, u);
+      await wait(210);
+      if (hits) { for (var hx = 0; hx < hits.length && !t.dead; hx++) { if (hx) { await wait(170); anim(u, 'attack', true); } slashFx(u, t); if (damage(t, hits[hx], u)) { landed = true; hitBleed(u, t, hits[hx]); } } }
+      else { slashFx(u, t); landed = damage(t, dmg, u); if (landed) hitBleed(u, t, dmg); }
     } else {
       anim(u, 'attack', true); await wait(u.T.anims ? 140 : 70);
-      var at = t.hex; shot(u, t, !!u.T.splash); landed = damage(t, dmg, u);
+      var at = t.hex; shot(u, t, !!u.T.splash); landed = damage(t, dmg, u); if (landed) hitBleed(u, t, dmg);
       if (u.T.splash) {
         splashed = alive(t.team, true).filter(function (o) { return o !== t && hdist(o.hex, at) <= 1; });
         ringFx(at, 0xFFE7A8, 0.5, 3.4, 0.45); if (!calm) shake = Math.max(shake, 0.24);
@@ -1207,6 +1259,12 @@
     if (landed && u.T.firestarter && !t.dead && t.type !== 'post') setBurn(t);
     // Hot Hands (Spike in your post): the first attack by one of your units each turn applies Burn.
     if (postBonus(u.team, 'spike') && !S[u.team].hotUsed && !u.T.decoy) { S[u.team].hotUsed = true; if (landed && !t.dead && t.type !== 'post') { log('hot hands'); setBurn(t); } }
+    // Zogokk pins an enemy that was already Bleeding; Hold Them Down (Zogokk in your post) does it for the first such attack each turn.
+    if (landed && wasBleeding && !t.dead && t.type !== 'post') {
+      var pinIt = !!u.T.pinBleed;
+      if (postBonus(u.team, 'zogokk') && !S[u.team].holdUsed) { S[u.team].holdUsed = true; pinIt = true; log('hold them down'); }
+      if (pinIt && !t.pinned) { t.pinned = true; updateStatus(t); log('pins bleeding ' + tag(t)); later(320, function () { if (!t.dead) pop('PINNED', t.hex, hTop(t) + 0.45, 'word'); }); }
+    }
     await wait(430); if (!u.dead) anim(u, 'idle');
     if (landed && rending && !t.dead && t.type !== 'post') await pushUnit(t, u.hex, 1, false);
     var all = [t].concat(splashed);
@@ -1251,6 +1309,109 @@
   function setBurn(t) {
     if (t.dead || t.type === 'post' || t.burn || t.burnOut === turn + phase) return false;
     t.burn = true; updateStatus(t); log('burn on ' + tag(t)); later(200, function () { if (!t.dead) pop('BURN', t.hex, hTop(t) + 0.45, 'word burn'); }); return true;
+  }
+  // ---------- Bleed X: lit once the unit moves (or is moved) while Bleeding; resolves at the end of its owner's turn, then goes ----------
+  function applyBleed(t, n) {
+    if (!t || t.dead || t.type === 'post' || t.T.decoy || n <= 0) return;
+    if (!t.bleed) { t.bleedFrom = t.hex; t.bleedMoved = false; }
+    t.bleed = (t.bleed || 0) + n; updateStatus(t); log('bleed ' + n + ' on ' + tag(t) + ' -> ' + t.bleed);
+    later(230, function () { if (!t.dead && !hiddenFromYou(t)) pop('BLEED ' + t.bleed, t.hex, hTop(t) + 0.45, 'word bleed'); });
+  }
+  function bleedLit(u) { return !!u.bleed && (!!u.bleedMoved || u.hex !== u.bleedFrom); }
+  function clearBleed(u) { u.bleed = 0; u.bleedFrom = null; u.bleedMoved = false; updateStatus(u); }
+  async function endBleed(sd) {
+    var list = alive(sd.team).filter(function (u) { return u.bleed > 0; });
+    for (var i = 0; i < list.length && phase !== 'over'; i++) {
+      var u = list[i]; if (u.dead) continue;
+      if (bleedLit(u)) { var n = u.bleed; clearBleed(u); ringFx(u.hex, ST_COL.bleed, 0.4, 0.8, 0.5); damage(u, n, null, 'bleed'); await wait(380); if (u.dead) await die(u); }
+      else { log('bleed fades on ' + tag(u)); clearBleed(u); }
+    }
+  }
+  // Claws: every hit applies Bleed 1. Vargokk: every time he deals damage.
+  function hitBleed(u, t, dealt) {
+    if (!u || !t || t.dead || t.type === 'post' || t.T.decoy) return;
+    if (u.T.claws || (u.T.gutter && dealt > 0)) applyBleed(t, 1);
+  }
+  // Silas: enemies within 2 hexes of him cannot be healed.
+  function healBlocked(t) { return alive(other(t.team)).some(function (s) { return s.T.noheal && !s.dead && hdist(s.hex, t.hex) <= 2; }); }
+  function slideTo(u, h, dur) { var x0 = u.holder.position.x, z0 = u.holder.position.z; return tween(dur || 0.3, function (k) { u.holder.position.x = x0 + (h.x - x0) * k; u.holder.position.z = z0 + (h.z - z0) * k; }); }
+  function relocate(u, h) { if (u.hex && u.hex.unit === u) u.hex.unit = null; u.hex = h; h.unit = u; if (u.bleed) u.bleedMoved = true; }
+  // Hook: the first enemy along a straight line within 3 (his own units do not stop the chain; obstacles and anything else do).
+  function hookTargets(o) {
+    var out = [];
+    DIRS.forEach(function (d) {
+      for (var k = 1; k <= 3; k++) {
+        var h = stepHex(o.hex, d, k); if (!h || h.kind !== 'tile' || h.block) break;
+        var x = h.unit; if (!x || x.dead) continue;
+        if (x.team === o.team) continue;
+        if (sees(o.team, x) && !(x.smoked && k > 1)) out.push(x);
+        break;
+      }
+    });
+    return out;
+  }
+  function dashNext(o, t, n) {
+    if (hdist(o.hex, t.hex) === 1) return { h: o.hex, path: [] };
+    if (o.pinned) return null;
+    var m = reach(o, n), best = null;
+    m.forEach(function (p, h) { if (hdist(h, t.hex) !== 1) return; var path = pathTo(m, h, o.hex); if (!best || path.length < best.path.length) best = { h: h, path: path }; });
+    return best;
+  }
+  // Gut and Reel: any enemy along a straight line within 3 of him; the chain passes over units, obstacles stop it.
+  function reelTargets(o) {
+    var out = [];
+    DIRS.forEach(function (d) {
+      for (var k = 1; k <= 3; k++) {
+        var h = stepHex(o.hex, d, k); if (!h || h.kind !== 'tile' || h.block) break;
+        var x = h.unit; if (x && !x.dead && x.team !== o.team && sees(o.team, x)) out.push(x);
+      }
+    });
+    return out;
+  }
+  async function reelIn(o, t) {
+    var d = dirFrom(o.hex, t.hex), k = hdist(o.hex, t.hex), line = [];
+    for (var i = 1; i < k; i++) line.push(stepHex(o.hex, d, i));
+    faceTo(o, t); anim(o, 'attack', true); await chainFx(o, t);
+    var d1 = reduce(t, 1, true); damage(t, d1, o); hitBleed(o, t, d1); await wait(220);
+    if (t.dead) { await die(t); if (t.gone) onKill(o, t); return; }
+    if (k > 1) {
+      var from0 = t.hex, slides = []; from0.unit = null; t.hex = null;
+      for (var j = line.length - 1; j >= 0; j--) { var m = line[j].unit; if (!m || m.dead) continue; var to = j + 1 < line.length ? line[j + 1] : from0; line[j].unit = null; m.hex = to; to.unit = m; if (m.bleed) m.bleedMoved = true; log('reel moves ' + tag(m) + ' back'); slides.push(slideTo(m, to, 0.3)); }
+      var land = line.length ? line[0] : stepHex(o.hex, d, 1); t.hex = land; land.unit = t; if (t.bleed) t.bleedMoved = true; log('reel pulls ' + tag(t)); anim(t, 'hit', true);
+      slides.push(slideTo(t, land, 0.3)); await Promise.all(slides); if (!t.dead) faceDefault(t);
+    }
+    await wait(150); faceTo(o, t); anim(o, 'attack', true); await wait(200); slashFx(o, t);
+    var d2 = reduce(t, 1, true); damage(t, d2, o); hitBleed(o, t, d2); await wait(400);
+    if (t.dead) { await die(t); if (t.gone) onKill(o, t); }
+  }
+  function rdSpots(u) {
+    var m = reach(u, 2), out = new Map();
+    m.forEach(function (p, h) { if (foesOf(u.team).some(function (e) { return e.bleed > 0 && sees(u.team, e) && hdist(e.hex, h) === 1; })) out.set(h, p); });
+    out.par = m.par; return out;
+  }
+  function fireHexes(team) { return hexes.filter(function (h) { return h.kind === 'tile' && !h.block && alive(team).some(function (a) { return real(a) && hdist(a.hex, h) <= 3; }); }); }
+  function nearestOwn(team, h) { return alive(team).filter(real).sort(function (a, b) { return hdist(a.hex, h) - hdist(b.hex, h); })[0] || null; }
+  // Sample: 1 damage, then one result at random, shown to both players.
+  async function doSample(sd, t, src) {
+    var unit = src && src.type !== 'post' ? src : null;
+    ringFx(t.hex, ST_COL.poison, 0.3, 0.9, 0.5); if (unit) { faceTo(unit, t); anim(unit, 'attack', true); await wait(140); shot(unit, t); }
+    damage(t, reduce(t, 1, true), unit, 'sample');
+    var r = Math.floor(Math.random() * 3), word;
+    if (r === 0) { word = 'SAMPLE · DRAW 1'; log('sample result: draw 1'); }
+    else if (r === 1) { word = 'SAMPLE · +1 ENERGY'; sd.energy += 1; log('sample result: +1 energy'); }
+    else { word = 'SAMPLE · POISON 1'; log('sample result: poison 1 on ' + tag(t)); if (!t.dead) { t.poison = (t.poison || 0) + 1; updateStatus(t); } }
+    later(250, function () { pop(word, unit ? unit.hex : sd.postHex, (unit ? hTop(unit) : 2.0) + 0.5, 'word poison'); });
+    if (r === 0) await draw(sd, 1);
+    await wait(550); if (unit && !unit.dead) anim(unit, 'idle'); ui();
+    if (t.dead) { await die(t); if (t.gone && unit) onKill(unit, t); }
+  }
+  // A choice between a few options (Breakthrough).
+  function askChoice(title, opts) {
+    return new Promise(function (res) {
+      var box = $('choice'); box.querySelector('.ch').textContent = title; var row = box.querySelector('.cr'); row.innerHTML = '';
+      opts.forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.innerHTML = '<span>' + o[1] + '</span>'; b.addEventListener('click', function () { box.style.display = 'none'; log('CHOOSE ' + o[0]); res(o[0]); }); row.appendChild(b); });
+      box.style.display = 'flex';
+    });
   }
   // Push and Pull: a straight line along the hex direction closest to away from (or towards) a point, stopping at anything in the way.
   var DIRS = [[0, 2], [0, -2], [1, 1], [1, -1], [-1, 1], [-1, -1]];
@@ -1317,6 +1478,7 @@
     }
     if (!path.length) { pop('!', u.hex, hTop(u) + 0.3, 'word'); ui(); return u.hex; }
     for (var ti = 0; ti < path.length - 1; ti++) if (path[ti].trap && path[ti].trap.team !== u.team && !path[ti].unit) { path = path.slice(0, ti + 1); hex = path[ti]; break; }
+    u.bleedPrev = u.bleedMoved; if (u.bleed) u.bleedMoved = true;
     log('move ' + tag(u) + ' -> ' + hexTag(hex)); lock(); u.hex.unit = null; u.hex = hex; hex.unit = u; anim(u, clip || 'run', clip === 'roll');
     var px = u.holder.position.x, pz = u.holder.position.z;
     for (var i = 0; i < path.length; i++) {
@@ -1389,6 +1551,7 @@
   var HEXP = '18,1 34.5,10.5 34.5,29.5 18,39 1.5,29.5 1.5,10.5';
   function ico(d, size) { return '<svg aria-hidden="true" width="' + (size || 16) + '" height="' + (size || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; }
   var ICON = {
+    bleed: '<path d="M6 4l3 16M11.5 3l2 17M17 4l1 15"></path>',
     unit: '<circle cx="12" cy="7" r="3.5"></circle><path d="M5 21c0-4 3-7 7-7s7 3 7 7"></path>',
     hero: '<path d="M12 2l2.6 6.2 6.4.5-4.9 4.2 1.5 6.4L12 16l-5.6 3.3 1.5-6.4L3 8.7l6.4-.5z"></path>',
     skill: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"></path>',
@@ -1415,7 +1578,9 @@
   // Status keywords in card text get their own colour, an underline and an icon, like Legends of Runeterra.
   // Every keyword has one fixed meaning: [word, definition, colour class, icon]. Card text marks them {like_this}.
   var KW = {
-    poison: ['Poison', 'Takes 1 damage at the start of each of its turns, for 2 turns.', 'poison', 'poison'],
+    bleed: ['Bleed', 'Bleed X: at the end of its turn, it takes X damage if it moved or was moved while Bleeding. Then Bleed is removed. Restoring health removes Bleed.', 'bleed', 'bleed'],
+    claws: ['Claws', 'Each hit of this unit’s attacks applies {bleed} 1.', 'bleed', 'bleed'],
+    poison: ['Poison', 'Poison X: at the start of its turn, it takes 1 damage. Then Poison drops by 1.', 'poison', 'poison'],
     blinded: ['Blinded', 'Range is 1 on its next turn.', 'blinded', 'blind'],
     pinned: ['Pinned', 'Cannot move on its next turn.', 'pinned', 'pinned'],
     braced: ['Braced', 'Takes 1 less damage from every hit until its next turn.', 'braced', 'braced'],
@@ -1476,7 +1641,7 @@
     rally: { name: 'Rally', cost: 2, kind: 'skill', art: 'sentinel', type: 'SKILL · SENTINEL', foot: 'FROM SENTINEL', text: 'Your units next to Sentinel deal 1 more damage this turn.', hint: 'RALLY · TAP SENTINEL' },
     charge: { name: 'Lead the Charge', cost: 5, kind: 'skill', art: 'sentinel', type: 'SKILL · LEADER', foot: 'FROM SENTINEL', text: 'Each of your units gets {refresh} 1.', hint: 'LEAD THE CHARGE · TAP SENTINEL' },
     doubletap: { name: 'Double Tap', cost: 1, kind: 'skill', art: 'predator', type: 'SKILL · PREDATOR', foot: 'FROM PREDATOR', text: 'Predator gets {refresh} 1.', hint: 'DOUBLE TAP · TAP PREDATOR' },
-    gas: { name: 'Gas Grenade', cost: 2, kind: 'skill', art: 'predator', type: 'SKILL · PREDATOR', foot: 'FROM PREDATOR', text: 'Predator throws gas at a hex within 2 hexes. Every enemy on that hex or next to it takes 1 damage and gets {poison}.', hexTarget: true, hint: 'GAS GRENADE · TAP A HEX WITHIN 2' },
+    gas: { name: 'Gas Grenade', cost: 2, kind: 'skill', art: 'predator', type: 'SKILL · PREDATOR', foot: 'FROM PREDATOR', text: 'Predator throws gas at a hex within 2 hexes. Every enemy on that hex or next to it takes 1 damage and gets {poison} 2.', hexTarget: true, hint: 'GAS GRENADE · TAP A HEX WITHIN 2' },
     mirage: { name: 'Mirage', cost: 1, kind: 'skill', art: 'silence', type: 'SKILL · SILENCE', foot: 'FROM SILENCE', hexTarget: true, text: 'Summon a {mirage} on an empty hex within 2 hexes of Silence. She may swap places with it.', hint: 'MIRAGE · TAP AN EMPTY HEX' },
     blind: { name: 'Blind', cost: 1, kind: 'skill', art: 'silence', type: 'SKILL · SILENCE', foot: 'FROM SILENCE', text: 'Apply {blinded} to an enemy within 2 hexes of Silence.', hint: 'BLIND · TAP AN ENEMY WITHIN 2' },
     markt: { name: 'Mark Target', cost: 1, kind: 'skill', art: 'predator', type: 'SKILL · LEADER', foot: 'FROM PREDATOR', text: 'An enemy unit within 3 hexes of Predator becomes {marked} 1. If it dies while Marked, return Mark Target to your hand.', hint: 'MARK TARGET · TAP AN ENEMY WITHIN 3' },
@@ -1492,8 +1657,8 @@
     bruiser: { name: 'Bruiser', cost: 2, kind: 'unit', unit: 'bruiser', type: 'UNIT · GANGS', faction: 'SKARRIAN GANGS', text: 'Melee. {gangup}. Brings Shove.' },
     slinger: { name: 'Slinger', cost: 2, kind: 'unit', unit: 'slinger', type: 'UNIT · GANGS', faction: 'SKARRIAN GANGS', text: 'Ranged. Brings Potshot.' },
     rider: { name: 'Rider', cost: 3, kind: 'unit', unit: 'rider', type: 'UNIT · GANGS', faction: 'SKARRIAN GANGS', text: 'Melee. Rides a board. {momentum}. Brings Nitro.' },
-    skbrawler: { name: 'Skarrian Brawler', cost: 4, kind: 'unit', unit: 'skbrawler', type: 'UNIT · SKARRIAN', faction: 'SKARRIAN GANGS', text: 'Melee. {enraged}. Brings Rend.' },
-    skwrecker: { name: 'Skarrian Wrecker', cost: 5, kind: 'unit', unit: 'skwrecker', type: 'UNIT · SKARRIAN', faction: 'SKARRIAN GANGS', text: 'Melee. {enraged}. Brings Throw.' },
+    skbrawler: { name: 'Skarrian Brawler', cost: 4, kind: 'unit', unit: 'skbrawler', type: 'UNIT · SKARRIAN', faction: 'SKARRIAN GANGS', text: 'Melee. {claws}. Brings Rake.' },
+    skwrecker: { name: 'Skarrian Wrecker', cost: 5, kind: 'unit', unit: 'skwrecker', type: 'UNIT · SKARRIAN', faction: 'SKARRIAN GANGS', text: 'Melee. {claws}. {enraged}. Brings Throw.' },
     shakedown: { name: 'Shakedown', cost: 1, kind: 'skill', art: 'post', type: 'SKILL · BASE', faction: 'SKARRIAN GANGS', foot: 'FROM YOUR POST', text: 'Your enemy has 1 less energy on their next turn. You have 1 more on yours.', hint: 'SHAKEDOWN · TAP YOUR POST' },
     bloodties: { name: 'Blood Ties', cost: 1, kind: 'skill', art: 'post', type: 'SKILL · BASE', faction: 'SKARRIAN GANGS', foot: 'FROM YOUR POST', text: 'Draw a random one of Ivan, Celine and Moxie still in your deck. If none are left, draw 1 card.', hint: 'BLOOD TIES · TAP YOUR POST' },
     tripwire: { name: 'Tripwire', cost: 1, kind: 'skill', art: 'post', type: 'SKILL · BASE', faction: 'SKARRIAN GANGS', foot: 'FROM YOUR CREW', hexTarget: true, text: 'Set a hidden trap on an empty hex next to one of your units. The first enemy unit to move onto it or be placed on it takes 2 damage and is {pinned}.', hint: 'TRIPWIRE · TAP AN EMPTY HEX NEXT TO YOUR UNIT' },
@@ -1520,8 +1685,27 @@
     shove: { name: 'Shove', cost: 1, kind: 'skill', art: 'bruiser', type: 'SKILL · BRUISER', faction: 'SKARRIAN GANGS', foot: 'FROM ITS BRUISER', text: '{push} an enemy next to its Bruiser 2 hexes.', hint: 'SHOVE · TAP AN ENEMY NEXT TO IT' },
     potshot: { name: 'Potshot', cost: 1, kind: 'skill', art: 'slinger', type: 'SKILL · SLINGER', faction: 'SKARRIAN GANGS', foot: 'FROM ITS SLINGER', text: 'Its Slinger deals 1 damage to an enemy within 3 hexes.', hint: 'POTSHOT · TAP AN ENEMY WITHIN 3' },
     nitro: { name: 'Nitro', cost: 1, kind: 'skill', art: 'rider', type: 'SKILL · RIDER', faction: 'SKARRIAN GANGS', foot: 'FROM ITS RIDER', text: 'Its Rider gets +2 {speed} this turn.', hint: 'NITRO · TAP ITS RIDER' },
-    rend: { name: 'Rend', cost: 1, kind: 'skill', art: 'skbrawler', type: 'SKILL · BRAWLER', faction: 'SKARRIAN GANGS', foot: 'FROM ITS BRAWLER', text: 'Its Brawler’s next attack this turn deals 1 more damage and {push}es the target 1 hex.', hint: 'REND · TAP ITS BRAWLER' },
+    rend: { name: 'Rake', cost: 1, kind: 'skill', art: 'skbrawler', type: 'SKILL · BRAWLER', faction: 'SKARRIAN GANGS', foot: 'FROM ITS BRAWLER', text: 'Its Brawler’s next attack this turn deals 1 more damage and {push}es the target 1 hex.', hint: 'RAKE · TAP ITS BRAWLER' },
     throw: { name: 'Throw', cost: 2, kind: 'skill', art: 'skwrecker', type: 'SKILL · WRECKER', faction: 'SKARRIAN GANGS', foot: 'FROM ITS WRECKER', text: 'Its Wrecker throws an enemy next to it up to 3 hexes straight away, over anything in the way. It and every unit next to where it lands take 1 damage.', hint: 'THROW · TAP AN ENEMY NEXT TO IT' },
+    // ---------- Koshkul Syndicate ----------
+    skprowler: { name: 'Skarrian Prowler', cost: 2, kind: 'unit', unit: 'skprowler', type: 'UNIT · SKARRIAN', faction: 'SKARRIAN GANGS', text: 'Melee. {claws}.' },
+    skmauler: { name: 'Skarrian Mauler', cost: 3, kind: 'unit', unit: 'skmauler', type: 'UNIT · SKARRIAN', faction: 'SKARRIAN GANGS', text: 'Melee. Its attacks hit twice for 1. {claws}. Brings Maul.' },
+    maul: { name: 'Maul', cost: 1, kind: 'skill', art: 'skmauler', type: 'SKILL · MAULER', faction: 'SKARRIAN GANGS', foot: 'FROM ITS MAULER', text: 'This turn its Mauler deals 1 more damage to {bleed}ing enemies.', hint: 'MAUL · TAP ITS MAULER' },
+    vargokk: { name: 'Vargokk Koshkul', cost: 6, kind: 'hero', unit: 'vargokk', type: 'HERO · KOSHKUL', faction: 'SKARRIAN GANGS', text: 'Melee. His attacks hit twice for 1. Each time he deals damage, apply {bleed} 1. Brings Hook and Rip Out.' },
+    hook: { name: 'Hook', cost: 2, kind: 'skill', art: 'vargokk', type: 'SKILL · VARGOKK', faction: 'SKARRIAN GANGS', foot: 'FROM VARGOKK', text: 'Throw the chain in a straight line up to 3 hexes. The first enemy it reaches takes 1 damage and is {pull}ed 1. Then Vargokk {dash}es next to it and deals 1 damage.', hint: 'HOOK · TAP AN ENEMY IN A STRAIGHT LINE' },
+    ripout: { name: 'Rip Out', cost: 2, kind: 'skill', art: 'vargokk', type: 'SKILL · VARGOKK', faction: 'SKARRIAN GANGS', foot: 'FROM VARGOKK', text: 'An enemy next to Vargokk takes damage equal to its {bleed}. Remove its Bleed.', hint: 'RIP OUT · TAP A BLEEDING ENEMY NEXT TO HIM' },
+    gutreel: { name: 'Gut and Reel', cost: 5, kind: 'skill', art: 'vargokk', type: 'SKILL · LEADER', faction: 'SKARRIAN GANGS', foot: 'FROM VARGOKK', hexTarget: true, text: 'Once each time he is deployed. Leap to a hex next to Vargokk, swapping places with any unit on it. Deal 1 damage to every enemy next to him. Then choose an enemy in a straight line within 3 hexes: deal 1 damage and {pull} it next to him. Units in its way are moved back 1 behind it. Then deal 1 damage to it.', hint: 'GUT AND REEL · TAP A HEX NEXT TO VARGOKK' },
+    zogokk: { name: 'Zogokk Koshkul', cost: 3, kind: 'hero', unit: 'zogokk', type: 'HERO · KOSHKUL', faction: 'SKARRIAN GANGS', text: 'Melee. {claws}. When he attacks an enemy that is already {bleed}ing, it becomes {pinned}. Brings Shackle and Pounce.' },
+    shackle: { name: 'Shackle', cost: 1, kind: 'skill', art: 'zogokk', type: 'SKILL · ZOGOKK', faction: 'SKARRIAN GANGS', foot: 'FROM ZOGOKK', text: 'An enemy next to Zogokk becomes {pinned}.', hint: 'SHACKLE · TAP AN ENEMY NEXT TO HIM' },
+    pounce: { name: 'Pounce', cost: 3, kind: 'skill', art: 'zogokk', type: 'SKILL · ZOGOKK', faction: 'SKARRIAN GANGS', foot: 'FROM ZOGOKK', text: 'Zogokk {dash}es up to 2 hexes to a hex next to a {bleed}ing enemy and attacks it. This does not use his attack.', hint: 'POUNCE · TAP A BLEEDING ENEMY' },
+    rundown: { name: 'Run Them Down', cost: 4, kind: 'skill', art: 'zogokk', type: 'SKILL · LEADER', faction: 'SKARRIAN GANGS', foot: 'FROM ZOGOKK', text: 'This turn, each of your units can {dash} 2 to a hex next to a {bleed}ing enemy.', hint: 'RUN THEM DOWN · TAP ZOGOKK' },
+    silas: { name: 'Silas Reiss', cost: 2, kind: 'hero', unit: 'silas', type: 'HERO · KOSHKUL', faction: 'SKARRIAN GANGS', text: 'Ranged. <b>Acceptable Losses:</b> the first time each turn he would take damage, one of your units next to him takes it instead. Enemies within 2 hexes of him cannot be healed. Brings Dose and Sample.' },
+    dose: { name: 'Dose', cost: 1, kind: 'skill', art: 'silas', type: 'SKILL · SILAS', faction: 'SKARRIAN GANGS', foot: 'FROM SILAS', text: 'One of your units next to Silas gets +1 damage and +1 {speed} this turn, then takes 1 damage.', hint: 'DOSE · TAP ONE OF YOUR UNITS NEXT TO HIM' },
+    sample: { name: 'Sample', cost: 0, kind: 'skill', art: 'silas', type: 'SKILL · SILAS', faction: 'SKARRIAN GANGS', foot: 'FROM SILAS', text: 'A unit within 2 hexes of Silas takes 1 damage. Then one of these happens at random: draw 1 card, gain 1 energy, or that unit gains {poison} 1.', hint: 'SAMPLE · TAP A UNIT WITHIN 2' },
+    breakthrough: { name: 'Breakthrough', cost: 3, kind: 'skill', art: 'silas', type: 'SKILL · LEADER', faction: 'SKARRIAN GANGS', foot: 'FROM SILAS', text: 'Choose one: draw 2 cards, gain 2 energy, or every enemy within 2 hexes of Silas gains {poison} 2.', hint: 'BREAKTHROUGH · TAP SILAS' },
+    openwounds: { name: 'Open Wounds', cost: 2, kind: 'skill', art: 'skprowler', type: 'SKILL · BASE', faction: 'SKARRIAN GANGS', foot: 'FROM YOUR POST', text: 'Every {bleed}ing enemy gains Bleed 1.', hint: 'OPEN WOUNDS · TAP YOUR POST' },
+    sedative: { name: 'Sedative Dart', cost: 1, kind: 'skill', art: 'silas', type: 'SKILL · TRICK', faction: 'SKARRIAN GANGS', foot: 'FROM ONE OF YOUR UNITS', text: 'An enemy within 3 hexes of one of your units gains {poison} 1 and becomes {pinned}.', hint: 'SEDATIVE DART · TAP AN ENEMY WITHIN 3 OF YOUR UNITS' },
+    firebomb: { name: 'Firebomb', cost: 2, kind: 'skill', art: 'punk', type: 'SKILL · TRICK', faction: 'SKARRIAN GANGS', foot: 'FROM ONE OF YOUR UNITS', hexTarget: true, text: 'Throw at a hex within 3 hexes of one of your units. Every unit on that hex or next to it gets {burn}.', hint: 'FIREBOMB · TAP A HEX WITHIN 3 OF YOUR UNITS' },
     // ---------- Wanderers ----------
     chae: { name: 'Chae', cost: 7, kind: 'hero', unit: 'chae', type: 'HERO · WANDERER', faction: 'WANDERER · GANGS', text: 'Ranged. <b>Akimbo:</b> has 2 attacks each turn. She can move between them. Brings Grapple Swing and Ricochet.' },
     raptor: { name: 'Raptor', cost: 1, kind: 'unit', unit: 'raptor', type: 'UNIT · WANDERER', faction: 'WANDERER', text: 'Melee. Fast.' },
@@ -1541,8 +1725,8 @@
     laylow: { name: 'Lay Low', cost: 3, kind: 'skill', art: 'post', type: 'SKILL · TRICK', faction: 'WANDERER', foot: 'ON ONE OF YOUR UNITS', text: 'Return one of your units to your hand with 2 health restored. It loses its gear and statuses, and you cannot play it again this turn. A leader goes back into your post for half its return wait, rounded up.', hint: 'LAY LOW · TAP ONE OF YOUR UNITS' },
   };
   var SKILLS = { operator: ['suppress'], breacher: ['brace'], medic: ['dressing'], demo: ['frag'], veteran: ['oldtricks'], sentinel: ['aimed', 'rally'], predator: ['doubletap', 'gas'], silence: ['mirage', 'blind'],
-    ivan: ['burnout', 'cutthrough'], celine: ['boosters', 'spinkick'], hayato: ['pull', 'repulse'], spike: ['molotov', 'bomb'], moxie: ['luckyfind', 'tuneup'], bruiser: ['shove'], slinger: ['potshot'], rider: ['nitro'], skbrawler: ['rend'], skwrecker: ['throw'], chae: ['swing', 'ricochet'] };
-  var LEADER_SKILL = { sentinel: 'charge', ivan: 'rideordie', chae: ['bulletstorm', 'reload'], predator: 'markt', silence: 'delusion', celine: 'nobrakes', hayato: 'singularity', spike: 'burndown', moxie: 'pitstop' };
+    ivan: ['burnout', 'cutthrough'], celine: ['boosters', 'spinkick'], hayato: ['pull', 'repulse'], spike: ['molotov', 'bomb'], moxie: ['luckyfind', 'tuneup'], bruiser: ['shove'], slinger: ['potshot'], rider: ['nitro'], skbrawler: ['rend'], skwrecker: ['throw'], skmauler: ['maul'], vargokk: ['hook', 'ripout'], zogokk: ['shackle', 'pounce'], silas: ['dose', 'sample'], chae: ['swing', 'ricochet'] };
+  var LEADER_SKILL = { sentinel: 'charge', ivan: 'rideordie', chae: ['bulletstorm', 'reload'], predator: 'markt', silence: 'delusion', celine: 'nobrakes', hayato: 'singularity', spike: 'burndown', moxie: 'pitstop', vargokk: 'gutreel', zogokk: 'rundown', silas: 'breakthrough' };
   // What a hero gets only as your leader: its in-post bonus (while it is inside your post). Any hero can lead.
   var POST_BONUS = {
     sentinel: ['Covering Fire', 'your units within 3 hexes of your post deal 1 more damage.'],
@@ -1553,14 +1737,17 @@
     celine: ['Blood for Blood', 'an enemy unit whose attack kills one of your units becomes {marked} 2.'],
     hayato: ['Lift', 'your units get +1 {speed} on the turn they are deployed.'],
     spike: ['Hot Hands', 'the first attack by one of your units each turn applies {burn}.'],
-    moxie: ['Scrap Pile', 'the first skill card you play each turn costs 1 less.']
+    moxie: ['Scrap Pile', 'the first skill card you play each turn costs 1 less.'],
+    vargokk: ['Reeled In', 'at the start of your turn, he attacks the nearest enemy within 4 hexes of your post with his chain: it takes 1 damage, is {pull}ed 1 towards the post and becomes {pinned}.'],
+    zogokk: ['Hold Them Down', 'the first time each turn one of your units attacks a {bleed}ing enemy, it becomes {pinned}.'],
+    silas: ['Observation', 'at the start of your turn, Sample a random enemy within 4 hexes of your post: it takes 1 damage, then at random you draw 1 card, gain 1 energy, or it gains {poison} 1.']
   };
   // The leader text a hero card shows when it is your leader (and in the library).
   function leaderText(k) {
     var T = TYPES[k], pb = POST_BONUS[k], ls = leaderSkills(k).map(function (x) { return CARD[x].name; });
     return '<b>As leader:</b> ready on turn ' + (T.lead || LEADER_TURN) + '. ' + (pb ? '<b>' + pb[0] + ':</b> while ' + (/^(predator|silence|celine|moxie|chae)$/.test(k) ? 'she' : 'he') + ' is in your post, ' + pb[1] + ' ' : 'No in-post bonus. ') + (ls.length ? 'Also brings ' + ls.join(' and ') + '.' : '');
   }
-  function postBonus(team, k) { var sd = S[team]; return !!sd && !sd.leader.unit && sd.leader.key === k; }
+  function postBonus(team, k) { var sd = S[team]; return !!sd && !sd.noLeader && !sd.leader.unit && sd.leader.key === k; }
   function leaderSkills(type) { var l = LEADER_SKILL[type]; return !l ? [] : Array.isArray(l) ? l : [l]; }
   var HAND_MAX = 10;
   var DECK = ['recruit', 'recruit', 'recruit', 'hiredgun', 'hiredgun', 'silence', 'operator', 'operator', 'operator', 'breacher', 'breacher', 'medic', 'medic', 'predator', 'demo', 'demo', 'sharpshooter', 'sharpshooter', 'veteran', 'resupply', 'resupply', 'patch', 'patch', 'contract', 'contract', 'covering', 'covering', 'barrage', 'reinforce', 'march'];
@@ -1569,10 +1756,12 @@
   // Wanderer leader deck: Chae is the only hero. She is Wanderer and Gangs, so Gang cards come in, and Mercenary units through their trait.
   var DECK_WAND = ['raptor', 'raptor', 'raptor', 'drone', 'drone', 'drifter', 'drifter', 'hollow', 'hollow', 'armour', 'armour', 'jumppack', 'travellight', 'travellight', 'smoke', 'smoke', 'onmyown', 'laylow', 'secondwind',
     'punk', 'punk', 'rider', 'rider', 'skbrawler', 'tripwire', 'tripwire', 'shakedown', 'breacher', 'medic', 'sharpshooter'];
+  var DECK_KOSH = ['zogokk', 'silas', 'punk', 'punk', 'punk', 'lookout', 'lookout', 'bruiser', 'bruiser', 'skprowler', 'skprowler', 'skprowler', 'skbrawler', 'skbrawler', 'skmauler', 'skmauler', 'skwrecker',
+    'slinger', 'slinger', 'tripwire', 'tripwire', 'firebomb', 'firebomb', 'sedative', 'sedative', 'openwounds', 'openwounds', 'shakedown', 'ambush', 'payday'];
   // Each side picks a faction deck; the leader comes with it. The choice is kept on this device.
-  var FACTIONS = { merc: { name: 'MERCENARY', leader: 'sentinel', deck: DECK }, gang: { name: 'SKARRIAN GANGS', leader: 'ivan', deck: DECK_GANG }, wand: { name: 'WANDERER', leader: 'chae', deck: DECK_WAND } };
+  var FACTIONS = { merc: { name: 'MERCENARY', leader: 'sentinel', deck: DECK }, gang: { name: 'SKARRIAN GANGS', leader: 'ivan', deck: DECK_GANG }, wand: { name: 'WANDERER', leader: 'chae', deck: DECK_WAND }, kosh: { name: 'KOSHKUL SYNDICATE', leader: 'vargokk', deck: DECK_KOSH } };
   // ---------- decks: the three starters plus your own, saved on this device ----------
-  var STARTER_NAME = { merc: 'SENTINEL MERCS', gang: 'IVAN GANG', wand: 'CHAE SOLO' };
+  var STARTER_NAME = { merc: 'SENTINEL MERCS', gang: 'IVAN GANG', wand: 'CHAE SOLO', kosh: 'KOSHKUL SYNDICATE' };
   var STARTERS = Object.keys(FACTIONS).map(function (k) { return { id: k, name: STARTER_NAME[k] || FACTIONS[k].name, leader: FACTIONS[k].leader, cards: FACTIONS[k].deck.slice(), starter: true }; });
   var MY_DECKS = [];
   try { MY_DECKS = JSON.parse(window.localStorage.getItem('mercDemoMyDecks') || '[]').filter(function (d) { return d && d.id && CARD[d.leader] && Array.isArray(d.cards); }); } catch (e) { MY_DECKS = []; }
@@ -1624,13 +1813,13 @@
 
   // ---------- the two sides: identical rules, one played by you and one by the AI ----------
   var S = {}, P = null, F = null;
-  function newSide(team, postHex) { var dk = deckById(PICK[team]) || STARTERS[0]; return { team: team, fac: dk.id, deckDef: dk, postHex: postHex, post: null, hand: [], deck: [], energy: 0, max: 0, bonus: 0, malus: 0, drawn: false, leader: { key: dk.leader, avail: TYPES[dk.leader].lead || LEADER_TURN, unit: null, deaths: 0 } }; }
+  function newSide(team, postHex) { var dk = TUT ? tutSide(team) : deckById(PICK[team]) || STARTERS[0]; return { noLeader: !!(TUT && TUT[team === 'you' ? 'you' : 'foe'].noLeader), team: team, fac: dk.id, deckDef: dk, postHex: postHex, post: null, hand: [], deck: [], energy: 0, max: 0, bonus: 0, malus: 0, drawn: false, leader: { key: dk.leader, avail: TYPES[dk.leader].lead || LEADER_TURN, unit: null, deaths: 0 } }; }
   var LC = { id: 'L', key: 'sentinel', leader: true };
   var undo = null;
   function doUndo() {
     if (!undo || phase !== 'you' || busy) return; var u = undo.u, h = undo.from, ur = undo.run; undo = null;
     if (u.dead || u.attacked || h.unit) return ui();
-    log('UNDO move ' + tag(u) + ' back to ' + hexTag(h)); u.hex.unit = null; u.hex = h; h.unit = u; u.holder.position.set(h.x, 0, h.z); faceDefault(u); u.moved = false; u.mvUsed = 0; u.run = ur || 0;
+    log('UNDO move ' + tag(u) + ' back to ' + hexTag(h)); u.hex.unit = null; u.hex = h; h.unit = u; u.holder.position.set(h.x, 0, h.z); faceDefault(u); u.bleedMoved = !!u.bleedPrev; u.moved = false; u.mvUsed = 0; u.run = ur || 0;
     select({ unit: u }); ui();
   }
   var cid = 0, turn = 0, phase = 'load', sel = null, busy = 0, promptToken = 0, els = {};
@@ -1645,7 +1834,7 @@
     if (sd && d.kind === 'skill' && !sd.scrapUsed && postBonus(sd.team, 'moxie')) cost = Math.max(0, cost - 1);
     return cost;
   }
-  function leaderState(sd) { return sd.leader.unit ? 'out' : turn >= sd.leader.avail ? 'ready' : 'wait'; }
+  function leaderState(sd) { return sd.noLeader ? 'none' : sd.leader.unit ? 'out' : turn >= sd.leader.avail ? 'ready' : 'wait'; }
   function costHex(n) { return '<div class="cost"><svg viewBox="0 0 36 40" aria-hidden="true"><polygon points="' + HEXP + '" fill="#0F1317" stroke="#8FBFD0" stroke-width="2.5"></polygon></svg><b>' + n + '</b></div>'; }
   function artOf(d) { var p = PORTRAIT[d.unit || d.art]; return p ? ' style="background-image:url(' + p + ')"' : ''; }
   function facesHtml(c) {
@@ -1675,7 +1864,7 @@
     try { return el.animate(frames, opts).finished.then(live, live); } catch (e) { return Promise.resolve(); }
   }
   function centre(el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
-  function shown() { return (P && leaderState(P) !== 'out' ? [LC] : []).concat(P ? P.hand : []); }
+  function shown() { return (P && leaderState(P) !== 'out' && leaderState(P) !== 'none' ? [LC] : []).concat(P ? P.hand : []); }
   function syncHand() {
     var list = shown(), keep = {}; list.forEach(function (c) { keep[c.id] = 1; });
     Object.keys(els).forEach(function (id) { if (!keep[id] && !els[id].classList.contains('cut')) { els[id].remove(); delete els[id]; } });
@@ -1768,7 +1957,7 @@
   var inspecting = null;
   function statusKeys(u) {
     var src = u.T.decoy ? silOf(u.team) : u, k = [];
-    if (u.pinned) k.push('pinned'); if (u.poison > 0) k.push('poison'); if (u.burn) k.push('burn'); if (u.blind) k.push('blinded'); if (u.deluded) k.push('deluded'); if (u.marked) k.push('marked'); if (u.smoked) k.push('smoked'); if (u.brace) k.push('braced');
+    if (u.pinned) k.push('pinned'); if (u.bleed > 0) k.push('bleed'); if (u.poison > 0) k.push('poison'); if (u.burn) k.push('burn'); if (u.blind) k.push('blinded'); if (u.deluded) k.push('deluded'); if (u.marked) k.push('marked'); if (u.smoked) k.push('smoked'); if (u.brace) k.push('braced');
     return k;
   }
   function inspectHtml(u) {
@@ -1839,7 +2028,7 @@
   function segs(id, hp, max) { var s = ''; for (var i = 0; i < max; i++) s += '<i' + (i < hp ? ' class="on"' : '') + '></i>'; $(id).innerHTML = s; }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function lock() { busy++; ui(); }
-  function unlock() { busy = Math.max(0, busy - 1); ui(); if (!busy && phase === 'you') { if (sel && sel.unit && (sel.unit.dead || (sel.unit.attacked && !stepsFor(sel.unit)))) sel = null; refresh(); } }
+  function unlock() { busy = Math.max(0, busy - 1); ui(); if (!busy && phase === 'you') { if (sel && sel.unit && (sel.unit.dead || (sel.unit.attacked && !stepsFor(sel.unit)))) sel = null; refresh(); tutCheck(); } }
   function ui() {
     var t = $('turn'); t.textContent = phase === 'load' ? 'LOADING' : 'TURN ' + pad(Math.max(turn, 1)); t.className = phase === 'foe' ? 'foe' : '';
     if (!P) return;
@@ -1862,7 +2051,7 @@
     if (u.type === 'post') return (u.team === 'you' ? 'YOUR POST' : 'ENEMY POST') + ' · HP ' + u.hp + '/' + u.max + (leaderHome(u.team) ? ' · ' + TYPES[S[u.team].leader.key].name.toUpperCase() + ' INSIDE' : '');
     if (u.T.decoy && u.team === 'you') return 'MIRAGE';
     var sl = u.T.decoy ? silOf(u.team) : null, hp = u.T.decoy ? (sl ? sl.hp : 2) : u.hp, atk = u.T.decoy ? TYPES.silence.atk + overwatch(u, u.hex) : attackPower(u);
-    var st = [u.pinned && 'PINNED', u.poison > 0 && 'POISONED', u.burn && 'BURNING', u.blind && 'BLINDED', u.brace && 'BRACED', u.aimed && 'AIMED', u.contract && 'CONTRACT', u.enragedOn && 'ENRAGED', u.smoked && 'SMOKED', momentumOf(u) > 0 && 'MOMENTUM +' + momentumOf(u)].concat((u.gear || []).map(function (g) { return CARD[g].name.toUpperCase(); })).filter(Boolean);
+    var st = [u.pinned && 'PINNED', u.bleed > 0 && ('BLEED ' + u.bleed + (bleedLit(u) ? ' · WILL HIT' : '')), u.poison > 0 && ('POISON ' + u.poison), u.burn && 'BURNING', u.blind && 'BLINDED', u.brace && 'BRACED', u.aimed && 'AIMED', u.contract && 'CONTRACT', u.enragedOn && 'ENRAGED', u.smoked && 'SMOKED', momentumOf(u) > 0 && 'MOMENTUM +' + momentumOf(u)].concat((u.gear || []).map(function (g) { return CARD[g].name.toUpperCase(); })).filter(Boolean);
     return u.T.name.toUpperCase() + ' · HP ' + hp + '/' + u.max + ' · ATK ' + atk + ' · SPEED ' + mv(u) + ' · RANGE ' + effRange(u) + (st.length ? ' · ' + st.join(' · ') : '');
   }
   function defaultPrompt() {
@@ -1944,6 +2133,19 @@
       case 'potshot': return o ? foesOf(team, true).filter(function (u) { return canHit(o.hex, u, 3, o); }) : [];
       case 'rend': return o && !o.attacked && !o.rend ? [o] : [];
       case 'throw': return o ? foesOf(team).filter(function (u) { return canHit(o.hex, u, 1, o) && throwSpot(o, u); }) : [];
+      case 'maul': return o && !o.attacked && !o.maul ? [o] : [];
+      case 'hook': return o ? hookTargets(o) : [];
+      case 'ripout': return o ? foesOf(team).filter(function (u) { return u.bleed > 0 && hdist(u.hex, o.hex) === 1 && sees(team, u); }) : [];
+      case 'gutreel': return o && !o.gutUsed && !o.pinned ? neighbours(o.hex).filter(function (h) { return h.kind === 'tile' && !h.block; }) : [];
+      case 'shackle': return o ? foesOf(team).filter(function (u) { return hdist(u.hex, o.hex) === 1 && !u.pinned && sees(team, u); }) : [];
+      case 'pounce': return o ? foesOf(team).filter(function (u) { return u.bleed > 0 && sees(team, u) && !!dashNext(o, u, 2); }) : [];
+      case 'rundown': return o && !sd.rundown ? [o] : [];
+      case 'dose': return o ? alive(team).filter(function (u) { return real(u) && hdist(u.hex, o.hex) === 1; }) : [];
+      case 'sample': return o ? units.filter(function (u) { return !u.dead && u !== o && u.type !== 'post' && u.hex && hdist(u.hex, o.hex) <= 2 && (u.team === team || sees(team, u)); }) : [];
+      case 'breakthrough': return o ? [o] : [];
+      case 'openwounds': return sd.post && foesOf(team).some(function (e) { return e.bleed > 0; }) ? [sd.post] : [];
+      case 'sedative': return foesOf(team).filter(function (u) { return sees(team, u) && alive(team).some(function (a) { return real(a) && hdist(a.hex, u.hex) <= 3; }); });
+      case 'firebomb': return fireHexes(team);
       case 'swing': return o && !o.pinned ? Array.from(swingSpots(o).keys()) : [];
       case 'ricochet': return o ? foesOf(team).filter(function (u) { return canHit(o.hex, u, effRange(o), o); }) : [];
       case 'bulletstorm': return o && foesOf(team).some(function (u) { return hdist(u.hex, o.hex) <= effRange(o) && sees(team, u); }) ? [o] : [];
@@ -2023,7 +2225,7 @@
   }
   // Lay Low: the unit leaves the board without dying; a leader goes back into the post.
   async function liftOff(u) {
-    var sd = S[u.team]; u.dead = true; u.gone = true; log('LAY LOW ' + tag(u));
+    var sd = S[u.team]; u.dead = true; u.gone = true; u.bleed = 0; log('LAY LOW ' + tag(u));
     cutCards(u);
     if (u.type === 'silence') miragesOf(u.team).forEach(function (m) { m.dead = true; die(m); });
     var k = proxies.indexOf(u.proxy); if (k >= 0) proxies.splice(k, 1); scene.remove(u.proxy);
@@ -2042,6 +2244,13 @@
     if (sd.hand.length < HAND_MAX) { sd.hand.push(c); if (sd === P) { syncHand(); flyIn(c, screenOf(u.hex.x, 1, u.hex.z), false, 0); } else ui(); }
     else { sd.deck.splice(Math.floor(Math.random() * (sd.deck.length + 1)), 0, c); ui(); }
   }
+  var chainLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0xCDD5D5 })); chainLine.visible = false; chainLine.frustumCulled = false; scene.add(chainLine);
+  async function chainFx(o, t, fromPos) {
+    var a = fromPos || new THREE.Vector3(o.holder.position.x, 1.1, o.holder.position.z), b = new THREE.Vector3(t.holder.position.x, 0.9, t.holder.position.z), p = chainLine.geometry.attributes.position;
+    chainLine.visible = true;
+    await tween(0.22, function (k) { p.setXYZ(0, a.x, a.y, a.z); p.setXYZ(1, a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k); p.needsUpdate = true; });
+    later(280, function () { chainLine.visible = false; });
+  }
   var rope = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: BONE })); rope.visible = false; rope.frustumCulled = false; scene.add(rope);
   function lineTo(a, b) { var k = hdist(a, b), dr = (b.r - a.r) / k, dd = (b.dx - a.dx) / k, p = []; for (var i = 1; i <= k; i++) p.push(hexAt(a.r + dr * i, a.dx + dd * i)); return p; }
   // Throw: straight away from the Wrecker, over anything, to the farthest free hex up to 3 away.
@@ -2059,8 +2268,9 @@
     cutthrough: 'NO CLEAR LINE FOR IVAN', rideordie: 'ALREADY RIDING', markt: 'NO ENEMY WITHIN 3 OF PREDATOR', delusion: 'NO ENEMY WITHIN 2 OF SILENCE', nobrakes: 'ALREADY PLAYED THIS TURN', singularity: 'NO ENEMY WITHIN 3 OF HAYATO', burndown: 'NO ENEMY IS BURNING', pitstop: 'MOXIE IS NOT ON THE BOARD', boosters: 'NO CLEAR LINE FOR CELINE', spinkick: 'NO ENEMY NEXT TO CELINE', pull: 'NO ENEMY WITHIN 3 OF HAYATO', repulse: 'NO ENEMY NEXT TO HAYATO',
     molotov: 'NO ENEMY WITHIN 3 OF SPIKE', bomb: 'NO EMPTY HEX NEAR SPIKE', luckyfind: 'YOUR DECK IS EMPTY', tuneup: 'NO ALLY WITHIN 2 OF MOXIE', shove: 'NO ENEMY NEXT TO ITS BRUISER', potshot: 'NO ENEMY WITHIN 3 OF ITS SLINGER', rend: 'ITS BRAWLER HAS ALREADY ATTACKED',
     throw: 'NO ENEMY NEXT TO ITS WRECKER', swing: 'NOTHING FOR CHAE TO HOOK', ricochet: 'NO ENEMY UNIT IN CHAE’S RANGE', bulletstorm: 'NO ENEMY UNIT IN CHAE’S RANGE',
-    hollow: 'ALL YOUR UNITS HAVE HOLLOW POINTS', armour: 'ALL YOUR UNITS HAVE LIGHT ARMOUR', jumppack: 'ALL YOUR UNITS HAVE A JUMP PACK', travellight: 'YOUR DECK IS EMPTY', smoke: 'NO UNIT TO SMOKE', onmyown: 'NO UNIT OF YOURS IS ALONE', laylow: 'NO UNIT TO LAY LOW', secondwind: 'YOUR LEADER IS NOT WAITING' };
-  function friendlyCard(key) { return ['resupply', 'barrage', 'reinforce', 'march', 'patch', 'brace', 'dressing', 'aimed', 'rally', 'charge', 'doubletap', 'mirage', 'shakedown', 'rumble', 'payday', 'bloodties', 'tripwire', 'detonate', 'stitchup', 'burnout', 'nitro', 'cutthrough', 'rideordie', 'boosters', 'spinkick', 'repulse', 'bomb', 'luckyfind', 'tuneup', 'rend', 'swing', 'bulletstorm', 'reload', 'hollow', 'armour', 'jumppack', 'travellight', 'smoke', 'onmyown', 'laylow', 'secondwind', 'delusion', 'nobrakes', 'singularity', 'burndown', 'pitstop'].indexOf(key) >= 0; }
+    hollow: 'ALL YOUR UNITS HAVE HOLLOW POINTS', armour: 'ALL YOUR UNITS HAVE LIGHT ARMOUR', jumppack: 'ALL YOUR UNITS HAVE A JUMP PACK', travellight: 'YOUR DECK IS EMPTY', smoke: 'NO UNIT TO SMOKE', onmyown: 'NO UNIT OF YOURS IS ALONE', laylow: 'NO UNIT TO LAY LOW', secondwind: 'YOUR LEADER IS NOT WAITING',
+    maul: 'ITS MAULER HAS ALREADY ATTACKED', hook: 'NO ENEMY IN A STRAIGHT LINE WITHIN 3', ripout: 'NO BLEEDING ENEMY NEXT TO VARGOKK', gutreel: 'ONCE EACH TIME HE IS DEPLOYED', shackle: 'NO ENEMY NEXT TO ZOGOKK', pounce: 'NO BLEEDING ENEMY IN REACH', rundown: 'ALREADY PLAYED THIS TURN', dose: 'NO ALLY NEXT TO SILAS', sample: 'NO UNIT WITHIN 2 OF SILAS', breakthrough: 'SILAS IS NOT ON THE BOARD', openwounds: 'NO ENEMY IS BLEEDING', sedative: 'NO ENEMY WITHIN 3 OF YOUR UNITS', firebomb: 'NO HEX WITHIN 3 OF YOUR UNITS' };
+  function friendlyCard(key) { return ['resupply', 'barrage', 'reinforce', 'march', 'patch', 'brace', 'dressing', 'aimed', 'rally', 'charge', 'doubletap', 'mirage', 'shakedown', 'rumble', 'payday', 'bloodties', 'tripwire', 'detonate', 'stitchup', 'burnout', 'nitro', 'cutthrough', 'rideordie', 'boosters', 'spinkick', 'repulse', 'bomb', 'luckyfind', 'tuneup', 'rend', 'swing', 'bulletstorm', 'reload', 'hollow', 'armour', 'jumppack', 'travellight', 'smoke', 'onmyown', 'laylow', 'secondwind', 'delusion', 'nobrakes', 'singularity', 'burndown', 'pitstop', 'maul', 'gutreel', 'rundown', 'dose', 'breakthrough', 'openwounds', 'firebomb'].indexOf(key) >= 0; }
   function unitTargets(u) { return u.attacked || !u.T.atk || (u.T.steady && (u.moved || u.fresh)) ? [] : (u.deluded ? deludedTargets(u, u.hex) : foesOf(u.team, true)).filter(function (t) { return canHit(u.hex, t, effRange(u), u); }); }
   // Deluded: it can only attack the nearest unit (friend or foe) that it can see. Posts are not units.
   function deludedTargets(u, h) {
@@ -2098,7 +2308,10 @@
         }
       } else if (sel.unit) {
         var u = sel.unit; u.ring.userData.sel.visible = true;
-        if (canMove(u)) { sel.reach = reach(u, stepsFor(u)); sel.reach.forEach(function (par, h) { setHL(h, 'move'); }); } else sel.reach = null;
+        var hot = u.bleed && !bleedLit(u);
+        if (canMove(u)) { sel.reach = reach(u, stepsFor(u)); sel.reach.forEach(function (par, h) { setHL(h, 'move'); if (hot) { h.fill.material.color.setHex(ST_COL.bleed); h.mark.material.color.setHex(ST_COL.bleed); } }); } else sel.reach = null;
+        sel.rd = P.rundown && u.rdAvail && !u.pinned ? rdSpots(u) : null;
+        if (sel.rd) sel.rd.forEach(function (par, h) { if (!h.hl) { setHL(h, 'move'); if (hot) { h.fill.material.color.setHex(ST_COL.bleed); h.mark.material.color.setHex(ST_COL.bleed); } } });
         var tg = unitTargets(u); tg.forEach(function (t) { setHL(t.hex, 'target'); });
       }
     }
@@ -2110,6 +2323,7 @@
   // Taps are recorded too (TAP lines), so a game review shows cards looked at or refused, not only cards played.
   function tapCard(c) {
     if (phase !== 'you' || busy) return;
+    if (!tutLets(c.leader ? 'leader' : 'card:' + c.key) && !(sel && sel.card === c)) { tutNudge(); return; }
     var r = tapCard2(c); log('TAP ' + c.key + (sel && sel.card === c ? ' (selected)' : ' -> ' + (lastFlash || 'deselected'))); lastFlash = ''; return r;
   }
   var lastFlash = '';
@@ -2287,7 +2501,7 @@
       var o = ownerOf(c), h = t; lock(); await pay(sd, c, from(o, sd)); faceTo(o, { hex: h });
       await lobTo(o, h, ST_COL.poison); log('gas at ' + hexTag(h)); var hit = unitsAt(h, 1).filter(function (u) { return u.team !== sd.team; });
       ringFx(h, ST_COL.poison, 0.5, 3.0, 0.7);
-      hit.forEach(function (u) { damage(u, reduce(u, 1, true), o); if (u.type !== 'post' && !u.dead) { u.poison = 2; updateStatus(u); later(250, function () { pop('POISON', u.hex, hTop(u) + 0.45, 'word poison'); }); } });
+      hit.forEach(function (u) { damage(u, reduce(u, 1, true), o); if (u.type !== 'post' && !u.dead) { u.poison = (u.poison || 0) + 2; updateStatus(u); later(250, function () { pop('POISON 2', u.hex, hTop(u) + 0.45, 'word poison'); }); } });
       await wait(650); for (var j = 0; j < hit.length; j++) if (hit[j].dead) await die(hit[j]);
       unlock();
     },
@@ -2300,6 +2514,101 @@
       t.blind = true; updateStatus(t); pop('BLINDED', t.hex, hTop(t), 'word blinded'); log('blinds ' + tag(t)); await wait(450); unlock();
     }
     ,
+    // ---------- Koshkul Syndicate ----------
+    maul: async function (sd, c, t) { lock(); await pay(sd, c, from(t, sd)); t.maul = true; ringFx(t.hex, ST_COL.bleed, 0.3, 0.9, 0.5); wordAt(t, 'MAUL'); await wait(400); unlock(); },
+    hook: async function (sd, c, t) {
+      var o = ownerOf(c); lock(); await pay(sd, c, from(o, sd)); faceTo(o, t); anim(o, 'attack', true);
+      await chainFx(o, t); log('hook ' + tag(t));
+      var d1 = reduce(t, 1, true); damage(t, d1, o); hitBleed(o, t, d1); await wait(200);
+      if (!t.dead) await pushUnit(t, o.hex, 1, true);
+      if (!t.dead && !o.dead && hdist(o.hex, t.hex) > 1) { var dd = dashNext(o, t, 3); if (dd && dd.path.length) { log('hook dash ' + tag(o)); await moveUnit(o, dd.h, dd.path, 'run', 0.12); } }
+      if (!t.dead && !o.dead && hdist(o.hex, t.hex) === 1) { faceTo(o, t); anim(o, 'attack', true); await wait(200); slashFx(o, t); var d2 = reduce(t, 1, true); damage(t, d2, o); hitBleed(o, t, d2); }
+      await wait(420); if (!o.dead) { anim(o, 'idle'); faceDefault(o); }
+      if (t.dead) { await die(t); if (t.gone) onKill(o, t); }
+      unlock();
+    },
+    ripout: async function (sd, c, t) {
+      var o = ownerOf(c); lock(); await pay(sd, c, from(o, sd)); faceTo(o, t); anim(o, 'attack', true); await wait(220);
+      var n = t.bleed || 0; slashFx(o, t); wordAt(t, 'RIP OUT'); log('rip out ' + tag(t) + ' bleed ' + n);
+      damage(t, reduce(t, n, true), o); clearBleed(t);
+      await wait(450); if (!o.dead) anim(o, 'idle');
+      if (t.dead) { await die(t); if (t.gone) onKill(o, t); }
+      unlock();
+    },
+    gutreel: async function (sd, c, h) {
+      var o = ownerOf(c); lock(); await pay(sd, c, screenOf(h.x, 0.4, h.z)); o.gutUsed = true; log('gut and reel leap to ' + hexTag(h));
+      var a = o.hex, sw = h.unit && h.unit !== o ? h.unit : null;
+      if (sw) { log('gut and reel swaps ' + tag(sw)); h.unit = null; }
+      a.unit = null; o.hex = h; h.unit = o; if (o.bleed) o.bleedMoved = true;
+      if (sw) { sw.hex = a; a.unit = sw; if (sw.bleed) sw.bleedMoved = true; }
+      anim(o, 'run'); var ox = a.x, oz = a.z;
+      await tween(0.32, function (k) { o.holder.position.x = ox + (h.x - ox) * k; o.holder.position.z = oz + (h.z - oz) * k; o.holder.position.y = Math.sin(k * Math.PI) * 0.9; if (sw) { sw.holder.position.x = h.x + (ox - h.x) * k; sw.holder.position.z = h.z + (oz - h.z) * k; } });
+      o.holder.position.y = 0; anim(o, 'attack', true); if (!calm) shake = 0.2; if (sw && !sw.dead) faceDefault(sw);
+      var r0 = o.holder.rotation.y; tween(0.4, function (k) { o.holder.rotation.y = r0 + k * Math.PI * 2; });
+      ringFx(o.hex, BONE, 0.5, 1.6, 0.4); wordAt(o, 'GUT AND REEL');
+      var near = foesOf(sd.team).filter(function (e) { return hdist(e.hex, o.hex) === 1; });
+      near.forEach(function (e) { slashFx(o, e); var dd = reduce(e, 1, true); damage(e, dd, o); hitBleed(o, e, dd); });
+      await wait(500);
+      for (var j = 0; j < near.length; j++) if (near[j].dead) { await die(near[j]); if (near[j].gone) onKill(o, near[j]); }
+      if (o.dead || phase === 'over') { unlock(); return; }
+      var opts = reelTargets(o), t = null;
+      if (opts.length) {
+        if (sd === P && !autoYou) { var th = await askHex(opts.map(function (x) { return x.hex; }), [], 'GUT AND REEL · TAP AN ENEMY IN A STRAIGHT LINE'); t = th && th.unit; }
+        else t = opts.slice().sort(function (x, y) { return kills(y, reduce(y, 1, false) * 2) - kills(x, reduce(x, 1, false) * 2); })[0];
+        if (t && !t.dead && t.team !== sd.team) await reelIn(o, t);
+      }
+      if (!o.dead) { anim(o, 'idle'); faceDefault(o); } unlock();
+    },
+    shackle: async function (sd, c, t) {
+      var o = ownerOf(c); lock(); await pay(sd, c, from(o, sd)); faceTo(o, t); anim(o, 'attack', true); await wait(220);
+      t.pinned = true; updateStatus(t); ringFx(t.hex, 0x8b9899, 0.3, 0.8, 0.5); wordAt(t, 'SHACKLED'); log('shackle pins ' + tag(t));
+      await wait(400); if (!o.dead) anim(o, 'idle'); unlock();
+    },
+    pounce: async function (sd, c, t) {
+      var o = ownerOf(c), dd = dashNext(o, t, 2); lock(); await pay(sd, c, from(o, sd));
+      if (dd && dd.path.length) { log('pounce dash ' + tag(o)); await moveUnit(o, dd.h, dd.path, 'run', 0.12); }
+      if (!o.dead && !t.dead && hdist(o.hex, t.hex) === 1) { wordAt(o, 'POUNCE'); log('pounce ' + tag(o) + ' -> ' + tag(t)); await strike(o, t); }
+      unlock();
+    },
+    rundown: async function (sd, c, t) {
+      lock(); await pay(sd, c, from(t, sd)); sd.rundown = true; alive(sd.team).forEach(function (a) { a.rdAvail = true; });
+      ringFx(t.hex, teamCol(sd.team), 0.6, 3.0, 0.6); wordAt(t, 'RUN THEM DOWN'); log('run them down'); await wait(450); ui(); unlock();
+    },
+    dose: async function (sd, c, t) {
+      var o = ownerOf(c); lock(); await pay(sd, c, from(o, sd)); faceTo(o, t); ringFx(t.hex, ST_COL.poison, 0.4, 0.8, 0.5); wordAt(t, 'DOSE');
+      t.rally = (t.rally || 0) + 1; boost(t, 1); log('dose ' + tag(t)); await wait(350);
+      damage(t, 1, null, 'dose'); await wait(350); if (t.dead) await die(t); ui(); unlock();
+    },
+    sample: async function (sd, c, t) { var o = ownerOf(c); lock(); await pay(sd, c, from(o, sd)); log('sample ' + tag(t)); await doSample(sd, t, o); unlock(); },
+    breakthrough: async function (sd, c, t) {
+      lock(); await pay(sd, c, from(t, sd)); wordAt(t, 'BREAKTHROUGH'); ringFx(t.hex, ST_COL.poison, 0.6, 2.6, 0.6);
+      var near = foesOf(sd.team).filter(function (e) { return hdist(e.hex, t.hex) <= 2; }), pick;
+      if (sd === P && !autoYou) pick = await askChoice('BREAKTHROUGH', [['draw', 'DRAW 2 CARDS'], ['energy', 'GAIN 2 ENERGY'], ['poison', 'POISON 2 WITHIN 2']]);
+      else { var seenN = near.filter(function (e) { return sees(sd.team, e) && real(e); }).length; pick = seenN >= 2 ? 'poison' : sd.hand.length <= 3 && sd.deck.length ? 'draw' : 'energy'; }
+      log('breakthrough: ' + pick);
+      if (pick === 'draw') await draw(sd, 2);
+      else if (pick === 'energy') { sd.energy += 2; pop('+2 ENERGY', sd.postHex, 2.2, 'word'); }
+      else near.forEach(function (e) { if (e.type === 'post') return; e.poison = (e.poison || 0) + 2; updateStatus(e); if (!hiddenFromYou(e)) pop('POISON 2', e.hex, hTop(e) + 0.45, 'word poison'); log('breakthrough poisons ' + tag(e)); });
+      await wait(450); ui(); unlock();
+    },
+    openwounds: async function (sd, c) {
+      lock(); await pay(sd, c, from(null, sd)); log('open wounds');
+      foesOf(sd.team).filter(function (e) { return e.bleed > 0; }).forEach(function (e) { ringFx(e.hex, ST_COL.bleed, 0.3, 0.9, 0.5); applyBleed(e, 1); });
+      await wait(500); unlock();
+    },
+    sedative: async function (sd, c, t) {
+      var o = nearestOwn(sd.team, t.hex); lock(); await pay(sd, c, from(o, sd));
+      if (o) { faceTo(o, t); shot(o, t); } await wait(150);
+      t.poison = (t.poison || 0) + 1; t.pinned = true; updateStatus(t); ringFx(t.hex, ST_COL.poison, 0.3, 0.8, 0.5); if (!hiddenFromYou(t)) wordAt(t, 'SEDATED'); log('sedative on ' + tag(t));
+      await wait(400); unlock();
+    },
+    firebomb: async function (sd, c, h) {
+      var o = nearestOwn(sd.team, h); lock(); await pay(sd, c, from(o, sd));
+      if (o) { faceTo(o, { hex: h }); anim(o, 'attack', true); await lobTo(o, h, ST_COL.burn); }
+      log('firebomb at ' + hexTag(h)); ringFx(h, ST_COL.burn, 0.5, 2.6, 0.6);
+      unitsAt(h, 1).filter(function (x) { return x.type !== 'post'; }).forEach(setBurn);
+      await wait(500); if (o && !o.dead) anim(o, 'idle'); unlock();
+    },
     // ---------- Skarrian Gangs ----------
     shakedown: async function (sd, c) {
       lock(); await pay(sd, c, from(null, sd)); var o = S[other(sd.team)]; sd.bonus += 1; o.malus = (o.malus || 0) + 1; log('shakedown');
@@ -2429,11 +2738,11 @@
       var o = ownerOf(c); lock(); await pay(sd, c, from(o, sd)); faceTo(o, t); anim(o, 'attack', true); await wait(140);
       shot(o, t); damage(t, reduce(t, 1, true), o); await wait(450); if (!o.dead) anim(o, 'idle'); if (t.dead) { await die(t); if (t.gone) onKill(o, t); } unlock();
     },
-    rend: async function (sd, c, t) { lock(); await pay(sd, c, from(t, sd)); t.rend = true; ringFx(t.hex, SKAR, 0.3, 0.9, 0.5); wordAt(t, 'REND'); await wait(400); unlock(); },
+    rend: async function (sd, c, t) { lock(); await pay(sd, c, from(t, sd)); t.rend = true; ringFx(t.hex, SKAR, 0.3, 0.9, 0.5); wordAt(t, 'RAKE'); await wait(400); unlock(); },
     throw: async function (sd, c, t) {
       var o = ownerOf(c), land = throwSpot(o, t); lock(); await pay(sd, c, from(o, sd)); faceTo(o, t); anim(o, 'attack', true); await wait(220);
       log('throw ' + tag(t) + ' -> ' + hexTag(land));
-      var a = t.hex; a.unit = null; t.hex = land; land.unit = t; anim(t, 'hit', true);
+      var a = t.hex; a.unit = null; t.hex = land; land.unit = t; if (t.bleed) t.bleedMoved = true; anim(t, 'hit', true);
       await tween(0.45, function (k) { t.holder.position.x = a.x + (land.x - a.x) * k; t.holder.position.z = a.z + (land.z - a.z) * k; t.holder.position.y = Math.sin(k * Math.PI) * 1.6; t.holder.rotation.z = k * Math.PI * 2; });
       t.holder.position.set(land.x, 0, land.z); t.holder.rotation.z = 0; ringFx(land, BONE, 0.5, 2.4, 0.4); if (!calm) shake = 0.25;
       var tw = watcher(t, land); if (tw) await overwatchShot(tw, t);
@@ -2447,7 +2756,7 @@
     swing: async function (sd, c, dest) {
       var o = ownerOf(c), sp = (c.anchor && anchorSpots(o, c.anchor).get(dest)) || swingSpots(o).get(dest), a = sp.anchor, path = sp.path, start = o.hex, killed = false, dead = [];
       lock(); await pay(sd, c, from(o, sd)); log('swing ' + tag(o) + ' round ' + hexTag(a) + ' -> ' + hexTag(dest));
-      start.unit = null; o.hex = dest; dest.unit = o; o.didSwing = true; anim(o, 'run');
+      start.unit = null; o.hex = dest; dest.unit = o; if (o.bleed) o.bleedMoved = true; o.didSwing = true; anim(o, 'run');
       var ay = a.unit ? Math.min(1.2, hTop(a.unit) - 0.4) : 1.0, pts = rope.geometry.attributes.position;
       function ropeAt() { pts.setXYZ(0, o.holder.position.x, 0.95 + o.holder.position.y, o.holder.position.z); pts.setXYZ(1, a.x, ay, a.z); pts.needsUpdate = true; }
       rope.visible = true; ropeAt();
@@ -2551,7 +2860,9 @@
     if (inspecting) { hideZoom(); return; }
     if (asking) { if (p.hex && (asking.opts.indexOf(p.hex) >= 0 || asking.keep.indexOf(p.hex) >= 0)) { var ak = asking; asking = null; log('CHOOSE ' + hexTag(p.hex)); clearHL(); ak.res(p.hex); } return; }
     if (phase !== 'you' || busy) return;
+    if (!(sel && sel.card) && !tutLets('unit')) { tutNudge(); return; }
     var hex = p.hex, unit = p.unit || (hex && hex.unit) || null; if (unit && !hex) hex = unit.hex;
+    if (sel && hex && hex.hl === 'move' && !tutHexOk(hex)) { tutNudge(); return; }
     if (unit && (unit.dead || hiddenFromYou(unit))) unit = null;
     if (sel && sel.card) {
       var c = sel.card, d = CARD[c.key];
@@ -2587,12 +2898,13 @@
         if (u.T.hitrun) u.runLeft = 1; if (u.T.driveby) u.runLeft = left(u);
         return strike(u, unit).then(function () { if (u.T.akimbo && !u.attacked && !u.dead && phase === 'you') select({ unit: u }); });
       }
+      if (hex && hex.hl === 'move' && sel.rd && sel.rd.has(hex) && !(sel.reach && sel.reach.has(hex))) { var rp = pathTo(sel.rd, hex, u.hex); u.rdAvail = false; undo = null; log('RUN THEM DOWN ' + tag(u)); return moveUnit(u, hex, rp).then(function () { if (sel && sel.unit === u) refresh(); ui(); }); }
       if (hex && hex.hl === 'move' && sel.reach && sel.reach.has(hex)) { var path = pathTo(sel.reach, hex, u.hex); undo = u.attacked || u.moved ? null : { u: u, from: u.hex, run: u.run || 0 }; spendMove(u, path.length); return moveUnit(u, hex, path).then(function () { if (sel && sel.unit === u) refresh(); ui(); }); }
       if (unit && unit.team === 'you' && unit !== u && unit.type !== 'post' && (!unit.attacked || stepsFor(unit))) return select({ unit: unit });
       select(null); if (unit && unit !== u) flashPrompt(statLine(unit), 2600); return;
     }
     if (unit && unit.team === 'you' && unit.type !== 'post') {
-      if (unit.attacked && !stepsFor(unit)) return flashPrompt(statLine(unit) + ' · DONE THIS TURN', 2600);
+      if (unit.attacked && !stepsFor(unit) && !(P.rundown && unit.rdAvail)) return flashPrompt(statLine(unit) + ' · DONE THIS TURN', 2600);
       return select({ unit: unit });
     }
     if (unit) flashPrompt(statLine(unit), 2600);
@@ -2624,8 +2936,8 @@
   // ---------- turns: you go first each round, then the AI; both sides follow the same rules ----------
   async function beginTurn(sd) {
     phase = sd.team; if (sd.team === 'you') turn++;
-    sd.max = Math.min(turn, 8); sd.energy = Math.max(0, sd.max + sd.bonus - (sd.malus || 0)); sd.bonus = 0; sd.malus = 0;
-    units.forEach(function (u) { u.presenceUsed = false; u.owUsed = false; }); sd.march = false; sd.rod = false; sd.rodTake = false; sd.rumble = false; undo = null;
+    sd.max = Math.min(turn, 8); sd.energy = Math.max(0, sd.max + sd.bonus - (sd.malus || 0)); if (TUT && sd === F && TUT.foe.cap) sd.energy = Math.min(sd.energy, TUT.foe.cap); sd.bonus = 0; sd.malus = 0;
+    units.forEach(function (u) { u.presenceUsed = false; u.owUsed = false; u.lossUsed = false; u.rdAvail = false; }); sd.holdUsed = false; sd.rundown = false; sd.march = false; sd.rod = false; sd.rodTake = false; sd.rumble = false; undo = null;
     sd.sister = !!sd.sisterNext; sd.sisterNext = false; halfTurn++;
     sd.scrapUsed = false; sd.hotUsed = false; sd.noBrakes = false; S[other(sd.team)].misUsed = false;
     alive(sd.team).forEach(function (u) { u.moved = false; u.attacked = false; u.runLeft = 0; u.mvUsed = 0; u.bonusMove = 0; u.run = 0; u.streakUsed = false; u.nbUsed = false; u.dashLeft = 0; u.lastDash = 0; u.brace = false; u.fresh = false; u.smoked = false; u.revealed = false; u.akimboUsed = false; u.walked = false; u.didAttack = false; u.didSwing = false; u.didRico = false; u.extraAtk = 0; updateStatus(u); });
@@ -2664,22 +2976,38 @@
       var prey = foesOf(sd.team).filter(function (e) { return sees(sd.team, e) && !e.T.decoy; }).sort(function (a, b) { return a.hp - b.hp || hdist(a.hex, sd.postHex) - hdist(b.hex, sd.postHex); })[0];
       if (prey) { markUnit(prey, sd.team, 1); prey.scent = { team: sd.team, half: halfTurn }; log('scent of blood marks ' + tag(prey)); await wait(400); }
     }
+    // Reeled In (Vargokk in your post): his chain hits the nearest enemy within 4 of the post: 1 damage (Bleed 1), Pull 1 towards the post, Pinned.
+    if (postBonus(sd.team, 'vargokk') && phase !== 'over') {
+      var prey2 = foesOf(sd.team).filter(function (e) { return sees(sd.team, e) && hdist(e.hex, sd.postHex) <= 4; }).sort(function (a, b) { return hdist(a.hex, sd.postHex) - hdist(b.hex, sd.postHex) || a.hp - b.hp; })[0];
+      if (prey2) {
+        log('reeled in ' + tag(prey2)); await chainFx(sd.post, prey2, new THREE.Vector3(sd.postHex.x, 1.3, sd.postHex.z)); pop('REELED IN', prey2.hex, hTop(prey2) + 0.45, 'word');
+        var rd2 = reduce(prey2, 1, true); damage(prey2, rd2, sd.post); if (rd2 > 0 && !prey2.dead) applyBleed(prey2, 1);
+        if (!prey2.dead) await pushUnit(prey2, sd.postHex, 1, true);
+        if (!prey2.dead) { prey2.pinned = true; updateStatus(prey2); }
+        await wait(350); if (prey2.dead) await die(prey2);
+      }
+    }
+    // Observation (Silas in your post): Sample a random enemy within 4 of the post.
+    if (postBonus(sd.team, 'silas') && phase !== 'over') {
+      var cand = foesOf(sd.team).filter(function (e) { return sees(sd.team, e) && hdist(e.hex, sd.postHex) <= 4; });
+      if (cand.length) { var sv = cand[Math.floor(Math.random() * cand.length)]; log('observation samples ' + tag(sv)); pop('OBSERVATION', sd.postHex, 2.2, 'word'); await doSample(sd, sv, sd.post); }
+    }
     if (sd.drawn && sd.hand.length === before) log((sd.team === 'you' ? '' : 'AI ') + 'no draw (' + (sd.deck.length ? 'hand full' : 'deck empty') + ')');
     log((sd.team === 'you' ? 'START' : 'AI START') + ' energy ' + sd.energy + '/' + sd.max + ' leader ' + leaderState(sd) + ' hand [' + sd.hand.map(function (c) { return c.key; }).join(', ') + '] deck ' + sd.deck.length + ' posts you ' + P.post.hp + ' enemy ' + F.post.hp);
     if (sd.team === 'you') log('board ' + units.filter(function (u) { return !u.dead && u.type !== 'post'; }).map(function (u) { return tag(u) + ' hp' + u.hp; }).join(', '));
   }
   function endTurn(sd) {
     units.forEach(function (u) { if (u.marked && u.markBy === sd.team && u.markHalf < halfTurn) { u.marked = 0; u.markCard = null; updateStatus(u); } });
-    alive(sd.team).forEach(function (u) { u.pinned = !!u.pinHold; u.pinHold = false; u.blind = false; u.deluded = false; u.aimed = false; u.rend = false; u.rally = 0; u.runLeft = 0; updateStatus(u); });
+    alive(sd.team).forEach(function (u) { u.pinned = !!u.pinHold; u.pinHold = false; u.blind = false; u.deluded = false; u.aimed = false; u.rend = false; u.maul = false; u.rally = 0; u.runLeft = 0; updateStatus(u); });
   }
   async function startPlayerTurn() {
-    lock(); select(null); await beginTurn(P); syncHand(); unlock(); saveRec();
+    lock(); select(null); await beginTurn(P); syncHand(); unlock(); saveRec(); await tutCheck();
   }
   async function foeTurn() {
-    lock(); select(null); endTurn(P); await wait(350);
+    lock(); select(null); endTurn(P); await endBleed(P); if (phase === 'over') { unlock(); return; } await wait(350);
     await beginTurn(F);
-    if (phase !== 'over') await aiPlay(F);
-    if (phase !== 'over') { endTurn(F); await wait(300); }
+    if (phase !== 'over') { var fsc = TUT && TUT.foeScript && TUT.foeScript[turn]; if (fsc) await fsc(); if (!(TUT && TUT.foeHold && turn <= TUT.foeHold)) await aiPlay(F); }
+    if (phase !== 'over') { endTurn(F); await endBleed(F); await wait(300); }
     if (phase !== 'over') await startPlayerTurn();
     unlock();
   }
@@ -2731,16 +3059,23 @@
     if (u.T.steady && (u.moved || u.fresh)) return;
     var m = canMove(u) ? reach(u, stepsFor(u)) : null, opts = [u.hex], f = goal(u), best = null, bs = -1e9;
     if (m) m.forEach(function (par, h) { opts.push(h); });
+    var rdm = S[u.team].rundown && u.rdAvail && !u.pinned ? rdSpots(u) : null;
+    if (rdm) rdm.forEach(function (par, h) { if (opts.indexOf(h) < 0) opts.push(h); });
+    var bleedy = u.bleed && !bleedLit(u) ? u.bleed : 0;
     var fragile = (!u.T.melee || u.hp <= 2) && !u.T.driveby && !u.T.hitrun;
     opts.forEach(function (h) {
-      var steps = h === u.hex ? 0 : pathTo(m, h, u.hex).length;
+      var steps = h === u.hex ? 0 : m && m.has(h) ? pathTo(m, h, u.hex).length : 0;
       var hit = u.T.steady && h !== u.hex ? { v: 0, t: null } : bestHit(u, h, (u.run || 0) + steps), dist = f.get(h); if (dist === undefined || dist > 1e5) dist = 30;
       var sc = hit.v * 3 - dist * 0.3 - threatAt(h, u) * (fragile ? 0.2 : 0.05) + (h === u.hex ? 0.01 : 0);
       if (u.isLeader) sc -= threatAt(h, u) * 0.15;
+      if (bleedy && h !== u.hex) sc -= bleedy >= u.hp ? 50 : bleedy * 0.9;
       if (sc > bs) { bs = sc; best = { h: h, t: hit.t }; }
     });
     if (!best) return;
-    if (best.h !== u.hex) { var p = pathTo(m, best.h, u.hex); spendMove(u, p.length); await moveUnit(u, best.h, p); }
+    if (best.h !== u.hex) {
+      if (m && m.has(best.h)) { var p = pathTo(m, best.h, u.hex); spendMove(u, p.length); await moveUnit(u, best.h, p); }
+      else if (rdm && rdm.has(best.h)) { u.rdAvail = false; log('AI RUN THEM DOWN ' + tag(u)); await moveUnit(u, best.h, pathTo(rdm, best.h, u.hex)); }
+    }
     if (u.dead) return;
     if (best.t && !best.t.dead && phase !== 'over' && !(u.T.steady && best.h !== u.hex) && canHit(u.hex, best.t, effRange(u), u)) {
       if (u.T.hitrun) u.runLeft = 1; if (u.T.driveby) u.runLeft = left(u);
@@ -2894,6 +3229,22 @@
             var land = throwSpot(o, t), ts2 = kills(t, reduce(t, 1, false));
             units.forEach(function (x) { if (x.dead || x === t || x.type === 'post' || hdist(x.hex, land) !== 1) return; ts2 += x.team === sd.team ? -0.9 : kills(x, reduce(x, 1, false)); });
             add(t, ts2 + 0.3); break;
+          case 'maul': add(t, reachableFoe(o) && foesOf(sd.team).some(function (e) { return e.bleed > 0 && hdist(e.hex, o.hex) <= stepsFor(o) + 1; }) ? 1.0 : 0); break;
+          case 'hook': add(t, kills(t, reduce(t, 1, false) * 2) + 0.4 + (t.T.range >= 2 ? 0.3 : 0)); break;
+          case 'ripout': add(t, kills(t, reduce(t, t.bleed, false)) - 0.2); break;
+          case 'gutreel':
+            var gs = 0; foesOf(sd.team).forEach(function (e) { if (hdist(e.hex, t) === 1 && sees(sd.team, e)) gs += kills(e, reduce(e, 1, false)); });
+            var gb = 0; DIRS.forEach(function (d) { for (var k = 1; k <= 3; k++) { var hh = stepHex(t, d, k); if (!hh || hh.kind !== 'tile' || hh.block) break; var x = hh.unit; if (x && x.team !== sd.team && sees(sd.team, x)) gb = Math.max(gb, kills(x, reduce(x, 1, false) * 2)); } });
+            add(t, gs + gb - 1.6 - threatAt(t, o) * 0.05); break;
+          case 'shackle': add(t, 0.45 + (t.T.melee ? 0.3 : 0) + (hdist(t.hex, sd.postHex) <= 4 ? 0.3 : 0)); break;
+          case 'pounce': var pdd = dashNext(o, t, 2); add(t, pdd ? attackValue(o, t, pdd.h) + 0.2 : 0); break;
+          case 'rundown': add(t, alive(sd.team).filter(function (a) { return real(a) && a.T.atk && !a.attacked && rdSpots(a).size && !bestHit(a, a.hex).t; }).length * 0.9 - 0.8); break;
+          case 'dose': add(t, t.hp >= 2 && !t.attacked && t.T.atk && reachableFoe(t, 1) ? 0.8 : 0); break;
+          case 'sample': add(t, t.team === sd.team ? (t.hp >= 3 ? 0.15 : -1) : kills(t, reduce(t, 1, false)) + 0.3); break;
+          case 'breakthrough': add(t, 1.4); break;
+          case 'openwounds': add(t, foesOf(sd.team).filter(function (e) { return e.bleed > 0; }).length * 0.6 - 0.3); break;
+          case 'sedative': add(t, 0.5 + (t.T.melee ? 0.2 : 0) + (hdist(t.hex, sd.postHex) <= 4 ? 0.4 : 0) + (t.pinned ? -0.5 : 0)); break;
+          case 'firebomb': var fs = 0; units.forEach(function (x) { if (x.dead || x.type === 'post' || x.burn || hdist(x.hex, t) > 1 || (x.team !== sd.team && !sees(sd.team, x))) return; fs += x.team === sd.team ? -0.9 : 0.55; }); add(t, fs - 0.3); break;
           case 'swing':
             var sw = swingSpots(o).get(t), sv = 0, hp2 = new Map();
             sw.path.forEach(function (h, i) { if ((i + 1) % 2) return; var e = nearestFoe(o, h, true); if (!e) return; var left2 = hp2.has(e) ? hp2.get(e) : e.hp; if (left2 <= 0) return; var dd = reduce(e, 1, false); hp2.set(e, left2 - dd); sv += e.type === 'post' ? dd * 1.4 : (dd >= left2 ? unitValue(e) + 0.8 : 0.8); });
@@ -2932,23 +3283,322 @@
   function gameOver(won) {
     if (rec) { log(won ? 'VICTORY' : 'DEFEAT'); rec.result = won ? 'won' : 'lost'; saveRec(); }
     phase = 'over'; clearHL(); sel = null; hideZoom(); setPrompt(defaultPrompt()); ui();
+    if (TUT) { if (won) { tutDone[TUT.n] = 1; try { window.localStorage.setItem('mercDemoTut', JSON.stringify(tutDone)); } catch (e) {} } tutBeat(won ? 'win' : 'lose').then(function () { overShow(won); }); return; }
+    overShow(won);
+  }
+  function overShow(won) {
     $('overText').textContent = won ? 'VICTORY' : 'DEFEAT'; $('over').className = won ? '' : 'lost'; $('over').style.display = 'flex';
   }
+  // ---------- tutorial: a short Mercenary story told in missions (Predator teaches, Sentinel answers) ----------
+  // Each mission sets both sides' decks, the post health and the lines. The basics missions (1, 2, 4) run a fixed
+  // script of steps: a step either talks (with a highlight and the card or unit read-out shown), waits for your turn,
+  // or asks for one action and only lets that action through. The real battles (3, 5) use free beats instead: a beat
+  // fires once, the first time its condition holds on your turn. seen(re) checks the game log so far.
+  var TUT = null, tutLog = [], tutFired = {}, tutDone = {};
+  try { tutDone = JSON.parse(window.localStorage.getItem('mercDemoTut') || '{}') || {}; } catch (e) { tutDone = {}; }
+  var SAY = { p: ['predator', 'PREDATOR'], s: ['sentinel', 'SENTINEL'], q: ['silence', 'SILENCE'] };
+  function seen(re) { return tutLog.some(function (l) { return re.test(l); }); }
+  function inHand(k) { return P.hand.some(function (c) { return c.key === k; }); }
+  function mineOf(t) { return alive('you').filter(function (u) { return u.type === t; })[0] || null; }
+  function foeWith(fn) { return alive('foe').filter(function (u) { return !hiddenFromYou(u) && fn(u); })[0] || null; }
+  // Mission 1 places everything on fixed spots worked out from the board: A (front of your deploy zone, middle row),
+  // B (one step forward from A), E (2 from A, so in Hired Gun range of A, and next to B), O (deploy hex beside A), E2 (3 from O).
+  var tutRt = {};
+  function freeTile(h) { return h && h.kind === 'tile' && !h.block && !h.unit && !h.trap; }
+  function m1Spot(k) {
+    if (tutRt[k]) return tutRt[k];
+    var fp = F.postHex, yp = P.postHex, best = function (list, f) { list.sort(function (a, b) { return f(a) - f(b); }); return list[0] || null; };
+    var tiles = hexes.filter(freeTile), rec = mineOf('recruit');
+    if (k === 'A') tutRt.A = best(tiles.filter(function (h) { return hdist(h, yp) === 3; }), function (h) { return hdist(h, fp) * 10 + Math.abs(h.r - yp.r); });
+    if (k === 'B') tutRt.B = best(tiles.filter(function (h) { return hdist(h, m1Spot('A')) === 1; }), function (h) { return hdist(h, fp) * 10 + Math.abs(h.r - yp.r); });
+    if (k === 'E') tutRt.E = best(tiles.filter(function (h) { return hdist(h, m1Spot('A')) === 2 && (!rec || hdist(h, rec.hex) === 1); }), function (h) { return hdist(h, fp); }) || best(tiles.filter(function (h) { return hdist(h, m1Spot('A')) === 2; }), function (h) { return hdist(h, fp); });
+    if (k === 'O') tutRt.O = best(tiles.filter(function (h) { return hdist(h, yp) <= 3; }), function (h) { return hdist(h, m1Spot('A')) * 10 + hdist(h, fp); });
+    if (k === 'E2') tutRt.E2 = best(tiles.filter(function (h) { return hdist(h, m1Spot('O')) === 3 && hdist(h, yp) > 3; }), function (h) { return hdist(h, fp); });
+    return tutRt[k];
+  }
+  // The sim drops a Recruit on a hex as if it had played the card.
+  async function simDrop(h) { if (!h || h.unit) return; F.energy += CARD.recruit.cost; await deploy(F, mk('recruit'), h); }
+  function tutHexOk(h) { if (!tutCur || window.__tutFree) return true; if (tutCur.nomove && sel && sel.unit) return false; if (tutCur.at) return h === tutCur.at(); return true; }
+  var ALL = ['card', 'leader', 'unit', 'end'];
+  var MISSIONS = [
+    { n: 1, name: 'SIMULATION', sub: 'THE BASICS',
+      you: { leader: 'sentinel', noLeader: true, post: 12, cards: ['recruit', 'hiredgun', 'recruit', 'operator', 'recruit', 'hiredgun', 'breacher', 'medic', 'operator', 'recruit'] },
+      // A slow sim: at most 2 energy a turn, a short deck, and on standby for its first two turns,
+      // when it only places the targets the lessons need, where they need them.
+      foe: { leader: 'sentinel', noLeader: true, post: 6, cap: 2, cards: ['recruit', 'hiredgun', 'recruit', 'recruit', 'hiredgun', 'recruit', 'recruit', 'recruit'] },
+      foeHold: 2,
+      foeScript: { 1: function () { return simDrop(m1Spot('E')); }, 2: function () { return simDrop(m1Spot('E2')); } },
+      steps: [
+        { turn: 1 },
+        { hl: 'en', say: [['p', "This is your energy. Every card costs energy."], ['p', "You get 1 more each turn, up to 8. Today you have 1."]] },
+        { hl: 'card:recruit', zoom: 'recruit', say: [['p', "This is a Recruit. Its cost is in the hex: 1."], ['p', "Underneath are its attack, health, speed and range."]] },
+        { hl: 'at', at: function () { return m1Spot('A'); }, task: "Tap the Recruit, then the marked hex.", allow: ['card:recruit'], until: /^deploys Y\.recruit/ },
+        { hl: 'unit:recruit', insp: 'unit:recruit', say: [['p', "Hold any unit to read it, like this."], ['p', "Sword is attack. Heart is health. Boot is speed: how far it moves. Crosshair is range."]] },
+        { hl: 'at', at: function () { return m1Spot('B'); }, task: "Tap your Recruit, then the marked hex to move it.", allow: ['unit'], until: /^move Y\.recruit/ },
+        { hl: 'end', say: [['p', "You're out of energy. End your turn, and the sim takes its own."]] },
+        { hl: 'end', task: "Tap END TURN.", allow: ['end'], until: /^END TURN/ },
+        { turn: 2 },
+        { hl: 'bar:foe', say: [['p', "Up there is their post. Break it and the sim ends."], ['s', "And if they break mine?"], ['p', "Then you're out. Theirs is weak today."]] },
+        { hl: 'foe', task: "The sim placed a target. Hold it to read it.", allow: [], until: /^INSPECT E\./, skip: function () { return !foeWith(function () { return true; }); } },
+        { hl: 'card:hiredgun', zoom: 'hiredgun', say: [['p', "A Hired Gun. It shoots from 2 hexes away and it's fast."], ['p', "But it has 1 health. Keep it behind your Recruits."]] },
+        { hl: 'at', at: function () { return m1Spot('A'); }, task: "Deploy the Hired Gun on the marked hex.", allow: ['card:hiredgun'], until: /^deploys Y\.hiredgun/ },
+        { hl: 'foe', say: [['p', "That target is 2 hexes from your Hired Gun. Range 2, so it can shoot from where it stands."], ['p', "Tap a unit and every enemy it can hit lights up red. Tap a red one to attack."]], skip: function () { return !foeWith(function () { return true; }); } },
+        { hl: 'unit:hiredgun', task: "Tap the Hired Gun, then the red target.", allow: ['unit'], nomove: true, until: /^ATTACK Y\.hiredgun/, skip: function () { return !mineOf('hiredgun') || !foeWith(function () { return true; }); } },
+        { hl: 'unit:recruit', say: [['p', "Recruits are melee: range 1. They have to stand next to what they hit."], ['p', "Yours already is. Finish the job."]], skip: function () { return !foeWith(function () { return true; }); } },
+        { hl: 'unit:recruit', task: "Tap the Recruit, then the red target.", allow: ['unit'], nomove: true, until: /^ATTACK Y\.recruit/, skip: function () { return !mineOf('recruit') || !foeWith(function () { return true; }); } },
+        { hl: 'end', say: [['p', "Each unit can move once and attack once a turn. Move first, then attack, if you need to get in range."]] },
+        { hl: 'end', task: "Tap END TURN.", allow: ['end'], until: /^END TURN/ },
+        { turn: 3 },
+        { hl: 'card:operator', zoom: 'operator', say: [['p', "An Operator. Some units bring skill cards when they deploy."], ['p', "This one brings Suppress."]] },
+        { hl: 'at', at: function () { return m1Spot('O'); }, task: "Deploy the Operator on the marked hex.", allow: ['card:operator'], until: /^deploys Y\.operator/ },
+        { hl: 'card:suppress', zoom: 'suppress', say: [['p', "Suppress Pins an enemy, so it can't move on its turn. This one costs nothing."], ['p', "Underlined words are keywords. Hold any card to read it, keywords and all."]] },
+        { hl: 'foe', task: "Play Suppress on the enemy within 3 hexes of the Operator.", allow: ['card:suppress'], until: /PLAYS? suppress/, skip: function () { var c = P.hand.filter(function (x) { return x.key === 'suppress'; })[0]; return !c || !targetsFor(P, c).length; } },
+        { say: [['p', "From here the sim fights back for real. Break their post."]] }
+      ],
+      beats: [
+        { when: 'intro', say: [['p', "So you're the new one. Sentinel, right?"], ['s', "That's me."], ['p', "I'm Predator. Before you take a real contract, you run the sim."], ['s', "A test."], ['p', "A warm-up. Nothing in here bleeds. Show me you can command a squad."]] },
+        { when: 'win', say: [['p', "Not bad for a first run."], ['s', "It was easy."], ['p', "It was meant to be. Next time, you lead."]] },
+        { when: 'lose', say: [['p', "You're out. That's what the sim is for."], ['p', "Run it again."]] }
+      ] },
+    { n: 2, name: 'SIMULATION', sub: 'LEADING',
+      you: { leader: 'sentinel', post: 12, cards: ['recruit', 'hiredgun', 'operator', 'recruit', 'predator', 'medic', 'breacher', 'covering', 'recruit', 'operator', 'patch', 'hiredgun', 'demo', 'resupply'] },
+      foe: { leader: 'sentinel', noLeader: true, post: 10, cards: ['recruit', 'recruit', 'hiredgun', 'operator', 'recruit', 'breacher', 'hiredgun', 'recruit', 'operator', 'recruit', 'breacher', 'recruit', 'hiredgun', 'recruit'] },
+      steps: [
+        { turn: 1 },
+        { hl: 'leader', zoom: 'leader', say: [['p', "This card is you. You're the leader, so you start inside our post."], ['p', "While you stay in there, the post gets your bonus: Covering Fire. Our units near it deal 1 more."]] },
+        { hl: 'leader', say: [['p', "A leader is free, but you're ready on turn 3. Until then, the squad holds."]] },
+        { hl: 'end', task: "Deploy a unit, then tap END TURN.", allow: ['card', 'unit', 'end'], until: /^END TURN/ },
+        { turn: 2 },
+        { hl: 'card:predator', zoom: 'predator', say: [['p', "That card is me. I'm a hero: one of a kind, so there's only one of me in your deck."], ['p', "I cost 4. Bring me in when you can."]] },
+        { hl: 'end', task: "Play your turn, then tap END TURN.", allow: ['card', 'unit', 'end'], until: /^END TURN/ },
+        { turn: 3 },
+        { hl: 'leader', say: [['p', "Turn 3. You're ready."], ['p', "Step out and the post loses Covering Fire, but you fight and bring your skills."]] },
+        { hl: 'leader', task: "Tap your card, then a lit hex to step out.", allow: ['leader'], until: /^LEADER DEPLOYS Y\./ },
+        { hl: 'unit:sentinel', insp: 'unit:sentinel', say: [['p', "Presence: next to our units, you and they take 1 less from the first hit each turn."], ['s', "Stay close. Understood."]] },
+        { hl: 'card:aimed', zoom: 'aimed', say: [['p', "You brought skill cards. Aimed Shot: your next attack deals 1 more."]] },
+        { hl: 'card:rally', zoom: 'rally', say: [['p', "Rally: our units next to you deal 1 more this turn."]] },
+        { hl: 'card:charge', zoom: 'charge', say: [['p', "Lead the Charge only comes with a leader. Every unit gets Refresh 1: one more attack."]] },
+        { say: [['s', "And if I fall?"], ['p', "Then you go back into the post and wait. Your card shows how long. Then step out again."]] },
+        { hl: 'end', task: "Play your turn, then tap END TURN.", allow: ALL, until: /^END TURN/ },
+        { turn: 4 },
+        { hl: 'card:predator', task: "4 energy. Bring me in.", allow: ['card:predator'], until: /^deploys Y\.predator/, skip: function () { return !inHand('predator'); } },
+        { hl: 'unit:predator', insp: 'unit:predator', say: [['p', "Hit and Run: after I attack, I can Dash 1. Shoot, then step back."]] },
+        { hl: 'card:doubletap', zoom: 'doubletap', say: [['p', "Double Tap gives me Refresh 1. Once I've attacked, I can attack again."]] },
+        { hl: 'card:gas', zoom: 'gas', say: [['p', "Gas Grenade: everything it hits takes 1 and gets Poison 2."], ['p', "Poison 2: at the start of their turn they take 1, then it drops to Poison 1."], ['p', "Next turn they take 1 more, and it's gone. Healing doesn't cure it."]] },
+        { hl: 'end', task: "Play your turn, then tap END TURN.", allow: ALL, until: /^END TURN/ },
+        { turn: 5 },
+        { hl: 'card:gas', task: "Throw the Gas Grenade at enemies within 2 of me.", allow: ALL, until: /PLAYS? gas/, turns: 3, skip: function () { return !inHand('gas'); } },
+        { say: [['p', "That's leading. The rest is yours."]] }
+      ],
+      beats: [
+        { when: 'intro', say: [['p', "Today you lead."], ['s', "Lead what, exactly?"], ['p', "Your squad. The sim's ready."]] },
+        { when: function () { return seen(/LEADER RETREATS Y\./); }, hl: 'leader', say: [['p', "You're down. Back in the post, and Covering Fire is back with you."], ['p', "Wait it out, then step out again."]] },
+        { when: 'win', say: [['p', "You lead like someone who's done it before."], ['s', "Something like that."], ['p', "Keep your secrets. We have a real contract next."]] },
+        { when: 'lose', say: [['p', "They broke the post. A leader has to watch home too."], ['p', "Again."]] }
+      ] },
+    { n: 3, name: 'FIRST CONTACT', sub: 'THE HOLDING SITE', shuffle: true,
+      you: { leader: 'sentinel', post: 12, cards: ['recruit', 'recruit', 'recruit', 'hiredgun', 'hiredgun', 'operator', 'operator', 'breacher', 'breacher', 'medic', 'medic', 'predator', 'demo', 'covering', 'covering', 'patch', 'patch', 'resupply', 'sharpshooter', 'contract'] },
+      foe: { leader: 'vargokk', post: 12, cards: ['punk', 'punk', 'punk', 'lookout', 'lookout', 'skprowler', 'skprowler', 'skprowler', 'skbrawler', 'skbrawler', 'bruiser', 'bruiser', 'slinger', 'firebomb', 'firebomb', 'tripwire', 'shakedown', 'payday', 'openwounds', 'sedative'] },
+      beats: [
+        { when: 'intro', say: [['p', "This one's real. A holding site on the edge of the docks."], ['p', "The Koshkul Syndicate. They take people with magic in them, test them, and sell the ones that last."], ['s', "Who's in there?"], ['p', "We don't know yet. That's why we're going in."]] },
+        { when: function () { return turn === 1; }, hl: 'deck', say: [['p', "No sim this time. Your deck is shuffled, so nobody knows what comes next."]] },
+        { when: function () { return foeWith(function (u) { return u.T.gangup; }); }, hl: 'foe:gangup', insp: 'foe:gangup', say: [['p', "Gang Up. They deal 1 more to anyone another of theirs is standing next to."], ['p', "Don't let them crowd one of ours."]] },
+        { when: function () { return foeWith(function (u) { return u.T.claws; }); }, hl: 'foe:claws', insp: 'foe:claws', say: [['p', "Skarrians. Claws: every hit leaves Bleed."]] },
+        { when: function () { return alive('you').some(function (u) { return u.bleed > 0; }); }, hl: 'bleed', insp: 'bleed', say: [['p', "That drop is Bleed. If that unit moves, or gets moved, it takes the damage at the end of your turn."], ['p', "Then the Bleed is gone. Keep it still this turn, or heal it. Any healing cures it."], ['p', "Dim drop: safe. Lit drop: it's going to hurt."]] },
+        { when: function () { return units.some(function (u) { return !u.dead && u.burn && !hiddenFromYou(u); }); }, hl: 'burn', insp: 'burn', say: [['p', "Fire. Burn hurts at the start of its turn, then spreads to everyone next to it. Theirs and ours."], ['p', "Spread out, or it'll run through the squad."]] },
+        { when: function () { return foeWith(function (u) { return u.type === 'vargokk'; }); }, hl: 'foe:vargokk', insp: 'foe:vargokk', say: [['s', "Big one coming out of the post."], ['p', "Vargokk Koshkul. He runs this place."], ['p', "His knives hit twice, and every hit Bleeds. That chain drags you in. Don't line up for it."]] },
+        { when: function () { return seen(/AI PLAYS gutreel/); }, say: [['s', "What was that?"], ['p', "Gut and Reel. He only gets it once each time he comes out. Make him pay for it."]] },
+        { when: function () { return seen(/LEADER RETREATS E\./); }, hl: 'bar:foe', say: [['p', "He's down. Back in his post, for now."], ['p', "Now hit the post."]] },
+        { when: 'win', say: [['p', "Post's down. Sweep the cells."], ['s', "Predator. Over here."], ['s', "She's alive. Barely."], ['p', "Then we carry her. Where's Vargokk?"], ['s', "Gone. Out the back while we fought."], ['p', "He'll want her back."], ['s', "Let him try."]] },
+        { when: 'lose', say: [['p', "Pull back. We're done here today."], ['s', "There are people in there."], ['p', "Then we come back and do it right."]] }
+      ] },
+    { n: 4, name: 'SIMULATION', sub: 'SILENCE',
+      you: { leader: 'silence', post: 12, cards: ['recruit', 'hiredgun', 'operator', 'recruit', 'medic', 'hiredgun', 'breacher', 'covering', 'operator', 'recruit', 'patch', 'resupply'] },
+      foe: { leader: 'sentinel', noLeader: true, post: 8, cards: ['recruit', 'hiredgun', 'recruit', 'operator', 'recruit', 'hiredgun', 'breacher', 'recruit', 'operator', 'recruit', 'hiredgun', 'recruit'] },
+      steps: [
+        { turn: 1 },
+        { hl: 'leader', zoom: 'leader', say: [['p', "You lead this one, and you're ready from turn 1."], ['p', "While you stay in the post, Misdirection: the first attack on our units each enemy turn deals 1 less."]] },
+        { hl: 'leader', task: "Step out: tap your card, a lit hex, then a hex for your Mirage.", allow: ['leader'], until: /^LEADER DEPLOYS Y\.silence/ },
+        { hl: 'unit:silence', insp: 'unit:silence', say: [['s', "Where did she go?"], ['p', "Unseen. Enemies can only see her while one of theirs is next to her."], ['p', "If she attacks and doesn't kill, they can see her until your next turn."]] },
+        { hl: 'unit:decoy', insp: 'unit:decoy', say: [['p', "And that's a Mirage. To them it looks just like her. Any hit destroys it."], ['p', "Every kill she makes summons a new one, and she can swap places with it."]] },
+        { hl: 'card:mirage', zoom: 'mirage', say: [['p', "Mirage does the same on demand: a new copy within 2, and a swap if you want it."]] },
+        { hl: 'card:blind', zoom: 'blind', say: [['p', "Blind: on its next turn, that enemy can only attack what's right next to it."]] },
+        { hl: 'card:delusion', zoom: 'delusion', say: [['p', "Mass Delusion only comes with a leader. Every enemy near her is Blinded and Deluded."], ['p', "Deluded units attack the nearest unit they can see, friend or not."]] },
+        { hl: 'end', task: "Play your turn, then tap END TURN.", allow: ALL, until: /^END TURN/ },
+        { turn: 2 },
+        { say: [['q', "...I know what to do."], ['p', "Then show me."]] }
+      ],
+      beats: [
+        { when: 'intro', say: [['p', "She's awake. What do we call you?"], ['q', "...Silence."], ['s', "You're safe now, Silence. Nobody here is going to test you."], ['p', "Except me. If you want to stay, you run the sim like the rest of us."]] },
+        { when: 'win', say: [['q', "...Was that right?"], ['p', "That was right."], ['s', "Welcome to the mercs, Silence."]] },
+        { when: 'lose', say: [['p', "They found you. Strike, then disappear."], ['q', "Again."]] }
+      ] },
+    { n: 5, name: 'FULL BATTLE', sub: 'KOSHKUL', shuffle: true,
+      you: { leader: 'sentinel', post: 12, cards: DECK.slice() },
+      foe: { leader: 'vargokk', post: 15, cards: DECK_KOSH.slice() },
+      beats: [
+        { when: 'intro', say: [['q', "He's coming for me."], ['p', "He's coming for all of us. The whole Koshkul crew, and his brother with them."], ['s', "Then we finish it here."], ['q', "Let me fight."], ['p', "You're in the deck. Full squad, full contract. Nobody holds back."]] },
+        { when: function () { return foeWith(function (u) { return u.type === 'zogokk'; }); }, hl: 'foe:zogokk', insp: 'foe:zogokk', say: [['p', "Zogokk. Vargokk's brother."], ['p', "When he hits something that's already Bleeding, it's Pinned. Keep the wounded away from him."]] },
+        { when: function () { return foeWith(function (u) { return u.type === 'silas'; }); }, hl: 'foe:silas', insp: 'foe:silas', say: [['q', "...Him."], ['p', "Silas Reiss. He ran the tests."], ['p', "Near him nothing heals, and the first hit on him each turn lands on whoever's next to him."]] },
+        { when: function () { return seen(/deploys Y\.silence/); }, hl: 'unit:silence', say: [['q', "This time, I choose who gets hurt."]] },
+        { when: function () { return foeWith(function (u) { return u.type === 'vargokk'; }); }, hl: 'foe:vargokk', insp: 'foe:vargokk', say: [['s', "There he is."], ['p', "Same knives, same chain. And this time he's angry."]] },
+        { when: function () { return seen(/LEADER RETREATS E\.vargokk/); }, hl: 'bar:foe', say: [['p', "Vargokk's down. Break the post before he's back."]] },
+        { when: 'win', map: true, say: [['p', "It's over. Vargokk's beaten, and the Koshkul Syndicate is finished here."], ['s', "This isn't all of them."], ['p', "No. Koshkul was one crew. The buyers, the labs, the other gangs: there are more out there."], ['q', "Then we find them."], ['q', "All of them. In due time."]] },
+        { when: 'lose', say: [['p', "Fall back. Get her out first."], ['q', "No. Not again."], ['s', "We regroup. Then we come back for him."]] }
+      ] }
+  ];
+  function tutSide(team) { var m = TUT[team === 'you' ? 'you' : 'foe']; return { id: 'tut' + TUT.n + team, name: 'MISSION ' + TUT.n, leader: m.leader, cards: m.cards.slice(), starter: true }; }
+  // ---- what a step points at: a DOM element (cards, buttons, post bars) or a spot on the board (units, posts) ----
+  function tutCard(k) { if (k === 'leader') return LC; return P.hand.filter(function (c) { return c.key === k; })[0] || null; }
+  function tutUnit(spec) {
+    if (!spec) return null; var p = spec.split(':');
+    if (p[0] === 'unit') return mineOf(p[1]);
+    if (p[0] === 'foe') return p[1] ? foeWith(function (u) { return u.type === p[1] || !!u.T[p[1]]; }) : foeWith(function () { return true; });
+    if (p[0] === 'bleed') return alive('you').filter(function (u) { return u.bleed > 0; })[0] || null;
+    if (p[0] === 'burn') return units.filter(function (u) { return !u.dead && u.burn && !hiddenFromYou(u); })[0] || null;
+    if (p[0] === 'post') return (p[1] === 'you' ? P : F).post;
+    return null;
+  }
+  function tutTarget(spec) {
+    if (!spec) return null; var p = spec.split(':');
+    if (p[0] === 'at') { var ah = tutCur && tutCur.at && tutCur.at(); return ah ? { h: ah } : null; }
+    if (p[0] === 'en') return { el: $('en').parentNode.parentNode };
+    if (p[0] === 'end') return { el: $('bEnd') };
+    if (p[0] === 'deck') return { el: $('pile') };
+    if (p[0] === 'bar') return { el: document.querySelector('#top .post.' + (p[1] === 'you' ? 'you' : 'foe')) };
+    if (p[0] === 'leader') return els.L ? { el: els.L } : null;
+    if (p[0] === 'card') { var c = tutCard(p[1]); return c && els[c.id] ? { el: els[c.id] } : null; }
+    var u = tutUnit(spec); return u ? { u: u } : null;
+  }
+  var spotEl = document.createElement('div'); spotEl.id = 'spot'; document.body.appendChild(spotEl);
+  var spotOn = null, spotLoop = false;
+  function spot(spec, soft) { spotOn = spec ? { spec: spec, soft: !!soft } : null; spotEl.className = soft ? 'soft' : ''; if (!spotOn) spotEl.style.display = 'none'; else if (!spotLoop) { spotLoop = true; spotFrame(); } }
+  function spotFrame() {
+    if (!spotOn) { spotLoop = false; spotEl.style.display = 'none'; return; }
+    var t = tutTarget(spotOn.spec);
+    if (!t) { spotEl.style.display = 'none'; } else {
+      var x, y, w, h;
+      if (t.el) { var r = t.el.getBoundingClientRect(); x = r.left - 4; y = r.top - 4; w = r.width + 8; h = r.height + 8; spotEl.classList.remove('round'); }
+      else if (t.h) { var hs = screenOf(t.h.x, 0.1, t.h.z), dd = 64; x = hs[0] - dd / 2; y = hs[1] - dd * 0.4; w = dd; h = dd * 0.8; spotEl.classList.add('round'); }
+      else { var u = t.u, s = screenOf(u.holder.position.x, (u.T.height || 1.4) * 0.5, u.holder.position.z), d = u.type === 'post' ? 90 : 74; x = s[0] - d / 2; y = s[1] - d / 2 - 4; w = d; h = d + 8; spotEl.classList.add('round'); }
+      spotEl.style.display = 'block'; spotEl.style.left = x + 'px'; spotEl.style.top = y + 'px'; spotEl.style.width = w + 'px'; spotEl.style.height = h + 'px';
+    }
+    requestAnimationFrame(spotFrame);
+  }
+  // Talk panel: portrait, name and one line; tap anywhere to go on. Waits for any line already showing.
+  // It sits at the top when what it explains is low on the screen, and beside an open card read-out.
+  var talkQ = Promise.resolve(), talking = 0;
+  function placeTalk(box) {
+    var top = false, H = window.innerHeight, W = window.innerWidth;
+    if (spotOn) { var t = tutTarget(spotOn.spec), r = t && t.el ? t.el.getBoundingClientRect() : null, cy = r ? r.top + r.height / 2 : t && t.u ? screenOf(t.u.holder.position.x, 0.7, t.u.holder.position.z)[1] : t && t.h ? screenOf(t.h.x, 0, t.h.z)[1] : 0; top = cy > H * 0.4; } else top = box.classList.contains('task');
+    if (box.classList.contains('task')) top = true; box.classList.toggle('top', top);
+    var pl = 10, pr = 10;
+    if (zoomEl.style.display === 'flex') { var zl = parseFloat(zoomEl.style.left) || 0, zw = zoomEl.offsetWidth; if (zl + zw / 2 < W / 2) pl = zl + zw + 10; else pr = W - zl + 10; }
+    if (W - pl - pr < 300) { pl = 10; pr = 10; } box.style.paddingLeft = pl + 'px'; box.style.paddingRight = pr + 'px';
+  }
+  function say(lines) {
+    talking++;
+    talkQ = talkQ.then(function () { return new Promise(function (res) {
+      var box = $('talk'), i = 0;
+      function show() {
+        var l = lines[i], who = SAY[l[0]]; box.querySelector('.tp').style.backgroundImage = PORTRAIT[who[0]] ? 'url(' + PORTRAIT[who[0]] + ')' : '';
+        box.querySelector('.tn').textContent = who[1]; box.querySelector('.tt').textContent = l[1]; box.className = 'on ' + l[0] + (spotOn ? ' nodim' : ''); placeTalk(box);
+      }
+      function next(e) { e.preventDefault(); e.stopPropagation(); i++; if (i < lines.length) return show(); box.className = ''; box.removeEventListener('pointerup', next); talking--; res(); }
+      box.addEventListener('pointerup', next); show();
+    }); });
+    return talkQ;
+  }
+  // A step's read-out: a card zoom or a unit's inspect panel, raised above the spotlight's dimming.
+  function tutShow(b) {
+    if (b.zoom) { var c = tutCard(b.zoom); if (c) { showZoom(c); inspecting = 'tut'; zoomEl.style.pointerEvents = 'none'; zoomEl.style.zIndex = 7; } }
+    else if (b.insp) { var u = tutUnit(b.insp); if (u) { showInspect(u); tutNarrow(); inspecting = 'tut'; zoomEl.style.pointerEvents = 'none'; zoomEl.style.zIndex = 7; } }
+  }
+  // In the tutorial a unit's read-out is the narrow one (no keyword column), docked left, so Predator's line fits beside it.
+  function tutNarrow() {
+    var kw = zoomEl.querySelector('.ikw'); if (kw) kw.remove();
+    var W = window.innerWidth, zw = Math.min(280, Math.round(W * 0.4)); zoomEl.style.width = zw + 'px'; zoomEl.style.left = '8px';
+  }
+  function tutHide(b) { if ((b.zoom || b.insp) && inspecting === 'tut') { hideZoom(); } zoomEl.style.zIndex = ''; }
+  function sayBeat(b) { if (b.hl) spot(b.hl); tutShow(b); return say(b.say).then(function () { tutHide(b); spot(null); }); }
+  // Gate: while a step asks for one action, other taps are refused and the request gives a nudge.
+  var tutGate = null, tutTok = 0, tutCur = null;
+  function tutLets(tok) { return !tutGate || window.__tutFree || tutGate.indexOf(tok) >= 0 || (tok.indexOf('card:') === 0 && tutGate.indexOf('card') >= 0); }
+  function tutNudge() { var b = $('talk'); b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); }
+  function tutIdle() { return phase === 'you' && !busy && !talking && !asking; }
+  function until(tok, fn) { return new Promise(function (res) { (function poll() { if (tok !== tutTok) return; if (fn()) return res(); setTimeout(poll, 150); })(); }); }
+  function taskShow(st, on) {
+    var box = $('talk');
+    if (!on) { if (box.classList.contains('task')) box.className = ''; return; }
+    box.querySelector('.tp').style.backgroundImage = PORTRAIT.predator ? 'url(' + PORTRAIT.predator + ')' : '';
+    box.querySelector('.tn').textContent = 'PREDATOR'; box.querySelector('.tt').textContent = st.task;
+    if (!box.classList.contains('task')) { box.className = 'on p task'; } placeTalk(box);
+  }
+  async function tutRun(tok) {
+    var steps = TUT.steps, i = 0;
+    while (TUT && tok === tutTok && i < steps.length) {
+      var st = steps[i];
+      if (st.turn) { await until(tok, function () { return turn >= st.turn && tutIdle(); }); }
+      else {
+        await until(tok, tutIdle); if (tok !== tutTok) return;
+        if (!(st.skip && st.skip())) {
+          if (st.say) { log('TUTORIAL step ' + i); await sayBeat(st); }
+          else if (st.task) {
+            log('TUTORIAL task ' + i); tutCur = st; var from = tutLog.length, t0 = turn; tutGate = st.allow; spot(st.hl, true);
+            await until(tok, function () {
+              var done = tutLog.slice(from).some(function (l) { return st.until.test(l); }) || (st.turns && turn >= t0 + st.turns) || phase === 'over' || (window.__tutFree && turn > t0);
+              if (!done) { taskShow(st, phase === 'you' && !talking); if (spotOn) spotEl.style.visibility = phase === 'you' && !talking ? '' : 'hidden'; }
+              return done;
+            });
+            tutGate = null; tutCur = null; spot(null); spotEl.style.visibility = ''; taskShow(st, false);
+          }
+        }
+      }
+      i++;
+    }
+    if (tok === tutTok) { tutGate = null; spot(null); }
+  }
+  function tutBeat(kind) {
+    if (!TUT) return Promise.resolve();
+    tutTok++; tutGate = null; spot(null); taskShow(null, false);
+    var b = TUT.beats.filter(function (x, i) { x.i = i; return x.when === kind && !tutFired[i]; })[0];
+    if (!b) return Promise.resolve(); tutFired[b.i] = true; log('TUTORIAL ' + kind);
+    if (b.map) { $('gmap').style.display = 'flex'; return say(b.say).then(function () { $('gmap').style.display = 'none'; }); }
+    return sayBeat(b);
+  }
+  function tutCheck() {
+    if (!TUT || !tutIdle() || $('talk').classList.contains('task')) return Promise.resolve();
+    var b = TUT.beats.filter(function (x, i) { x.i = i; return typeof x.when === 'function' && !tutFired[i]; }).filter(function (x) { try { return x.when(); } catch (e) { return false; } })[0];
+    if (!b) return Promise.resolve(); tutFired[b.i] = true; log('TUTORIAL beat ' + b.i); return sayBeat(b).then(tutCheck);
+  }
+  function showTut() {
+    var g = $('tutList'); g.innerHTML = '';
+    MISSIONS.forEach(function (m) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tm' + (m.soon ? ' soon' : '') + (tutDone[m.n] ? ' done' : '');
+      b.innerHTML = '<b>' + m.n + '</b><span>' + m.name + '</span><i>' + m.sub + '</i>';
+      if (!m.soon) b.addEventListener('click', function () { startTut(m); });
+      g.appendChild(b);
+    });
+    $('tutPick').style.display = 'flex';
+  }
+  function startTut(m) { TUT = m; $('tutPick').style.display = 'none'; $('menu').style.display = 'none'; reset(); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function start() {
     S = { you: newSide('you', postYouHex), foe: newSide('foe', postFoeHex) }; P = S.you; F = S.foe;
     LC = { id: 'L', key: P.leader.key, leader: true }; LCF = { id: 'LF', key: F.leader.key, leader: true };
     P.post = spawn('post', 'you', postYouHex); F.post = spawn('post', 'foe', postFoeHex);
-    [P, F].forEach(function (sd) { sd.deck = shuffle(sd.deckDef.cards.map(function (k) { return mk(k); })); });
-    turn = 0; busy = 0; newRec(); log('DECKS you ' + P.fac + ' vs enemy ' + F.fac);
+    [P, F].forEach(function (sd) { var cs = sd.deckDef.cards.map(function (k) { return mk(k); }); sd.deck = TUT && !TUT.shuffle ? cs : shuffle(cs); });
+    if (TUT) { P.post.hp = P.post.max = TUT.you.post; F.post.hp = F.post.max = TUT.foe.post; setPips(P.post); setPips(F.post); }
+    tutLog = []; tutFired = {}; tutRt = {}; turn = 0; busy = 0; newRec(); if (TUT) rec.decks = 'tutorial' + TUT.n; log('DECKS you ' + P.fac + ' vs enemy ' + F.fac);
     [P, F].forEach(function (sd) { if (!sd.deckDef.starter) log('DECKLIST ' + sd.team + ' "' + sd.deckDef.name + '" leader ' + sd.deckDef.leader + ': ' + sd.deckDef.cards.join(', ')); });
-    syncHand(); startPlayerTurn();
+    syncHand(); if (TUT) { phase = 'you'; lock(); tutBeat('intro').then(function () { unlock(); startPlayerTurn(); if (TUT.steps) tutRun(tutTok); }); } else startPlayerTurn();
   }
   function reset() {
-    gen++; timers.length = 0; tweens.length = 0; shake = 0; busy = 0; impact.style.display = 'none'; $('over').style.display = 'none'; foeZoom.style.display = 'none';
+    gen++; tutTok++; tutGate = null; spot(null); $('talk').className = ''; talking = 0; talkQ = Promise.resolve(); if ($('gmap')) $('gmap').style.display = 'none'; timers.length = 0; tweens.length = 0; shake = 0; busy = 0; impact.style.display = 'none'; $('over').style.display = 'none'; foeZoom.style.display = 'none';
     pops.forEach(function (q) { q.el.remove(); }); pops.length = 0; tracer.visible = false; flashStar.visible = false; slash.visible = false; lob.visible = false;
     fxEl.innerHTML = ''; Object.keys(els).forEach(function (id) { els[id].remove(); }); els = {}; hideZoom();
     units.forEach(function (u) {
+      if (u.bleedTag) { u.bleedTag.remove(); u.bleedTag = null; }
       scene.remove(u.holder); scene.remove(u.ring); scene.remove(u.proxy);
       u.holder.userData.mixer.stopAllAction(); u.holder.userData.cur = null; u.flash.value = 0; u.shimOn = false; u.glitching = false; tint(u, false); setGx(u, 0); u.holder.visible = true; u.holder.scale.set(1, 1, 1); u.holder.position.y = 0;
       u.dead = true; (POOL[u.poolKey] = POOL[u.poolKey] || []).push(u.holder);
@@ -2959,7 +3609,7 @@
     units = []; proxies.length = 0; hexes.forEach(function (h) { h.unit = null; h.trap = null; h.bomb = null; }); sel = null; clearHL();
     start();
   }
-  $('bEnd').addEventListener('click', function () { if (phase === 'you' && !busy) { log('END TURN energy unused ' + P.energy + ' hand [' + P.hand.map(function (c) { return c.key; }).join(', ') + ']'); foeTurn(); } });
+  $('bEnd').addEventListener('click', function () { if (phase === 'you' && !busy && !tutLets('end')) return tutNudge(); if (phase === 'you' && !busy) { log('END TURN energy unused ' + P.energy + ' hand [' + P.hand.map(function (c) { return c.key; }).join(', ') + ']'); foeTurn(); } });
   // End game asks first, then leaves the battle for the start menu.
   if ($('bQuit')) $('bQuit').addEventListener('click', function () { if (phase !== 'load' && phase !== 'menu') $('quitAsk').style.display = 'flex'; });
   if ($('bQuitNo')) $('bQuitNo').addEventListener('click', function () { $('quitAsk').style.display = 'none'; });
@@ -3007,7 +3657,7 @@
       var g0 = gesture = { x: e.clientX, y: e.clientY, cx: e.clientX, cy: e.clientY, t: performance.now(), multi: false };
       g0.hold = setTimeout(function () {
         if (gesture !== g0 || g0.multi || Math.hypot(g0.cx - g0.x, g0.cy - g0.y) >= 10) return;
-        var pk = pick(g0.x, g0.y); if (pk.unit && pk.unit.type !== 'post' && !pk.unit.dead) { g0.held = true; showInspect(pk.unit); }
+        var pk = pick(g0.x, g0.y); if (pk.unit && pk.unit.type !== 'post' && !pk.unit.dead) { g0.held = true; showInspect(pk.unit); log('INSPECT ' + tag(pk.unit)); }
       }, 420);
     } else if (gesture) gesture.multi = true;
     last2 = twoFingers();
@@ -3111,10 +3761,12 @@
   if ($('menu')) {
     $('bMenuPlay').addEventListener('click', function () { if (phase === 'load') return; pickDraft = { you: PICK.you, foe: PICK.foe }; if (!deckById(pickDraft.you) || deckProblem(deckById(pickDraft.you))) pickDraft.you = 'merc'; if (!deckById(pickDraft.foe) || deckProblem(deckById(pickDraft.foe))) pickDraft.foe = 'merc'; showPick(); $('deckPick').style.display = 'flex'; });
     $('bMenuLib').addEventListener('click', openLib);
+    $('bMenuTut').addEventListener('click', function () { if (phase !== 'load') showTut(); });
+    $('bTutBack').addEventListener('click', function () { $('tutPick').style.display = 'none'; });
     $('bDeckBack').addEventListener('click', function () { $('deckPick').style.display = 'none'; });
     $('bDeckGo').addEventListener('click', function () {
       PICK = pickDraft; try { window.localStorage.setItem('mercDemoDecks', JSON.stringify(PICK)); } catch (e) {}
-      $('deckPick').style.display = 'none'; $('menu').style.display = 'none'; reset();
+      $('deckPick').style.display = 'none'; $('menu').style.display = 'none'; TUT = null; reset();
     });
     $('bDeckEdit').addEventListener('click', function () { openBuilder(deckById(pickDraft.you)); });
     $('bDeckNew').addEventListener('click', function () { openBuilder(null); });
@@ -3366,6 +4018,7 @@
     energy: function (n) { P.energy = n; P.max = Math.max(P.max, Math.min(n, 8)); ui(); },
     x: { model: model, THREE: THREE, POOL: POOL, GL: GL, TYPES: TYPES, play: play, addLights: addLights, renderer: renderer, U: U, GUNFIX: GUNFIX, build: build, scene: scene, camera: camera, S: function () { return S; }, spawn: spawn, hexAt: hexAt, addTrap: addTrap, units: function () { return units; } },
     rec: function () { return rec; },
+    tut: function () { return { gate: tutGate, task: tutCur ? tutCur.task : null, hl: tutCur ? tutCur.hl : null, at: tutCur && tutCur.at && tutCur.at() ? [tutCur.at().r, tutCur.at().dx] : null, nomove: !!(tutCur && tutCur.nomove), spot: spotEl.style.display, talk: $('talk').className }; },
     pickAt: function (cx, cy) { var o = pick(cx, cy); return o.unit ? o.unit.type : (o.hex ? "hex " + o.hex.r + "," + o.hex.dx : null); },
     playHand: async function (key, r, dx) { var c = P.hand.filter(function (x) { return x.key === key; })[0]; if (!c) return 'NOT IN HAND'; var h = hexAt(r, dx), t = CARD[key].hexTarget ? h : h.unit; if (targetsFor(P, c).indexOf(t) < 0) return 'NOT A TARGET'; P.energy += CARD[key].cost; await playCard(P, c, t); return 'ok'; },
     bombsVisible: function () { return bombs.map(function (b) { return b.team + ':' + b.mesh.visible; }).concat(traps.map(function (t) { return 'trap ' + t.team + ':' + t.mesh.visible; })); },
@@ -3448,6 +4101,15 @@
     if (shake > 0) { off.set((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake, 0); camera.position.add(off); shake = Math.max(0, shake - dt * 0.9); }
     renderer.render(scene, camera);
     if (off.lengthSq() > 0) { camera.position.sub(off); off.set(0, 0, 0); }
+    units.forEach(function (u) {
+      var show = u.bleed > 0 && !u.dead && u.holder.visible && phase !== 'menu';
+      if (!show) { if (u.bleedTag) { u.bleedTag.remove(); u.bleedTag = null; } return; }
+      var lit = bleedLit(u), key = u.bleed + (lit ? 'L' : 'S');
+      if (!u.bleedTag) { u.bleedTag = document.createElement('div'); document.body.appendChild(u.bleedTag); u.bleedKey = ''; }
+      if (u.bleedKey !== key) { u.bleedKey = key; u.bleedTag.className = 'bleedTag' + (lit ? ' lit' : ''); u.bleedTag.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C9 7 6 10.5 6 14.5a6 6 0 0 0 12 0c0-4-3-7.5-6-12z"></path></svg><b>' + u.bleed + '</b>'; }
+      v3.set(u.holder.position.x, hTop(u) - 0.05, u.holder.position.z).project(camera);
+      u.bleedTag.style.left = ((v3.x * 0.5 + 0.5) * window.innerWidth + 16) + 'px'; u.bleedTag.style.top = ((-v3.y * 0.5 + 0.5) * window.innerHeight) + 'px';
+    });
     for (i = pops.length - 1; i >= 0; i--) {
       var q = pops[i]; q.t += dt; v3.copy(q.p).project(camera);
       var x = (v3.x * 0.5 + 0.5) * window.innerWidth, y = (-v3.y * 0.5 + 0.5) * window.innerHeight - q.t * 40;
